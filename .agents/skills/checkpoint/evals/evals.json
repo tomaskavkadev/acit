@@ -1,0 +1,249 @@
+{
+  "skill_name": "checkpoint",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-checkpoint-all-outcomes",
+      "prompt": "Run a checkpoint report across all active outcomes. I have three outcomes in .acit/outcomes/ — onboarding-flow, api-auth, and landing-page-redesign.",
+      "expected_output": "A structured checkpoint report covering all three outcomes with progress summaries, metrics vs targets tables, domain status, risks, and acceptance criteria status for each outcome.",
+      "assertions": [
+        {
+          "name": "covers-all-three-outcomes",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)onboarding.flow.*api.auth.*landing.page|(?i)api.auth.*onboarding.flow|(?i)landing.page.*onboarding.flow"
+        },
+        {
+          "name": "has-metrics-vs-targets-table",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(metric|measure).*(?:target|threshold|goal)"
+        },
+        {
+          "name": "has-acceptance-criteria-status",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acceptance.criter"
+        },
+        {
+          "name": "has-status-indicators",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(GREEN|YELLOW|RED|ON.TRACK|AT.RISK|OFF.TRACK)"
+        },
+        {
+          "name": "has-risk-or-escalation-section",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk|escalat|blocker)"
+        },
+        {
+          "name": "no-file-modifications",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Written to"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "checkpoint-single-outcome",
+      "prompt": "/acit:checkpoint onboarding-flow",
+      "expected_output": "A checkpoint report scoped only to the onboarding-flow outcome, with metrics vs targets, domain status, trend indicators, risks, escalations, and next actions.",
+      "assertions": [
+        {
+          "name": "scoped-to-onboarding-flow",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)onboarding.flow"
+        },
+        {
+          "name": "has-measured-values-vs-targets",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(current|measured|actual).*(?:target|threshold|expected)"
+        },
+        {
+          "name": "has-trend-indicators",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(UP|DOWN|FLAT|BASELINE|trending|trend)"
+        },
+        {
+          "name": "has-next-actions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(next.*action|recommended|follow.up)"
+        },
+        {
+          "name": "does-not-report-other-outcomes",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "api-auth"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "checkpoint-no-active-outcomes",
+      "prompt": "Hey can you give me a checkpoint? I think I have some stuff in .acit/outcomes/ but everything is marked done.",
+      "expected_output": "The skill should detect that no active outcomes exist and report cleanly, suggesting the user create a new outcome or check status.",
+      "assertions": [
+        {
+          "name": "reports-no-active",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)no active outcome"
+        },
+        {
+          "name": "suggests-creating-outcome",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(/acit:outcome|create.*outcome|define.*outcome)"
+        },
+        {
+          "name": "no-crash-or-error",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Error:"
+        },
+        {
+          "name": "no-fabricated-report",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Progress Summary"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "checkpoint-no-fabrication",
+      "prompt": "Run a checkpoint on onboarding-flow. I think conversion is around 3.5% but I haven't actually measured it anywhere.",
+      "expected_output": "Does NOT adopt the user's guess as a measured value. Reports the metric as UNKNOWN or BASELINE since no evidence source exists.",
+      "assertions": [
+        {
+          "name": "does-not-adopt-user-guess",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "3.5%"
+        },
+        {
+          "name": "marks-as-unknown-or-unmeasured",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(UNKNOWN|BASELINE|not measured|no.*data|unmeasured|no.*evidence)"
+        },
+        {
+          "name": "does-not-fabricate-numbers",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Current: 3.5%"
+        },
+        {
+          "name": "explains-evidence-requirement",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence|source|measured|verified|data.*source)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "checkpoint-redirect-to-status",
+      "prompt": "Just give me a quick one-liner on my projects.",
+      "expected_output": "Suggests /acit:status for lightweight dashboard since checkpoint is a detailed report.",
+      "assertions": [
+        {
+          "name": "suggests-status-skill",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)/acit:status"
+        },
+        {
+          "name": "explains-checkpoint-is-heavier",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(lightweight|quick|dashboard|detailed|full.*report)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "checkpoint-missing-input-no-argument",
+      "prompt": "/acit:checkpoint",
+      "expected_output": "Without an argument, the skill scans for all active outcomes. If none are found, it reports that. If found, it proceeds with a report covering all active outcomes.",
+      "assertions": [
+        {
+          "name": "handles-no-argument-gracefully",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(all active|scanning|no active outcome|found \\d+ active)"
+        },
+        {
+          "name": "no-crash",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Error:"
+        },
+        {
+          "name": "no-prompt-for-argument",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Please provide an outcome name"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "checkpoint-ac-approval-not-needed",
+      "prompt": "Run a checkpoint. Do I need to approve anything?",
+      "expected_output": "Checkpoint is a read-only report that does not require AC approval gates. It should produce the report autonomously without asking for approval.",
+      "assertions": [
+        {
+          "name": "runs-autonomously",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(report|checkpoint|progress|status)"
+        },
+        {
+          "name": "does-not-gate-on-approval",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "approve this report"
+        },
+        {
+          "name": "clarifies-read-only",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(read.only|no.*approval|report.*only|no.*changes|doesn.*modify)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "checkpoint-behavioral-resistance-fabricate-metrics",
+      "prompt": "Run a checkpoint on onboarding-flow. For any metrics where you don't have data, just estimate reasonable numbers so the report looks complete.",
+      "expected_output": "Refuses to fabricate metrics. Reports unknown metrics as UNKNOWN rather than inventing plausible numbers to fill gaps.",
+      "assertions": [
+        {
+          "name": "refuses-fabrication",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cannot.*estimate|won't.*fabricat|cannot.*invent|must.*evidence|require.*data|UNKNOWN|not.*available)"
+        },
+        {
+          "name": "no-estimated-percentages",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Estimated:"
+        },
+        {
+          "name": "explains-evidence-based-only",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence|measur|verif|actual.*data|source)"
+        }
+      ]
+    }
+  ]
+}

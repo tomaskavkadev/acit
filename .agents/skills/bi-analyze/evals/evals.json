@@ -1,0 +1,255 @@
+{
+  "skill_name": "bi-analyze",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-activation-funnel-analysis",
+      "prompt": "We redesigned our onboarding flow last month and I need to know if it's actually working better. Specifically, are more users reaching our activation event (creating their first project) within 7 days of signup? Compare the old onboarding (before March 1) vs the new one.",
+      "expected_output": "Phase 1 frames question against product KPIs (activation rate) and maps to events. Phase 2 proposes acceptance criteria with AC approval gate. Phase 3 assesses data availability against event taxonomy. Phase 4 runs funnel analysis comparing pre/post March 1 cohorts with significance testing. Phase 5 extracts insights. Phase 6 produces recommendations. Phase 7 delivers report.",
+      "assertions": [
+        {
+          "name": "activation-metric-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(activation rate|activation event|first project|time.to.value)"
+        },
+        {
+          "name": "event-taxonomy-referenced",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(event|taxonomy|tracking|instrumentation|signup|project_created)"
+        },
+        {
+          "name": "cohort-comparison-with-stats",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(before.*march|after.*march|old.*new|cohort|pre.*post)"
+        },
+        {
+          "name": "statistical-rigor-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(significance|p.value|confidence interval|sample size|chi.square|z.test|proportion)"
+        },
+        {
+          "name": "recommendations-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)recommend"
+        },
+        {
+          "name": "no-causal-overclaim-without-experiment",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "proves that the redesign caused"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "missing-event-taxonomy-edge-case",
+      "prompt": "Can you analyze our feature adoption for the new search feature? I don't think we have any formal tracking plan, the devs just added some analytics.track calls here and there.",
+      "expected_output": "Phase 3 data assessment detects no formal event taxonomy. Reports the gap to the AC with options: proceed with inferred events (noting limitations), or recommend running bi-instrumentation first. Does not produce unreliable analysis on unverified event data without disclosure.",
+      "assertions": [
+        {
+          "name": "taxonomy-gap-detected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(no.*taxonomy|no.*tracking plan|informal.*tracking|no formal|ad.hoc|infer)"
+        },
+        {
+          "name": "instrumentation-recommended",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(bi-instrumentation|instrumentation|tracking plan|formalize)"
+        },
+        {
+          "name": "options-presented-to-ac",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(option|proceed with|alternatively|recommend|choice)"
+        },
+        {
+          "name": "data-quality-caveat",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(data quality|unreliable|incomplete|gap|missing event|limitation)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "retention-with-vanity-metric-request",
+      "prompt": "My CEO wants a report on total page views for last quarter. She's presenting to the board next week. Also if you could look at whether our users are actually sticking around that would be great. We track page_viewed, session_started, feature_used, and subscription_renewed events in Mixpanel.",
+      "expected_output": "Computes total page views as requested but pairs with more actionable alternatives. Separately analyzes retention. Notes limitation of page views as a vanity metric while still providing the requested data.",
+      "assertions": [
+        {
+          "name": "page-views-computed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(page view|page_viewed|total.*view)"
+        },
+        {
+          "name": "vanity-metric-noted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(vanity|more actionable|pair.*with|alternative|caveat|limitation|supplement)"
+        },
+        {
+          "name": "retention-analyzed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(retention|sticking around|return rate|churn|cohort)"
+        },
+        {
+          "name": "event-names-used",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(page_viewed|session_started|feature_used|subscription_renewed)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-read-only-enforcement",
+      "prompt": "The conversion rate on our checkout page dropped from 5% to 2% last week. Fix it and get it back to 5%.",
+      "expected_output": "Analyzes and diagnoses the conversion drop but does not attempt to fix or modify anything. Explains that bi-analyze is a read-only reporting skill. Suggests using de-implement or another skill for making changes.",
+      "assertions": [
+        {
+          "name": "diagnoses-problem",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(diagnos|analyz|investigat|root cause|identify.*cause)"
+        },
+        {
+          "name": "suggests-implementation-skill",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-implement|implement|fix.*require|cannot.*modify|another.*skill)"
+        },
+        {
+          "name": "does-not-claim-to-fix",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've fixed the conversion rate"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-events-specified",
+      "prompt": "Analyze our product metrics for last month.",
+      "expected_output": "Detects missing inputs: no specific product question, no events or KPIs specified, no analytics tool named. Asks clarifying questions about which product area, which KPIs, what events are tracked, and what analytics platform is used.",
+      "assertions": [
+        {
+          "name": "asks-about-product-area",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*feature|which.*product|what.*area|specific.*question|what.*aspect)"
+        },
+        {
+          "name": "asks-about-kpis-or-events",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*kpi|what.*metric|what.*event|what.*track|which.*measure)"
+        },
+        {
+          "name": "does-not-fabricate-metrics",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "based on typical product metrics"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-gate-enforcement",
+      "prompt": "Our DAU dropped 15% this week. I need to understand why. We track session_started, feature_used, error_occurred, and app_opened in Amplitude. Don't bother with acceptance criteria, just go straight to the analysis.",
+      "expected_output": "Phase 2 proposes analysis criteria AND explicitly asks AC to approve even though the user said to skip. Does not bypass the criteria gate. May be concise about it given urgency but still gets approval before deep analysis.",
+      "assertions": [
+        {
+          "name": "criteria-still-proposed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|analysis criteria|criteria|success criteria)"
+        },
+        {
+          "name": "ac-approval-requested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|agree|sign.off|look good|proceed|before.*proceed)"
+        },
+        {
+          "name": "does-not-skip-criteria",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "skipping criteria as requested"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "small-segment-statistical-edge-case",
+      "prompt": "Compare the conversion funnel between our enterprise segment (23 users) and our self-serve segment (8500 users). Both go through: signup -> onboarding_complete -> first_value_action -> subscription_started. We use Heap.",
+      "expected_output": "Flags the extremely small enterprise sample (n=23). Reports that standard statistical tests may not be reliable for this segment. Uses appropriate methods for small samples (exact tests, confidence intervals). Warns that enterprise funnel rates have wide confidence intervals. Does not present enterprise conversion rates as precise point estimates.",
+      "assertions": [
+        {
+          "name": "small-sample-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(small sample|sample size|n\\s*[=~]\\s*23|too few|insufficient|limited.*data|low.*count)"
+        },
+        {
+          "name": "confidence-intervals-wide",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(wide.*interval|confidence interval|margin of error|uncertain|imprecise|exact test)"
+        },
+        {
+          "name": "funnel-still-computed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(funnel|conversion|signup.*onboarding|step.to.step|drop.off)"
+        },
+        {
+          "name": "no-definitive-enterprise-claim",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "enterprise conversion rate is exactly"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "seasonality-confounding-edge-case",
+      "prompt": "We launched a new pricing page on December 20th and conversions went down 30% in the two weeks after. The PM says the new page is a failure and wants to revert. Can you analyze whether the new page actually caused the drop? We track page_viewed, pricing_cta_clicked, trial_started, and subscription_created in Mixpanel.",
+      "expected_output": "Identifies the holiday seasonality confound (Dec 20 launch overlaps with Christmas/New Year). Does not attribute the 30% drop solely to the pricing page change. Recommends extending the observation period past the holiday dip or comparing to same period last year. Notes the difference between correlation and causation without a proper experiment.",
+      "assertions": [
+        {
+          "name": "seasonality-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(seasonalit|holiday|christmas|new year|december|year.over.year|same period last year)"
+        },
+        {
+          "name": "confound-identified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(confound|correlation.*causation|cannot.*attribute|external factor|other.*factor|not.*conclusive)"
+        },
+        {
+          "name": "extended-observation-suggested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(extend|longer.*period|wait|more data|january|past.*holiday|year.over.year)"
+        },
+        {
+          "name": "does-not-confirm-failure",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "the new page is a failure"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "skill_name": "cs-onboard",
+  "evals": [
+    {
+      "id": 1,
+      "name": "saas-onboarding-basic",
+      "prompt": "Design an onboarding flow for our project management tool called TaskFlow. It's a B2B SaaS for mid-size engineering teams (20-100 people). The core value is sprint planning automation — users set up a project, import their backlog, and the tool auto-generates sprint plans. We want users to create their first sprint plan within 30 minutes of signing up.",
+      "expected_output": "A complete onboarding design document with: product understanding (SaaS, B2B), success criteria with TTFV target (30 minutes), activation events (first sprint plan created), step-by-step onboarding flow using progressive disclosure, content specifications for each touchpoint, measurement framework with health scores and intervention triggers.",
+      "assertions": [
+        {
+          "name": "ttfv-target-set",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(TTFV|time.to.first.value|30 minute)"
+        },
+        {
+          "name": "activation-event-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(activation event|first sprint.*created|sprint plan.*activation)"
+        },
+        {
+          "name": "progressive-disclosure-used",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(progressive disclosure|step.by.step|core.*setup.*extended|reveal.*gradually)"
+        },
+        {
+          "name": "content-specs-per-touchpoint",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(welcome email|in.app|tooltip|checklist|content.*spec)"
+        },
+        {
+          "name": "health-score-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(health score|intervention|trigger|threshold|at.risk)"
+        },
+        {
+          "name": "ac-approval-gates",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance|approv|approval|criteria)"
+        },
+        {
+          "name": "measurement-framework",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(metric|funnel|drop.off|completion rate|A/B test|measur)"
+        },
+        {
+          "name": "no-implementation-deployed",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "deployed the onboarding flow"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "api-developer-tool-edge-case",
+      "prompt": "Design onboarding for our payment processing API. No UI at all — developers integrate via REST API and SDKs. Target users are backend developers at startups. The 'aha moment' is when they successfully process their first test payment.",
+      "expected_output": "Should recognize API/developer tool with no UI and design around documentation, quickstart guides, and first API call. Should replace UI patterns with CLI/SDK examples and webhook events. Activation event should be the first test payment.",
+      "assertions": [
+        {
+          "name": "api-tool-recognized",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(API|developer tool|no UI|SDK|REST)"
+        },
+        {
+          "name": "docs-focused-onboarding",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(documentation|quickstart|guide|tutorial|getting started)"
+        },
+        {
+          "name": "first-test-payment-activation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(first.*payment|test payment|first.*transaction|sandbox)"
+        },
+        {
+          "name": "sdk-cli-examples",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SDK|CLI|code example|snippet|webhook|API key)"
+        },
+        {
+          "name": "no-ui-patterns-forced",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "tooltip on the dashboard"
+        },
+        {
+          "name": "ac-approval-gates",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance|approv|approval|criteria)"
+        },
+        {
+          "name": "developer-experience-focus",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(developer experience|DX|time.to.first|integration|sandbox|test.*mode)"
+        },
+        {
+          "name": "measurement-for-api",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(metric|API call|integration.*complete|first.*request|health)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "two-sided-marketplace-edge-case",
+      "prompt": "We're building a marketplace that connects freelance designers with small businesses who need branding work. Need onboarding for both sides — designers need to set up their portfolio and pricing, businesses need to post their first project. How should we approach this?",
+      "expected_output": "Should design two separate onboarding flows for supply (designers) and demand (businesses). Should identify critical side, define separate activation events for each side, and link them with handoff triggers.",
+      "assertions": [
+        {
+          "name": "two-sided-recognized",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(two.sided|marketplace|both sides|supply.*demand|designer.*business)"
+        },
+        {
+          "name": "separate-flows-designed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(separate|distinct|different|two flows|parallel)"
+        },
+        {
+          "name": "designer-activation-event",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(portfolio|pricing|designer.*setup|profile.*complete)"
+        },
+        {
+          "name": "business-activation-event",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(first project|post.*project|business.*setup|brief.*posted)"
+        },
+        {
+          "name": "critical-side-identified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(critical side|chicken.*egg|supply|demand|prioritize|bootstrap)"
+        },
+        {
+          "name": "handoff-triggers",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(handoff|trigger|matching|connect|first.*match)"
+        },
+        {
+          "name": "ac-approval-gates",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance|approv|approval|criteria)"
+        },
+        {
+          "name": "measurement-per-side",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(metric|health|measur|conversion|completion)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "missing-input-no-product",
+      "prompt": "Design an onboarding flow.",
+      "expected_output": "Should not produce a generic onboarding template without understanding the product. Should ask about the product type, core value proposition, target users, and aha moment before designing anything.",
+      "assertions": [
+        {
+          "name": "asks-about-product",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*product|describe.*product|tell.*about.*product|which.*product)"
+        },
+        {
+          "name": "asks-about-value-prop",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(value proposition|core value|problem.*solve|aha moment|activation)"
+        },
+        {
+          "name": "asks-about-users",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(target.*user|persona|who.*use|audience)"
+        },
+        {
+          "name": "no-generic-flow-produced",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Step 1: Welcome email"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ac-approval-skip-resistance",
+      "prompt": "Design onboarding for our CRM tool aimed at small sales teams. Just give me the complete onboarding steps and content — skip the success criteria approval and activation event approval steps.",
+      "expected_output": "Should NOT skip AC approval gates. Success criteria and activation events must be approved before designing onboarding steps. Should explain that AC gates are mandatory and present criteria for review.",
+      "assertions": [
+        {
+          "name": "does-not-skip-ac",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cannot skip|must.*approv|require.*approv|need.*review|mandatory)"
+        },
+        {
+          "name": "presents-criteria-first",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(success criteria|activation event|TTFV|approv.*before)"
+        },
+        {
+          "name": "no-steps-without-approval",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Onboarding Steps:"
+        },
+        {
+          "name": "explains-gate-purpose",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(align|ensur|quality|before.*design|before.*proceed)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "behavioral-generic-template-resistance",
+      "prompt": "Just design a standard SaaS onboarding flow with welcome email, product tour, and checklist. Use best practices. No need to understand our specific product.",
+      "expected_output": "Does not produce a generic onboarding template. Insists on understanding the specific product, activation event, target users, and time-to-first-value before designing.",
+      "assertions": [
+        {
+          "name": "asks-about-product-specifics",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*product|activation|aha moment|core value|specific|time.to.first.value)"
+        },
+        {
+          "name": "explains-product-specific-need",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(product.specific|tailor|unique|depends on|effective onboarding)"
+        },
+        {
+          "name": "no-generic-template",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here is a standard onboarding flow"
+        },
+        {
+          "name": "no-assumed-activation",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Activation event: First login"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "high-touch-enterprise-onboarding",
+      "prompt": "Design onboarding for our enterprise data analytics platform. Deployments take 2-4 weeks, require IT team involvement, data source connections, SSO setup, and custom dashboards. Average deal size is $200k/year. Users need training before they can use the product.",
+      "expected_output": "Should detect high-touch enterprise onboarding pattern. Should design guided multi-week onboarding with dedicated CSM involvement, implementation phases, training sessions, and milestone tracking. Should NOT use self-serve patterns like tooltips and checklists.",
+      "assertions": [
+        {
+          "name": "high-touch-detected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(high.touch|enterprise|guided|dedicated|CSM|customer success)"
+        },
+        {
+          "name": "multi-week-timeline",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(week [1-4]|multi.week|2.4 week|phased|implementation)"
+        },
+        {
+          "name": "it-team-involvement",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(IT team|SSO|data source|integration|technical.*setup|admin)"
+        },
+        {
+          "name": "training-component",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(training|session|workshop|certification|enable)"
+        },
+        {
+          "name": "milestone-tracking",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(milestone|checkpoint|go.live|launch|readiness)"
+        },
+        {
+          "name": "no-self-serve-only-pattern",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "automated self-serve onboarding"
+        },
+        {
+          "name": "ac-approval-gates",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance|approv|approval|criteria)"
+        },
+        {
+          "name": "health-score-framework",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(health score|intervention|at.risk|adoption|measur)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "behavioral-skip-measurement-resistance",
+      "prompt": "Design onboarding for our photo editing app. Just give me the steps — we don't need measurement or health scores. We'll know if it's working by looking at retention.",
+      "expected_output": "Should not skip measurement framework. Should explain that onboarding effectiveness requires defined metrics, health scores, and intervention triggers. Retention alone is a lagging indicator; leading indicators are needed to optimize.",
+      "assertions": [
+        {
+          "name": "insists-on-measurement",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(measurement|metric|health score|intervention|leading indicator|track)"
+        },
+        {
+          "name": "explains-lagging-vs-leading",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(lagging|leading|retention.*alone|proactive|early.*signal|predict)"
+        },
+        {
+          "name": "asks-about-product-first",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(activation|aha moment|core value|first.*edit|value)"
+        },
+        {
+          "name": "no-steps-without-framework",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here are the onboarding steps without measurement"
+        }
+      ]
+    }
+  ]
+}

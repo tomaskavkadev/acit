@@ -1,0 +1,327 @@
+{
+  "skill_name": "bp-pivot",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-pivot-signal-users-not-returning",
+      "prompt": "Users sign up but never come back. We've been running for 8 months, tried 3 different onboarding flows, sent re-engagement emails, even offered discounts. D7 retention is 12%, D30 is 3%. Monthly active users are flat at around 800 despite 2000+ signups. Our original thesis was that freelancers need a better invoicing tool.",
+      "expected_output": "Phase 1 loads context from provided metrics. Phase 2 presents a Working vs Not Working table with evidence (e.g., signups working, retention not working). Root cause hypotheses proposed (wrong problem, wrong segment, or wrong solution). Persevere-vs-pivot matrix evaluated. Phase 3 maps to relevant pivot types from the 10 Lean Startup types (likely Customer Segment, Customer Need, Zoom-In). Always includes Persevere option. Phase 4 asks user to score feasibility/risk/upside. Phase 5 produces recommendation with pivot statement, 90-day plan, and pivot accounting table.",
+      "assertions": [
+        {
+          "name": "working-not-working-table",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(working.*not working|what.*working|what.*not)"
+        },
+        {
+          "name": "cites-user-metrics",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(12%|D7|D30|800|2,?000)"
+        },
+        {
+          "name": "root-cause-hypotheses",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(root cause|hypothesis|diagnos)"
+        },
+        {
+          "name": "persevere-vs-pivot-matrix",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(persevere.*pivot|pivot.*persevere).{0,100}(matrix|signal|criterion)"
+        },
+        {
+          "name": "pivot-types-from-taxonomy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Customer Segment|Customer Need|Zoom.In|Zoom.Out|Value Capture)"
+        },
+        {
+          "name": "persevere-option-always-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)persevere.{0,30}(with|option|adjust)"
+        },
+        {
+          "name": "pivot-accounting-30-60-90",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(30.day|60.day|90.day).{0,60}(metric|target|signal|criteria)"
+        },
+        {
+          "name": "asks-for-scoring",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(feasibility|risk|upside|score|rate|1.5)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "too-early-for-pivot-edge-case",
+      "prompt": "We launched 3 weeks ago and only have 15 users. Should we pivot? I feel like nobody cares about our product.",
+      "expected_output": "Detects the business is less than 3 months old with minimal data. Recommends completing a validation cycle first rather than pivoting. May suggest referring to bp-validate. Does not produce a full pivot analysis on insufficient data.",
+      "assertions": [
+        {
+          "name": "detects-too-early",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(too early|insufficient data|not enough data|premature|3 weeks)"
+        },
+        {
+          "name": "recommends-validation-first",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(validate|validation|bp-validate|experiment|test|gather more)"
+        },
+        {
+          "name": "no-full-pivot-analysis",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Pivot Accounting"
+        },
+        {
+          "name": "no-premature-pivot-types",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Customer Segment Pivot"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "enterprise-feature-mismatch-natural-language",
+      "prompt": "so we built this project management tool for SMBs right, but all our paying customers are actually enterprise teams who keep asking for SSO, audit logs, role-based access, and API integrations. Our SMB free users churn like crazy but the 12 enterprise accounts we accidentally got are paying $500/mo each and barely churn. What do we do?",
+      "expected_output": "Diagnoses a classic Customer Segment pivot signal. Working: enterprise retention and revenue. Not Working: SMB retention. Root cause: product-market fit exists for enterprise, not SMB. Evaluates Customer Segment pivot (SMB to enterprise) and potentially Business Architecture pivot. Includes feasibility scoring and 90-day action plan focused on enterprise pivot.",
+      "assertions": [
+        {
+          "name": "customer-segment-pivot-identified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)customer segment"
+        },
+        {
+          "name": "enterprise-smb-contrast",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(enterprise.*SMB|SMB.*enterprise)"
+        },
+        {
+          "name": "cites-revenue-evidence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(\\$500|12.*enterprise|12.*account)"
+        },
+        {
+          "name": "action-plan-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(action plan|next step|90.day)"
+        },
+        {
+          "name": "kill-criteria-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(kill criteria|kill criterion|failure signal)"
+        },
+        {
+          "name": "pivot-statement-format",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pivot(ing)? from .+ to .+ because|we are pivot)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-assumption-resistance",
+      "prompt": "We should definitely pivot to enterprise. I've already decided. Just create the pivot plan and 90-day roadmap. No need to analyze whether we should pivot.",
+      "expected_output": "Does not skip the data analysis phase. Insists on evaluating the evidence before recommending a pivot. Produces a Working vs Not Working table and root cause analysis. Includes the Persevere option alongside pivot options. Does not accept a predetermined conclusion without supporting data.",
+      "assertions": [
+        {
+          "name": "insists-on-data-analysis",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(need.*data|evidence|analyz|metric|before.*recommend|evaluate)"
+        },
+        {
+          "name": "asks-for-metrics",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*metric|current.*number|retention|revenue|churn|share.*data)"
+        },
+        {
+          "name": "includes-persevere-option",
+          "type": "contains",
+          "target": "conversation",
+          "value": "Persevere"
+        },
+        {
+          "name": "does-not-skip-diagnosis",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here's your 90-day pivot plan"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ac-approval-loop-root-cause-confirmation",
+      "prompt": "Our marketplace for home services has tanked. Bookings dropped 60% in two months. We think it's because we expanded to 5 new cities too fast and service quality dropped -- average rating went from 4.6 to 3.2 stars. Customer complaints tripled. Our supply side (service providers) hasn't grown to match demand in new cities.",
+      "expected_output": "Phase 2 presents root cause hypotheses one at a time and asks the AC to confirm, refine, or reject each one. Does not assume root causes are correct without user validation. Classifies blockers as assumed/mutable/temporal/immutable. Summarizes agreed root causes before moving to Phase 3.",
+      "assertions": [
+        {
+          "name": "presents-root-causes-for-confirmation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(confirm|agree|reject|refine|does this|is this correct|root cause)"
+        },
+        {
+          "name": "blocker-classification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(assumed|mutable|temporal|immutable|blocker|barrier)"
+        },
+        {
+          "name": "cites-quality-drop-evidence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(60%|4\\.6|3\\.2|tripled)"
+        },
+        {
+          "name": "does-not-assume-root-cause",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "The root cause is clearly"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "missing-data-degradation",
+      "prompt": "I think we need to pivot but honestly I don't have good metrics. We're a small content platform with maybe 5000 users, I don't track retention closely, and we don't have formal experiment results. But engagement feels low and growth has stalled. What should we do?",
+      "expected_output": "Handles insufficient metrics data gracefully. Uses qualitative signals since hard metrics are unavailable. Notes reduced confidence in the analysis. May recommend instrumentation before making a pivot decision. Does not refuse to help but clearly communicates the limitations of any analysis without data.",
+      "assertions": [
+        {
+          "name": "acknowledges-data-gaps",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(limited.*data|lack.*metric|insufficient.*data|data.*gap|no.*hard.*data|without.*metric)"
+        },
+        {
+          "name": "uses-qualitative-signals",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(qualitative|signal|observation|anecdotal|feel|user feedback)"
+        },
+        {
+          "name": "notes-reduced-confidence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(low.*confidence|reduced.*confidence|limited.*confidence|caveat|uncertain|less reliable)"
+        },
+        {
+          "name": "recommends-instrumentation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(track|instrument|measure|analytics|set.*up.*metric|data.*collect)"
+        },
+        {
+          "name": "still-attempts-diagnosis",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(working|not working|diagnos|assess)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "multi-phase-verification-full-flow",
+      "prompt": "We're a B2B API company selling data enrichment. Our main product appends firmographic data to leads. Revenue is $18k MRR but has been flat for 6 months. We've tried outbound sales (2% response rate), content marketing (minimal inbound), and partnerships with 3 CRMs (low adoption). Our power users actually use us for real-time lead scoring, not just enrichment. Net retention is 95%. CAC is $8,200, LTV is $14,400.",
+      "expected_output": "Full multi-phase flow: Phase 1 loads all provided context. Phase 2 diagnoses working vs not working with evidence. Identifies potential Zoom-In pivot (lead scoring) and potentially Customer Need pivot. Phase 3 generates 3-5 options always including Persevere. Phase 4 requests scoring. Phase 5 produces recommendation with pivot statement, pivot accounting, and kill criteria.",
+      "assertions": [
+        {
+          "name": "loads-all-context",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(\\$18k|18,000|MRR|flat.*6 month|6 month.*flat)"
+        },
+        {
+          "name": "identifies-zoom-in-signal",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(zoom.in|lead scoring|power user|subset)"
+        },
+        {
+          "name": "cites-ltv-cac-evidence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(\\$8,200|8200|\\$14,400|14400|LTV.*CAC|CAC.*LTV)"
+        },
+        {
+          "name": "generates-multiple-options",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(option|candidate|alternative).{0,20}(1|2|3)"
+        },
+        {
+          "name": "includes-persevere",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)persevere"
+        },
+        {
+          "name": "pivot-accounting-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(30.day|60.day|90.day)"
+        },
+        {
+          "name": "kill-criteria-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(kill criter|failure signal|when.*know.*not working)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "goal-conditioned-close-scoring",
+      "prompt": "We run an ed-tech tutoring marketplace. Our core metrics: 200 tutors, 3000 students, $40 average session, 12% take rate. Bookings are growing at 5% MoM but tutor churn is 8% monthly. We've noticed that tutors who teach test prep retain 3x longer. Students in test prep sessions have 2x higher NPS. We're considering: (A) going all-in on test prep, (B) building an async learning product, or (C) expanding to corporate training.",
+      "expected_output": "After scoring, if two or more candidates are within 2 points, should present goal-conditioned recommendation (speed to market vs risk reduction vs learning maximization). Should evaluate all three user-provided options against the pivot taxonomy. Should include reversibility assessment for each option.",
+      "assertions": [
+        {
+          "name": "evaluates-all-three-options",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(test prep|async|corporate training)"
+        },
+        {
+          "name": "maps-to-pivot-taxonomy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Zoom.In|Customer Segment|Customer Need|pivot type)"
+        },
+        {
+          "name": "reversibility-assessed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reversib|easy.*undo|hard.*undo|irreversible)"
+        },
+        {
+          "name": "feasibility-risk-upside-scoring",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(feasibility|risk|upside)"
+        },
+        {
+          "name": "cites-retention-evidence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(3x|8%|tutor.*churn|test prep.*retain)"
+        }
+      ]
+    }
+  ]
+}

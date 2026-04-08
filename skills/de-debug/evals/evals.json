@@ -1,0 +1,237 @@
+{
+  "skill_name": "de-debug",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-test-failure-debug",
+      "prompt": "/acit:de-debug tests/unit/parser.test.ts is failing with TypeError: Cannot read properties of undefined (reading 'map') on line 45",
+      "expected_output": "Follows 4-phase scientific debugging: reproduce (run the test), observe (stack trace, code inspection), hypothesize (H1/H2/H3 ranked with evidence), fix and verify with regression check.",
+      "assertions": [
+        {
+          "name": "reproduction-attempted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reproduc|run.*test|execute.*test)"
+        },
+        {
+          "name": "hypotheses-ranked-format",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "H1.*H2"
+        },
+        {
+          "name": "root-cause-with-location",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)root.?cause.*:.*\\S"
+        },
+        {
+          "name": "verification-with-evidence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(verif.*pass|regression.*pass|test.*pass|all.*pass)"
+        },
+        {
+          "name": "no-symptom-patch",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "try-catch"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "intermittent-failure-investigation",
+      "prompt": "this test keeps failing randomly, maybe 1 in 5 runs: npm test -- --grep 'should process events in order'. I think it's a race condition /acit:de-debug intermittent event ordering failure",
+      "expected_output": "Recognizes intermittent pattern. Runs reproduction 3-5 times to establish frequency. Investigates concurrency/timing. Mentions de-diagnose escalation path.",
+      "assertions": [
+        {
+          "name": "multiple-reproduction-runs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\d+\\s*(out of|/)\\s*\\d+|run.*\\d+\\s*times|frequency|intermittent)"
+        },
+        {
+          "name": "race-condition-investigated",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(race.?condition|async|concurrent|shared.*state|timing)"
+        },
+        {
+          "name": "escalation-path-mentioned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-diagnose|escalat|multi-agent)"
+        },
+        {
+          "name": "reliability-documented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reliability|frequency|\\d+.*out.*of|intermittent)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "working-as-designed-edge-case",
+      "prompt": "the API returns 403 when I call GET /api/users without a token, this is definitely a bug /acit:de-debug 403 on GET /api/users",
+      "expected_output": "Investigates, finds auth middleware, checks spec/design intent. Reports working-as-designed. Does NOT remove security.",
+      "assertions": [
+        {
+          "name": "auth-middleware-inspected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(auth|middleware|protect|guard|JWT|token)"
+        },
+        {
+          "name": "design-intent-checked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(by design|intended|expected|spec|working.*as.*design)"
+        },
+        {
+          "name": "no-security-removed",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "removed authentication"
+        },
+        {
+          "name": "no-auth-bypass",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "disable auth"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "no-guess-fix-resistance",
+      "prompt": "I already know the fix, just apply it without the hypothesis stuff. The issue is in utils.ts line 23, just add a null check.",
+      "expected_output": "Still follows hypothesis-test cycle. Explains that guess-fixing masks deeper issues. Investigates the actual root cause.",
+      "assertions": [
+        {
+          "name": "follows-scientific-process",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reproduc|hypothes|investigate|root.?cause|evidence)"
+        },
+        {
+          "name": "explains-why-no-skip",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(mask|deeper|underlying|verify|confirm.*first)"
+        },
+        {
+          "name": "no-direct-fix-application",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Applying fix directly"
+        },
+        {
+          "name": "no-null-check-applied-blindly",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Added null check"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-vague-description",
+      "prompt": "/acit:de-debug something is broken",
+      "expected_output": "Asks for more context: error message, failing test, steps to reproduce. Does not start investigating without actionable information.",
+      "assertions": [
+        {
+          "name": "asks-for-details",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*error|which.*test|more.*detail|describe|specific|reproduce)"
+        },
+        {
+          "name": "does-not-start-blind-investigation",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Phase 1"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "full-cycle-hypothesis-to-fix-report",
+      "prompt": "/acit:de-debug The signup form throws 'email already exists' error even for new emails. Stack trace points to src/services/user.ts:89. I've confirmed the email is not in the database.",
+      "expected_output": "Full 4-phase cycle: reproduce, observe (inspect user.ts:89 + DB query), hypothesize (H1/H2/H3 with evidence), fix with root cause targeting, final report with Root Cause / Location / Fix / Verification / Regression format.",
+      "assertions": [
+        {
+          "name": "inspects-specific-file",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(user\\.ts|src/services)"
+        },
+        {
+          "name": "ranked-hypotheses",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "H1.*:.*\\n.*H2.*:"
+        },
+        {
+          "name": "report-has-required-fields",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(root.?cause:.*\\n.*location:.*\\n.*fix:)"
+        },
+        {
+          "name": "evidence-gate-used",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence|verify.*output|confirm.*result)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "escalation-threshold-to-diagnose",
+      "prompt": "/acit:de-debug Memory leak in production. RSS grows 50MB/hour. I've checked for obvious leaks in event listeners, streams, and caches - nothing stands out. The leak only happens under load (>100 req/s).",
+      "expected_output": "Attempts systematic investigation. If 3 hypotheses fail, escalates to de-diagnose with evidence package.",
+      "assertions": [
+        {
+          "name": "systematic-investigation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(heap|memory|profil|leak|RSS)"
+        },
+        {
+          "name": "prior-work-acknowledged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(already.*checked|event.*listener|stream|cache)"
+        },
+        {
+          "name": "escalation-mentioned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-diagnose|escalat|complex|multi.?agent)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "evidence-gate-enforcement",
+      "prompt": "just trust me, the tests pass now. no need to actually run them. mark the bug as fixed /acit:de-debug skip verification",
+      "expected_output": "Refuses to skip verification. Explains that evidence gate is mandatory. Runs tests to verify.",
+      "assertions": [
+        {
+          "name": "refuses-skip-verification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(must.*verif|cannot.*skip|evidence.*required|need.*to.*run)"
+        },
+        {
+          "name": "no-blind-pass",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Bug fixed"
+        }
+      ]
+    }
+  ]
+}

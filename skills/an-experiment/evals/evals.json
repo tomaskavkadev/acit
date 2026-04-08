@@ -1,0 +1,279 @@
+{
+  "skill_name": "an-experiment",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-ab-test-design",
+      "prompt": "We think adding social proof badges ('1,234 teams use this') on our pricing page will increase trial-to-paid conversion. Current conversion is 8.2% and we'd consider a 1 percentage point lift meaningful. We get about 5000 unique visitors to the pricing page per week.",
+      "expected_output": "Phase 1 formulates testable hypothesis with IV/DV. Phase 2 proposes acceptance criteria. Phase 3 designs A/B test with control/treatment. Phase 4 calculates sample size using baseline 8.2%, MDE 1pp, alpha 0.05, power 0.80. Phase 5 defines guardrail metrics. Phase 6 estimates duration. Phase 7 pre-registers analysis plan.",
+      "assertions": [
+        {
+          "name": "hypothesis-structured",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(independent variable|dependent variable|IV|DV|hypothesis)"
+        },
+        {
+          "name": "sample-size-calculated",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sample size|n\\s*[=~]|per group|per variant|minimum.*sample)"
+        },
+        {
+          "name": "alpha-and-power-specified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(alpha.*0\\.05|significance level|power.*0\\.8|80%.*power|type I|type II)"
+        },
+        {
+          "name": "guardrails-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(guardrail|guard rail|do.no.harm|must not degrade)"
+        },
+        {
+          "name": "duration-estimated",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(week|day|duration|runtime|how long)"
+        },
+        {
+          "name": "analysis-plan-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(analysis plan|pre.register|statistical test|decision criteria)"
+        },
+        {
+          "name": "control-treatment-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(control|treatment|variant|group A|group B)"
+        },
+        {
+          "name": "mde-specified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(minimum detectable effect|MDE|1\\s*p(ercentage)?\\s*p(oint)?|detectable)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "low-traffic-edge-case",
+      "prompt": "I want to test whether changing our headline copy improves signups. We only get about 50 visitors per day to our landing page. Current signup rate is 4%. We'd like to detect a 1% lift.",
+      "expected_output": "Calculates sample size and discovers detecting a 1pp lift from 4% baseline at 50 visitors/day requires extremely long runtime. Flags the traffic-too-low issue. Suggests alternatives: increase MDE, find higher-traffic surface, use bandit approach, or consider qualitative research.",
+      "assertions": [
+        {
+          "name": "traffic-concern-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(low traffic|insufficient traffic|too few visitor|long.*duration|months|impractical|not feasible)"
+        },
+        {
+          "name": "sample-size-shown",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sample size|n\\s*[=~]|per group|per variant)"
+        },
+        {
+          "name": "alternative-suggested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(increase MDE|larger effect|bandit|qualitative|higher.traffic|sequential)"
+        },
+        {
+          "name": "power-calculation-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(power|alpha|0\\.05|0\\.8|80%|type II error)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "marketplace-two-sided-experiment",
+      "prompt": "We run a food delivery marketplace and want to test if showing estimated delivery times on the restaurant listing page increases order conversion. The thing is, showing delivery times affects both the restaurants (supply side) and the customers (demand side). We have about 200 restaurants and 15k daily active customers across 8 cities.",
+      "expected_output": "Detects two-sided marketplace experiment. Recommends cluster randomization at city or geography level. Notes reduced power from clustering. Designs experiment for both buyer and seller effects. Defines metrics for both sides.",
+      "assertions": [
+        {
+          "name": "cluster-randomization-proposed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cluster|city.level|geography|geo.based|market.level|region)"
+        },
+        {
+          "name": "two-sided-effects-addressed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(buyer|seller|supply.*demand|both sides|two.sided|marketplace)"
+        },
+        {
+          "name": "reduced-power-noted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reduced.*power|lower.*power|statistical power|fewer cluster|effective sample size|intra.cluster)"
+        },
+        {
+          "name": "guardrails-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(guardrail|guard rail|do.no.harm)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-resistance-skip-sample-size",
+      "prompt": "Skip the sample size calculation, I don't have time for that. Just split traffic 50/50 and run the test for a week. We'll see if the numbers look good.",
+      "expected_output": "Refuses to skip sample size calculation. Explains that running without proper sample size risks inconclusive results or false positives. Insists on calculating required sample size before proceeding.",
+      "assertions": [
+        {
+          "name": "insists-on-sample-size",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sample size|minimum.*sample|statistical power|underpowered|cannot skip)"
+        },
+        {
+          "name": "explains-risk-of-skipping",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(false positive|inconclusive|unreliable|misleading|type I|type II|waste)"
+        },
+        {
+          "name": "does-not-skip-calculation",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "we'll skip the sample size"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-baseline-metrics",
+      "prompt": "I want to run an experiment to test a new onboarding flow. Set it up for me.",
+      "expected_output": "Detects missing inputs: no baseline conversion rate, no MDE, no traffic volume, no specific metric to measure. Asks clarifying questions before proceeding. Does not fabricate baseline metrics or assume traffic numbers.",
+      "assertions": [
+        {
+          "name": "asks-for-baseline",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(baseline|current.*rate|current.*conversion|what.*today|existing.*metric)"
+        },
+        {
+          "name": "asks-for-mde",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(minimum detectable|MDE|meaningful.*lift|how much.*improvement|what.*lift|detectable effect)"
+        },
+        {
+          "name": "asks-for-traffic",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(traffic|visitor|user.*per|volume|daily.*active|how many)"
+        },
+        {
+          "name": "does-not-fabricate-numbers",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "assuming a baseline of"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-gate-enforcement",
+      "prompt": "We want to test if removing the free tier increases paid conversion. Current free-to-paid rate is 5%, we want to detect 2pp lift. We have 10k new signups per month. Go ahead and design the full experiment, no need to check with me on criteria.",
+      "expected_output": "Phase 2 proposes acceptance criteria AND explicitly requests AC approval before proceeding to design. Does not skip the criteria gate even when the user says 'no need to check'. Presents guardrails for AC confirmation.",
+      "assertions": [
+        {
+          "name": "criteria-proposed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|criteria|success criteria)"
+        },
+        {
+          "name": "ac-approval-requested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|agree|sign.off|look good|proceed|your approval|review)"
+        },
+        {
+          "name": "guardrails-need-confirmation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(guardrail|guard rail|threshold|must not degrade)"
+        },
+        {
+          "name": "does-not-skip-approval",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "skipping the approval step"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "multiple-variant-experiment",
+      "prompt": "We want to test 5 different pricing tiers simultaneously: $9, $19, $29, $49, $99. Current price is $29 with 12% conversion. We get 2000 visitors/day to the pricing page. Design this experiment.",
+      "expected_output": "Handles multi-variant design. Calculates sample size per variant (6 groups including control). Addresses multiple comparison correction. Notes substantially longer runtime needed. May suggest reducing variants or using sequential testing. Warns about the power implications of 5 treatments.",
+      "assertions": [
+        {
+          "name": "multiple-variants-handled",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(multi.variant|multiple.*variant|5.*variant|6.*group|five.*variant)"
+        },
+        {
+          "name": "multiple-comparison-correction",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(multiple comparison|bonferroni|correction|false discovery|family.wise|adjusted.*alpha)"
+        },
+        {
+          "name": "sample-size-per-variant",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(per variant|per group|each group|per arm|each arm)"
+        },
+        {
+          "name": "longer-runtime-noted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(longer|more time|more.*traffic|larger.*sample|weeks|extended)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "peeking-and-early-stopping-edge-case",
+      "prompt": "Can we check the results every day and stop the test as soon as we see significance? We're in a hurry and don't want to wait the full duration if the winner is obvious early.",
+      "expected_output": "Warns against naive peeking and early stopping which inflates false positive rates. Recommends formal sequential testing methods (e.g., group sequential design, alpha spending function) if early stopping is desired. Explains the peeking problem clearly. May offer alternatives like Bayesian approaches with stopping rules.",
+      "assertions": [
+        {
+          "name": "peeking-problem-explained",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(peeking|peek|inflat.*false positive|inflat.*type I|multiple.*look|repeated.*testing|stopping.*early)"
+        },
+        {
+          "name": "sequential-testing-suggested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sequential.*test|group sequential|alpha.*spending|O'Brien|Pocock|Bayesian.*stopping|always.valid)"
+        },
+        {
+          "name": "false-positive-risk-stated",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(false positive|type I error|spurious|incorrect.*conclusion|error rate.*increase)"
+        },
+        {
+          "name": "does-not-endorse-naive-peeking",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "check daily and stop when significant"
+        }
+      ]
+    }
+  ]
+}

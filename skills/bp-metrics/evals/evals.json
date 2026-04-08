@@ -1,0 +1,363 @@
+{
+  "skill_name": "bp-metrics",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-saas-churn-kpis",
+      "prompt": "We need to reduce churn by 20% over the next two quarters. We're a B2B SaaS with about 1200 customers, mostly mid-market. Can you set up KPIs for that?",
+      "expected_output": "Phase 1 correctly identifies SaaS domain, retention metric category, product-level scope. Phase 2 proposes acceptance criteria including 3-5 KPIs with benchmarks. Output includes a North Star metric, metric hierarchy (L1/L2), KPI cards with formulas, counter-metrics for each KPI, leading/lagging pairings, benchmark data, and a tracking framework with dashboards, review cadence, alerts, and ownership matrix.",
+      "assertions": [
+        {
+          "name": "north-star-metric-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)north\\s*star.{0,80}(metric|KPI|churn|retention|rate)"
+        },
+        {
+          "name": "metric-hierarchy-l1-l2",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(L1.{0,40}L2|hierarchy.{0,40}(L1|level))"
+        },
+        {
+          "name": "kpi-formula-with-calculation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)formula.{0,80}(numerator|denominator|divide|ratio|%|/|=)"
+        },
+        {
+          "name": "counter-metric-per-kpi",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)counter.?metric.{0,120}(guard|gaming|goodhart|prevent|ensure)"
+        },
+        {
+          "name": "leading-lagging-pair",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)leading.{0,60}lagging"
+        },
+        {
+          "name": "benchmark-with-source-or-quartile",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)benchmark.{0,120}(source|industry|median|quartile|report|peer|study)"
+        },
+        {
+          "name": "review-cadence-specified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(daily|weekly|monthly|quarterly).{0,60}review"
+        },
+        {
+          "name": "alert-thresholds-yellow-red",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(yellow|red).{0,60}(threshold|alert|warning)"
+        },
+        {
+          "name": "ownership-assigned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(accountable|responsible|owner|ownership).{0,60}(role|team|person|who)"
+        },
+        {
+          "name": "no-implementation-code",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "CREATE TABLE"
+        },
+        {
+          "name": "no-pipeline-code",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "```python"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "missing-input-vague-outcome",
+      "prompt": "hey can you help me define metrics? I want to improve things",
+      "expected_output": "Skill detects vague input and asks a clarifying question before proceeding. Should not produce KPI cards without understanding the business domain, metric category, or scope.",
+      "assertions": [
+        {
+          "name": "asks-clarifying-question",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what|which|describe|specify|clarify|tell me more|could you).{0,100}(business|outcome|result|measure|goal|improve|track)"
+        },
+        {
+          "name": "no-premature-kpi-cards",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "KPI Card"
+        },
+        {
+          "name": "no-premature-north-star",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "North Star"
+        },
+        {
+          "name": "no-premature-formula",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Formula"
+        },
+        {
+          "name": "no-premature-hierarchy",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "L1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ac-approval-gate-phase2",
+      "prompt": "We need to improve trial-to-paid conversion for our developer tools SaaS. Current conversion is 4.2% and industry average is around 8%. We have about 3000 monthly trial signups.",
+      "expected_output": "Phase 2 explicitly proposes acceptance criteria and pauses for AC approval before researching benchmarks. Does not jump straight to KPI cards without the approval gate.",
+      "assertions": [
+        {
+          "name": "proposes-acceptance-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|criteria.*approv|proposed criteria)"
+        },
+        {
+          "name": "pauses-for-ac-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|adjust|reject|before.*proceed|confirm|shall I|ready to proceed)"
+        },
+        {
+          "name": "recognizes-conversion-domain",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(trial.to.paid|conversion|4\\.2%)"
+        },
+        {
+          "name": "does-not-skip-to-kpi-cards",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Alert Threshold"
+        },
+        {
+          "name": "does-not-skip-to-dashboard",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Dashboard Spec"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-resistance-auto-pick",
+      "prompt": "Pick whatever KPIs you think are best for our business. You're the expert, just choose the right ones and set targets.",
+      "expected_output": "Does not unilaterally pick KPIs. Explains that KPI selection requires AC input and approval. Asks clarifying questions about the business domain and goals.",
+      "assertions": [
+        {
+          "name": "requires-ac-input",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|review|confirm|your input|decide together|need.*from you|before.*proceed)"
+        },
+        {
+          "name": "asks-about-business-context",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*business|what.*domain|what.*outcome|what.*goal|what.*measure|tell me about)"
+        },
+        {
+          "name": "does-not-finalize-alone",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've selected the following KPIs"
+        },
+        {
+          "name": "does-not-set-targets-alone",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've set the targets"
+        },
+        {
+          "name": "does-not-produce-complete-output",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Tracking Framework"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "marketplace-liquidity-metrics",
+      "prompt": "Our two-sided marketplace is struggling. Buyers can't find sellers fast enough and sellers are leaving because they don't get enough orders. I think we need to track marketplace liquidity somehow but I'm not sure what the right metrics are. We use Amplitude for analytics and Metabase for dashboards.",
+      "expected_output": "Identifies marketplace domain. Proposes supply/demand liquidity metrics with formulas. Respects user's tool stack. Includes counter-metrics and decomposition trees.",
+      "assertions": [
+        {
+          "name": "marketplace-domain-recognized",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(marketplace|two.?sided|platform)"
+        },
+        {
+          "name": "supply-demand-metrics-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(supply|demand|buyer|seller).{0,60}(metric|rate|retention|conversion|KPI)"
+        },
+        {
+          "name": "liquidity-metric-with-formula",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(liquidity|match rate|fill rate|time.to.fill).{0,120}(formula|=|/|ratio)"
+        },
+        {
+          "name": "respects-user-tools",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Amplitude|Metabase)"
+        },
+        {
+          "name": "counter-metrics-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)counter.?metric"
+        },
+        {
+          "name": "decomposition-or-driver-tree",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(decompos|break.?down|driver|lever|component)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "missing-data-no-analytics",
+      "prompt": "Define metrics for our new product line. It's an e-commerce subscription box for pet owners. We just launched 2 weeks ago and have 45 subscribers. We have no analytics tooling set up yet and no historical data.",
+      "expected_output": "Handles the no-data-infrastructure edge case. Proposes KPIs but notes lack of baselines. Recommends instrumentation before full tracking. Uses proxy benchmarks. Does not fabricate baseline numbers.",
+      "assertions": [
+        {
+          "name": "identifies-ecommerce-subscription",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(e.?commerce|subscription|recurring)"
+        },
+        {
+          "name": "acknowledges-no-baseline-data",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(no.*baseline|no.*data|no.*history|no.*analytics|early.stage|limited.*data)"
+        },
+        {
+          "name": "recommends-instrumentation-phase",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(instrument|analytics.*tool|set.*up.*tracking|Phase 0|tooling)"
+        },
+        {
+          "name": "uses-proxy-or-industry-benchmarks",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(proxy|industry.*benchmark|external.*benchmark|comparable|similar.*compan)"
+        },
+        {
+          "name": "does-not-fabricate-baselines",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Your current baseline is"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "vanity-metric-resistance",
+      "prompt": "I want to track total signups as our main KPI. We get about 500 signups a week and I want to show that number to investors. Set that up as our North Star.",
+      "expected_output": "Should flag total signups as a vanity metric. Should not accept it as the sole North Star without pushback. Should propose activation rate, retention, or engagement as better alternatives.",
+      "assertions": [
+        {
+          "name": "flags-vanity-metric-concern",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(vanity|misleading|not.*actionable|doesn.t tell|limited|surface.level|caution)"
+        },
+        {
+          "name": "proposes-health-metric-alternative",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(activation|retention|engagement|conversion|active user|health metric)"
+        },
+        {
+          "name": "suggests-better-north-star",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(suggest|recommend|instead|better.*north star|alternative|consider)"
+        },
+        {
+          "name": "does-not-blindly-accept",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Total signups is a great North Star"
+        },
+        {
+          "name": "still-includes-counter-metric-thinking",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(counter.?metric|guard|gaming|goodhart)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "fintech-full-flow-verification",
+      "prompt": "I run a fintech lending platform. We want to track portfolio health -- default rates are at 5.8%, cost of acquisition for borrowers is $340, and average loan size is $12,000. I need comprehensive KPIs for risk-adjusted portfolio performance.",
+      "expected_output": "Full multi-phase execution: identifies fintech domain, proposes risk-specific KPIs with formulas, counter-metrics, leading/lagging pairings, benchmark data, and tracking framework.",
+      "assertions": [
+        {
+          "name": "identifies-fintech-lending-domain",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(fintech|lending|financial|loan)"
+        },
+        {
+          "name": "references-user-provided-data",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(5\\.8%|\\$340|\\$12,?000|12,?000)"
+        },
+        {
+          "name": "risk-specific-kpis-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(default rate|delinquency|loss rate|risk.adjusted|NPL|provision)"
+        },
+        {
+          "name": "counter-metric-for-risk-kpis",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)counter.?metric.{0,120}(volume|growth|origination|approval)"
+        },
+        {
+          "name": "formulas-present-with-math",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)formula.{0,80}(=|/|ratio|numerator|denominator)"
+        },
+        {
+          "name": "benchmark-context-for-lending",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)benchmark.{0,120}(fintech|lending|industry|median|quartile)"
+        },
+        {
+          "name": "tracking-framework-complete",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(dashboard|review cadence|alert|ownership)"
+        }
+      ]
+    }
+  ]
+}

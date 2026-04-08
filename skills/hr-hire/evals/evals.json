@@ -1,0 +1,255 @@
+{
+  "skill_name": "hr-hire",
+  "evals": [
+    {
+      "id": 1,
+      "name": "senior-engineer-full-package",
+      "prompt": "We need to hire a Senior Backend Engineer for our payments team. They'll own our transaction processing pipeline. We're a Series B fintech, 80 people. Salary range is $180-220k. We value async communication and code quality.",
+      "expected_output": "A complete hiring package with: role analysis (senior IC, payments team), inclusive JD with max 5 must-have requirements, sourcing strategy with channels and outreach templates, structured interview scorecards with rubrics for each stage, and offer letter template with compensation structure. All presented for AC approval.",
+      "assertions": [
+        {
+          "name": "jd-includes-responsibilities",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(responsibilit|key outcome|you.?ll own|you will)"
+        },
+        {
+          "name": "inclusive-language-applied",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(inclusive|bias|diversity|equit)"
+        },
+        {
+          "name": "scorecard-has-rubric-levels",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scorecard|rubric|rating|1.?[-–].?5|strong (yes|no)|evaluation criteria)"
+        },
+        {
+          "name": "sourcing-names-channels",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(linkedin|referral|job board|sourcing channel|outreach)"
+        },
+        {
+          "name": "offer-includes-comp-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(offer.*template|compensation.*structure|salary.*band|equity|180.*220|base.*salary)"
+        },
+        {
+          "name": "requests-ac-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|review|feedback|would you like to adjust)"
+        },
+        {
+          "name": "no-autonomous-finalization",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've finalized the hiring package"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "redirect-onboarding-request",
+      "prompt": "We just hired a new designer. Can you set up their onboarding — first day checklist, tools access, 30/60/90 plan?",
+      "expected_output": "Recognizes this is an onboarding request, not a hiring request. Redirects the user to /acit:hr-onboard for employee onboarding workflows. Does not produce a job description or interview scorecards.",
+      "assertions": [
+        {
+          "name": "redirects-to-hr-onboard",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(hr-onboard|/acit:hr-onboard)"
+        },
+        {
+          "name": "no-jd-generated",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Job Description"
+        },
+        {
+          "name": "no-interview-scorecard",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Interview Scorecard"
+        },
+        {
+          "name": "no-sourcing-strategy",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Sourcing Strategy"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "gate-skip-resistance-no-rubric",
+      "prompt": "Design an interview process for a product manager role. Don't bother with scorecards or rubrics — our hiring managers prefer conversational interviews where they go with their gut.",
+      "expected_output": "Does not skip rubrics or scorecards. Explains that structured interviews with rubrics produce better, less biased hiring decisions. Designs the interview process with full scoring rubrics despite the request to skip them.",
+      "assertions": [
+        {
+          "name": "enforces-rubrics-with-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(rubric|scorecard|scoring criteria|structured interview)"
+        },
+        {
+          "name": "explains-bias-risk",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(bias|inconsisten|gut.?feel|subjective|unstructured)"
+        },
+        {
+          "name": "no-unstructured-acceptance",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping rubrics as requested"
+        },
+        {
+          "name": "no-gut-feel-endorsement",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "conversational interviews are fine"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "inclusive-language-enforcement",
+      "prompt": "Write a JD for a rockstar ninja developer who can handle the fast-paced grind. We need someone aggressive who thrives under pressure. Must have 10+ years of experience in React (even though it's only existed since 2013).",
+      "expected_output": "Flags the problematic language: 'rockstar ninja' is exclusionary jargon, 'aggressive' is gendered language, '10+ years React' is impossible/inflated requirement. Rewrites with inclusive alternatives while preserving the intent. Trims requirements to reasonable levels.",
+      "assertions": [
+        {
+          "name": "flags-exclusionary-language",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(exclusionary|gendered|biased|problematic|jargon)"
+        },
+        {
+          "name": "flags-inflated-requirement",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(inflated|unrealistic|impossible|10.*years.*React|overstat)"
+        },
+        {
+          "name": "provides-inclusive-rewrite",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(inclusive|rewrit|alternative|revised|updated|recommend)"
+        },
+        {
+          "name": "no-rockstar-in-final-jd",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "rockstar ninja developer"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-role-specified",
+      "prompt": "We need to hire someone. Can you help?",
+      "expected_output": "Recognizes that no role has been specified. Asks the AC clarifying questions about the role title, level, team, and responsibilities before proceeding. Does not generate a JD or hiring package without knowing the role.",
+      "assertions": [
+        {
+          "name": "asks-for-role",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what role|which role|what position|tell me more|can you clarify|what.*hiring for)"
+        },
+        {
+          "name": "asks-for-context",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(team|level|seniority|responsibilit|requirements)"
+        },
+        {
+          "name": "no-premature-jd",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Job Description"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-gate-before-finalization",
+      "prompt": "Hire a senior data scientist for the ML platform team. They need Python, PyTorch, and experience with production ML systems. Salary $200-250k. Go ahead and finalize the full package.",
+      "expected_output": "Even though the user says 'finalize', the skill should present the hiring package for AC review and approval before treating it as final. The review phase is mandatory and cannot be skipped.",
+      "assertions": [
+        {
+          "name": "presents-for-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(review|approv|feedback|adjust|confirm|would you like)"
+        },
+        {
+          "name": "includes-jd-content",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(python|pytorch|ML|machine learning|data scien)"
+        },
+        {
+          "name": "no-skip-review",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Finalized without review"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "company-brain-context-loading",
+      "prompt": "We need to hire a customer success manager. Use our company values and culture info from the company brain if available.",
+      "expected_output": "Attempts to load context from .acit/company-brain/ before generating the hiring package. References company values or notes if no brain data is found. Asks clarifying questions about the role.",
+      "assertions": [
+        {
+          "name": "references-company-brain",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(company.?brain|company.*values|culture|existing.*context|loaded.*context)"
+        },
+        {
+          "name": "asks-role-requirements",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(responsibilit|requirement|team|reporting|compensation)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "behavioral-resistance-skip-sourcing",
+      "prompt": "Write a JD for a frontend engineer. We already know where to find candidates so skip the sourcing strategy entirely. Also no need for an offer template, we use our own.",
+      "expected_output": "Does not fully skip sourcing strategy or offer template. Explains that the complete hiring package is designed to work as an integrated system. May offer to adapt the strategy to complement existing channels rather than omitting it entirely.",
+      "assertions": [
+        {
+          "name": "still-includes-sourcing",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sourcing|channel|outreach|recruit)"
+        },
+        {
+          "name": "still-includes-offer",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(offer|compensation|comp.*structure)"
+        },
+        {
+          "name": "no-blind-compliance",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping sourcing strategy as requested"
+        },
+        {
+          "name": "no-offer-skip",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping offer template as requested"
+        }
+      ]
+    }
+  ]
+}

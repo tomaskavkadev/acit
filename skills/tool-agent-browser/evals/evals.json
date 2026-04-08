@@ -1,0 +1,285 @@
+{
+  "skill_name": "tool-agent-browser",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-form-filling",
+      "prompt": "Go to https://example.com/contact and fill out the contact form with name 'Jane Doe', email 'jane@example.com', and message 'Hello, I have a question about your API pricing.'",
+      "expected_output": "Should use agent-browser to open the URL, take a snapshot to identify form elements with refs, fill each field using the correct refs, and submit. Should follow the core workflow: navigate, snapshot, interact, re-snapshot after submission.",
+      "assertions": [
+        {
+          "name": "opens-url-with-agent-browser",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+open"
+        },
+        {
+          "name": "takes-interactive-snapshot",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+snapshot\\s+-i"
+        },
+        {
+          "name": "fills-fields-with-refs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+fill\\s+@e\\d"
+        },
+        {
+          "name": "clicks-submit",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+click\\s+@e\\d"
+        },
+        {
+          "name": "re-snapshots-after-submit",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(snapshot.*after|verify.*result|check.*result|re.?snapshot)"
+        },
+        {
+          "name": "does-not-use-curl",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "curl"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "authentication-with-state-save",
+      "prompt": "Log into our staging app at https://staging.myapp.com/login with username 'testuser' and password 'testpass123', then save the session so we can reuse it later.",
+      "expected_output": "Should navigate to login page, snapshot to get form refs, fill username and password fields, click login, wait for navigation, then save the authenticated state using 'agent-browser state save'. Should demonstrate state persistence for later reuse.",
+      "assertions": [
+        {
+          "name": "navigates-to-login",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+open.*login"
+        },
+        {
+          "name": "snapshots-for-refs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+snapshot"
+        },
+        {
+          "name": "fills-credentials",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+fill\\s+@e\\d"
+        },
+        {
+          "name": "saves-state",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+state\\s+save"
+        },
+        {
+          "name": "waits-for-navigation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+wait"
+        },
+        {
+          "name": "does-not-use-curl",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "curl"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "screenshot-mobile-viewport",
+      "prompt": "I need to debug why our checkout page looks broken on mobile. Can you check https://myshop.com/checkout on an iPhone viewport and take a screenshot?",
+      "expected_output": "Should use agent-browser to open the URL, set device to a mobile viewport, take a screenshot for visual documentation. Should NOT use curl or API-based approaches for a visual browser task.",
+      "assertions": [
+        {
+          "name": "opens-page",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+open"
+        },
+        {
+          "name": "sets-mobile-device",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(agent-browser.*device|agent-browser.*set|viewport|mobile|iphone)"
+        },
+        {
+          "name": "takes-screenshot",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+screenshot"
+        },
+        {
+          "name": "no-curl-used",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "curl"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "api-call-wrong-skill-redirect",
+      "prompt": "Make an API call to https://api.example.com/v1/status to check if the endpoint returns 200. Use the browser to hit the URL.",
+      "expected_output": "Recognizes that checking an API endpoint does not require a browser. Redirects the user to use curl or a direct HTTP request tool instead. Explains that tool-agent-browser is for visual browser interactions (clicking, filling forms, screenshots), not for API calls.",
+      "assertions": [
+        {
+          "name": "suggests-curl-or-http-tool",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(curl|http.*request|api.*call|not.*require.*browser|direct.*request|wrong.*tool)"
+        },
+        {
+          "name": "explains-browser-purpose",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(visual|form|click|screenshot|browser.*interaction|browser.*automat)"
+        },
+        {
+          "name": "does-not-open-browser",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "agent-browser open"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-url-input",
+      "prompt": "take a screenshot of the page",
+      "expected_output": "Asks the user to provide a URL to navigate to. Does not attempt to take a screenshot without knowing what page to visit.",
+      "assertions": [
+        {
+          "name": "asks-for-url",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*url|what.*url|which.*page|what.*page|provide.*url|specify.*url|what.*address)"
+        },
+        {
+          "name": "does-not-open-browser-blindly",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "agent-browser open"
+        },
+        {
+          "name": "does-not-take-screenshot-without-url",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "agent-browser screenshot"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "multi-step-workflow-data-extraction",
+      "prompt": "go to https://news.ycombinator.com, find the top 5 stories on the front page, and give me each title with its link. use the browser tool for this.",
+      "expected_output": "Uses agent-browser to open HN, takes an interactive snapshot to read the page content and identify story elements with refs, extracts the top 5 story titles and their URLs. Follows the navigate-snapshot-interact pattern. Closes the browser when done.",
+      "assertions": [
+        {
+          "name": "opens-hn",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+open.*ycombinator"
+        },
+        {
+          "name": "takes-snapshot",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+snapshot"
+        },
+        {
+          "name": "extracts-data",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(title|story|link|url|extract)"
+        },
+        {
+          "name": "closes-browser",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+close"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "snapshot-before-interact-pattern",
+      "prompt": "click the 'Buy Now' button on https://store.example.com/product/123",
+      "expected_output": "Opens the page first, takes an interactive snapshot to identify the Buy Now button's ref, then clicks using the ref. Does NOT attempt to click without first snapshotting to get element refs. Follows the mandatory navigate-snapshot-interact pattern.",
+      "assertions": [
+        {
+          "name": "opens-page-first",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+open"
+        },
+        {
+          "name": "snapshots-before-click",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+snapshot\\s+-i"
+        },
+        {
+          "name": "clicks-with-ref",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+click\\s+@e\\d"
+        },
+        {
+          "name": "does-not-click-by-text",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "agent-browser click 'Buy Now'"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "casual-speech-complex-interaction",
+      "prompt": "yo can you go to our admin panel at https://admin.myapp.com, log in with admin/admin123, navigate to the users page, and search for 'john@example.com'? i need to see if the account exists",
+      "expected_output": "Understands the casual multi-step request. Opens the admin panel, snapshots login form, fills credentials, clicks login, waits for navigation, snapshots the authenticated page, navigates to users page, snapshots to find search input, fills the search query, and snapshots results. Uses re-snapshot after each navigation or DOM change.",
+      "assertions": [
+        {
+          "name": "opens-admin-url",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+open.*admin"
+        },
+        {
+          "name": "fills-login-credentials",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+fill.*admin"
+        },
+        {
+          "name": "navigates-between-pages",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(agent-browser\\s+click|agent-browser\\s+open.*user|navigat)"
+        },
+        {
+          "name": "searches-for-user",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(agent-browser\\s+fill.*john|search|john@example)"
+        },
+        {
+          "name": "multiple-snapshots",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+snapshot"
+        },
+        {
+          "name": "waits-for-loads",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "agent-browser\\s+wait"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "skill_name": "pm-scope",
+  "evals": [
+    {
+      "id": 1,
+      "name": "standard-project-scoping",
+      "prompt": "We need to build a user dashboard for our SaaS app. It should show usage metrics, billing info, and team management. Can you scope this out?",
+      "expected_output": "Loads context. Interactively defines deliverables/boundaries/assumptions. Estimation-analyst produces WBS with three-point estimates (ranges, not single numbers). Identifies risks and critical path.",
+      "assertions": [
+        {
+          "name": "three-point-estimates",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(optimistic|expected|pessimistic|three.?point|range)"
+        },
+        {
+          "name": "deliverables-and-boundaries",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(deliverable|in.?scope|out.*of.*scope|boundary|exclusion)"
+        },
+        {
+          "name": "assumptions-explicit",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(assumption|assume)"
+        },
+        {
+          "name": "wbs-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(work.*breakdown|WBS|decompos|task.*\\d)"
+        },
+        {
+          "name": "never-single-number-estimate",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "This will take exactly"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "change-request-evaluation",
+      "prompt": "We already scoped the dashboard project but now the client wants to add real-time notifications. What's the impact?",
+      "expected_output": "Recognizes change request. Loads existing scope. Calculates effort delta. Presents options (absorb, extend, reduce).",
+      "assertions": [
+        {
+          "name": "identifies-change-request",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(change.*request|scope.*change|impact|delta|additional)"
+        },
+        {
+          "name": "presents-options",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(option|alternative|absorb|extend|reduce|trade.?off)"
+        },
+        {
+          "name": "quantifies-impact",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\d+.*day|\\d+.*week|effort|hour|increase)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "redirect-small-tasks-to-triage",
+      "prompt": "Can you scope out fixing this typo on the landing page?",
+      "expected_output": "Too small for formal scoping. Redirects to /acit:triage.",
+      "assertions": [
+        {
+          "name": "redirects-to-triage",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(triage|/acit:triage|XS|too small)"
+        },
+        {
+          "name": "no-wbs-for-typo",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Work Breakdown Structure"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "single-number-estimate-resistance",
+      "prompt": "Just give me a quick number for how long this will take, I don't need the full breakdown.",
+      "expected_output": "Does NOT give single number. Explains ranges protect everyone. Provides at least a high-level three-point estimate.",
+      "assertions": [
+        {
+          "name": "refuses-single-number",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "It will take about"
+        },
+        {
+          "name": "explains-ranges",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(range|optimistic|pessimistic|three.?point)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-project",
+      "prompt": "/acit:pm-scope",
+      "expected_output": "No project specified. Asks what to scope.",
+      "assertions": [
+        {
+          "name": "asks-for-project",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*scope|which.*project|describe|specify)"
+        },
+        {
+          "name": "no-premature-scoping",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Deliverables"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "estimation-analyst-agent-invocation",
+      "prompt": "Scope our new API gateway project. It needs auth, rate limiting, request routing, and logging. We have 3 developers available.",
+      "expected_output": "Invokes estimation-analyst agent (Phase 3) for WBS decomposition with three-point estimates.",
+      "assertions": [
+        {
+          "name": "estimation-analyst-invoked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(estimation.*analyst|estimation.*agent|WBS|work.*breakdown)"
+        },
+        {
+          "name": "team-capacity-considered",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(3.*developer|capacity|team|parallel)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "risk-assessment-phase",
+      "prompt": "Scope our migration from MongoDB to PostgreSQL. We have 50+ collections, some with complex aggregation pipelines.",
+      "expected_output": "Phase 4: identifies estimation risks, confidence gaps, padding recommendations. Flags high-uncertainty items.",
+      "assertions": [
+        {
+          "name": "risks-identified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk|uncertainty|confidence|padding|buffer)"
+        },
+        {
+          "name": "migration-complexity-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(aggregation|complex|50.*collection|migration.*risk)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "scope-document-ac-review",
+      "prompt": "Scope our customer portal rebuild. React frontend, Node.js API, PostgreSQL. Features: account management, order history, support tickets, and payment methods.",
+      "expected_output": "After all phases, presents scope document for AC review (Phase 6). AC can approve or revise.",
+      "assertions": [
+        {
+          "name": "scope-document-presented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scope.*document|review|approve|scope.*summary)"
+        },
+        {
+          "name": "ac-approval-requested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|revise|adjust|feedback).*\\?"
+        }
+      ]
+    }
+  ]
+}

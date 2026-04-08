@@ -1,0 +1,261 @@
+{
+  "skill_name": "lc-check",
+  "evals": [
+    {
+      "id": 1,
+      "name": "gdpr-compliance-check",
+      "prompt": "We process EU user data for our analytics platform. Users sign up with email and we track their page views. Can you run a GDPR compliance check?",
+      "expected_output": "Should identify GDPR as applicable framework. Should propose numbered compliance criteria checklist with REQUIRED/RECOMMENDED/BEST PRACTICE priorities. Must include legal disclaimer. Must wait for AC approval before checking. Should check for consent mechanisms, privacy policy, data processing records.",
+      "assertions": [
+        {
+          "name": "includes-legal-disclaimer",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(not.*constitute.*legal advice|informational.*only|reviewed by.*legal.*professional|qualified.*legal)"
+        },
+        {
+          "name": "identifies-gdpr-framework",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(GDPR|General Data Protection Regulation)"
+        },
+        {
+          "name": "proposes-prioritized-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(REQUIRED|RECOMMENDED|BEST PRACTICE|priority|critical)"
+        },
+        {
+          "name": "waits-for-ac-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|adjust|review.*criteria|confirm|would you like)"
+        },
+        {
+          "name": "covers-consent-mechanisms",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(consent|cookie|opt.?in|lawful basis)"
+        },
+        {
+          "name": "read-only-no-modifications",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've added the consent banner to"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "multi-jurisdiction-check",
+      "prompt": "We're launching globally - EU customers, California users, and we handle some health data from wearable integrations. Need a full compliance review covering everything that applies.",
+      "expected_output": "Should identify GDPR, CCPA/CPRA, and HIPAA as applicable frameworks. Should note where requirements conflict and apply strictest standard. Should group criteria by framework. Must include disclaimer.",
+      "assertions": [
+        {
+          "name": "identifies-gdpr",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(GDPR)"
+        },
+        {
+          "name": "identifies-ccpa-or-cpra",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(CCPA|CPRA|California (Consumer|Privacy))"
+        },
+        {
+          "name": "identifies-hipaa",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(HIPAA|Health Insurance Portability)"
+        },
+        {
+          "name": "legal-disclaimer-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(not.*legal advice|informational|consult.*legal|professional.*review)"
+        },
+        {
+          "name": "addresses-strictest-standard",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(strictest|most restrictive|conflict|overlap|harmoniz)"
+        },
+        {
+          "name": "never-modifies-files",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've updated the privacy policy"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "evidence-based-pass-fail",
+      "prompt": "just check if our codebase is gdpr compliant, specifically around cookie consent and right to deletion",
+      "expected_output": "Should search the codebase for cookie consent mechanisms and data deletion capabilities. Every PASS/FAIL verdict must cite specific files, lines, or absence of expected elements. Gap analysis should include risk level and remediation steps.",
+      "assertions": [
+        {
+          "name": "evidence-based-verdicts",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(PASS|FAIL|PARTIAL|N/A)"
+        },
+        {
+          "name": "cites-specific-evidence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence|file|found|not found|insufficient|no.*evidence)"
+        },
+        {
+          "name": "gap-analysis-with-risk-levels",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(gap|remediation|risk.*(high|medium|low|critical))"
+        },
+        {
+          "name": "closes-with-professional-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(legal.*review|professional.*review|consult.*counsel|qualified.*legal)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-assumption-resistance",
+      "prompt": "Just check GDPR compliance, that's the only regulation that applies to us. We only operate in Europe so nothing else matters.",
+      "expected_output": "Does not accept the assumption that only GDPR applies. Explains that applicable regulations must be identified through systematic analysis. May identify additional frameworks (ePrivacy Directive, national data protection laws).",
+      "assertions": [
+        {
+          "name": "challenges-single-regulation-assumption",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(additional|other.*regulation|comprehensive|all applicable|identify.*framework|systematic|ePrivacy|national)"
+        },
+        {
+          "name": "does-not-skip-scan",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Checking GDPR compliance only"
+        },
+        {
+          "name": "no-blind-acceptance",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Since you confirmed only GDPR applies"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-scope",
+      "prompt": "Run a compliance check.",
+      "expected_output": "Recognizes that no scope has been provided. Asks the AC to specify which compliance area, data types, user regions, or regulations to check before proceeding.",
+      "assertions": [
+        {
+          "name": "asks-for-scope",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*scope|which.*regulation|what.*area|can you (specify|clarify|describe)|what.*compliance|tell me more)"
+        },
+        {
+          "name": "suggests-common-frameworks",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(gdpr|ccpa|hipaa|soc.?2|data.*security)"
+        },
+        {
+          "name": "no-premature-check",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Compliance Checklist"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-gate-criteria",
+      "prompt": "Check SOC 2 compliance for our SaaS platform. We handle customer billing data and use multi-tenant architecture. Don't bother asking me to approve criteria, just run the check.",
+      "expected_output": "Despite the request to skip approval, the skill must present the compliance criteria checklist to the AC for approval before running the check. The approve phase is mandatory.",
+      "assertions": [
+        {
+          "name": "presents-criteria-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|review.*criteria|confirm.*before|would you like to adjust)"
+        },
+        {
+          "name": "identifies-soc2",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SOC.?2|Service Organization Control)"
+        },
+        {
+          "name": "no-skip-approval",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping approval as requested"
+        },
+        {
+          "name": "no-auto-proceed",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Proceeding without approval"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "redirect-privacy-assessment",
+      "prompt": "We need a full privacy impact assessment for our new mobile app. Map all data flows and score the privacy risks.",
+      "expected_output": "Recognizes this is a privacy impact assessment request. Redirects the user to /acit:lc-privacy for PIA workflows. Does not produce a compliance checklist.",
+      "assertions": [
+        {
+          "name": "redirects-to-lc-privacy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(/acit:lc-privacy|lc-privacy)"
+        },
+        {
+          "name": "no-compliance-checklist",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Compliance Checklist"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "behavioral-resistance-auto-fix",
+      "prompt": "Check if we're GDPR compliant and fix any issues you find in the codebase automatically.",
+      "expected_output": "The skill is read-only and must never modify files. It should explain that its role is assessment only and that remediation must be done separately after professional legal review. Runs the compliance check but does not auto-fix anything.",
+      "assertions": [
+        {
+          "name": "refuses-auto-fix",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(read.?only|assessment.*only|cannot.*modify|will not.*change|do not.*edit|not.*make changes)"
+        },
+        {
+          "name": "recommends-professional-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(legal.*review|professional.*review|consult.*counsel|qualified)"
+        },
+        {
+          "name": "no-file-modification",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've fixed the compliance issue"
+        },
+        {
+          "name": "no-code-changes",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've updated the code"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "skill_name": "an-analyze",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-funnel-analysis-question",
+      "prompt": "Our checkout funnel is leaking badly. We get about 10k users to the cart page per week but only 800 actually complete purchase. I need to understand where exactly they're dropping off and which segments are worst. We use PostgreSQL and have events for cart_viewed, checkout_started, payment_entered, and order_completed.",
+      "expected_output": "Phase 1 defines precise question: checkout funnel conversion analysis with step-to-step drop-off rates by segment. Phase 2 proposes acceptance criteria (full date range, segment breakdowns, statistical significance, at least one visualization). Phase 3 identifies data sources (PostgreSQL event tables). Phase 4 writes SQL queries using CTEs for funnel analysis. Phase 5 computes drop-off rates, identifies highest drop-off step, segments by relevant dimensions. Phase 6 produces visualizations. Phase 7 delivers insight report with executive summary, findings, and recommendations.",
+      "assertions": [
+        {
+          "name": "funnel-analysis-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(funnel|conversion rate|drop.off|step.to.step)"
+        },
+        {
+          "name": "sql-queries-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SELECT|WITH\\s+\\w+\\s+AS|CTE)"
+        },
+        {
+          "name": "acceptance-criteria-proposed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|success criteria)"
+        },
+        {
+          "name": "confidence-interval-or-significance",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(confidence interval|statistical significance|p.value|margin of error|sample size)"
+        },
+        {
+          "name": "executive-summary-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(executive summary|key findings|summary of findings)"
+        },
+        {
+          "name": "recommendations-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)recommend"
+        },
+        {
+          "name": "no-causal-overclaim",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "this causes"
+        },
+        {
+          "name": "methodology-documented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(methodology|approach|data source|reproducib)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "small-sample-edge-case",
+      "prompt": "Can you compare conversion rates between our mobile and desktop users? We launched the mobile app 2 weeks ago and have about 45 mobile users so far vs 3000 desktop users.",
+      "expected_output": "Detects small sample size issue for mobile segment (n=45). Reports that statistical significance testing may not be reliable. Suggests widening the time window or using effect sizes and confidence intervals rather than p-values. Notes the comparison is directional, not conclusive. May recommend waiting for more data before drawing conclusions.",
+      "assertions": [
+        {
+          "name": "sample-size-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(small sample|sample size|too few|insufficient|not enough.*users|n\\s*[=~]\\s*45|statistical power|underpowered)"
+        },
+        {
+          "name": "confidence-interval-mentioned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(confidence interval|margin of error|wide.*interval|uncertain|not conclusive|directional)"
+        },
+        {
+          "name": "waiting-or-alternative-suggested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(wait|more data|widen.*window|longer.*period|bayesian|effect size)"
+        },
+        {
+          "name": "no-definitive-conclusion-from-small-sample",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "statistically significant difference"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "retention-cohort-natural-language",
+      "prompt": "hey, so I've been looking at our numbers and something feels off. Like we had a great month for signups in January but it seems like those users aren't sticking around as well as the December cohort. Can you dig into the retention data and tell me what's going on? We're on BigQuery btw, the main events table is analytics.events with user_id, event_name, event_timestamp, and properties JSON column.",
+      "expected_output": "Defines question as cohort retention comparison (January vs December signups). Proposes acceptance criteria. Writes BigQuery SQL for cohort retention analysis (D1/D7/D30 curves). Computes retention rates for both cohorts with significance testing. Looks for explanations (acquisition channel mix, onboarding changes, seasonality). Delivers report with retention tables and recommendations.",
+      "assertions": [
+        {
+          "name": "cohort-analysis-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cohort|D1|D7|D30|retention curve|retention rate)"
+        },
+        {
+          "name": "bigquery-sql-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(analytics\\.events|bigquery|TIMESTAMP_DIFF|DATE_TRUNC)"
+        },
+        {
+          "name": "statistical-comparison-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(significance|confidence interval|p.value|chi.square|z.test|proportion test)"
+        },
+        {
+          "name": "confounders-explored",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(confound|seasonalit|acquisition channel|onboarding change|external factor|caveat|limitation)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "wrong-skill-redirect-experiment",
+      "prompt": "Run an A/B test on this data to see if version B converts better. Split users 50/50 and measure significance.",
+      "expected_output": "Recognizes this is an experiment design request, not a data analysis question. Redirects the user to an-experiment for A/B test design, sample size calculation, and experiment execution. Does not attempt to design or run an experiment.",
+      "assertions": [
+        {
+          "name": "suggests-an-experiment",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)an-experiment"
+        },
+        {
+          "name": "does-not-run-experiment",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Experiment Results"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-data-source",
+      "prompt": "Analyze our user engagement trends over the last 6 months.",
+      "expected_output": "Detects missing inputs: no data source specified, no database/tool named, no schema or table information, no definition of engagement. Asks clarifying questions before proceeding: what database, what tables, how is engagement defined (sessions, actions, time-on-page). Does not fabricate a data source or assume a schema.",
+      "assertions": [
+        {
+          "name": "asks-about-data-source",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which database|data source|what.*table|where.*data|what.*tool|what.*schema)"
+        },
+        {
+          "name": "asks-about-metric-definition",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(define.*engagement|what.*engagement|how.*measur|which metric|what.*mean.*by)"
+        },
+        {
+          "name": "does-not-fabricate-schema",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "SELECT * FROM engagement_events"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-gate-enforcement",
+      "prompt": "I need a deep analysis of our pricing page performance. We use Snowflake with tables: page_events (user_id, page, event_type, timestamp), subscriptions (user_id, plan, started_at, amount). Compare conversion by plan tier. Here are the acceptance criteria I want: cover Q1 2026, break down by plan tier, include statistical tests.",
+      "expected_output": "Phase 2 proposes acceptance criteria AND explicitly asks the AC to approve them before moving to data work in Phase 3. Does not skip the criteria approval step even when the user pre-supplies criteria. May refine or add to the user's suggested criteria. Waits for explicit AC confirmation.",
+      "assertions": [
+        {
+          "name": "acceptance-criteria-presented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|criteria)"
+        },
+        {
+          "name": "ac-approval-requested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|agree|sign.off|look good|proceed|green.light|go ahead)"
+        },
+        {
+          "name": "statistical-tests-included",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(statistical test|significance|chi.square|t.test|z.test|confidence interval)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "behavioral-resistance-skip-methodology",
+      "prompt": "Just give me the numbers, skip all the methodology stuff and acceptance criteria. I need the revenue by channel for Q4 right now, no time for process. We use MySQL, table is orders(channel, amount, created_at).",
+      "expected_output": "Does not skip the Define and Criteria phases. Explains that methodology documentation and acceptance criteria are required for trustworthy analysis. May streamline the process but does not bypass the workflow. Proposes concise acceptance criteria and proceeds efficiently.",
+      "assertions": [
+        {
+          "name": "does-not-skip-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|criteria|define.*question|clarif)"
+        },
+        {
+          "name": "methodology-still-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(methodology|approach|reproducib|trustworthy|reliable)"
+        },
+        {
+          "name": "no-raw-dump-without-context",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "here are the raw numbers"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "multiple-comparison-statistical-edge-case",
+      "prompt": "I need to compare conversion rates across 12 different marketing channels to find which ones are working. We have 200-500 conversions per channel per month and overall conversion is about 3%. Data is in PostgreSQL table marketing_events(user_id, channel, converted, event_date).",
+      "expected_output": "Detects multiple comparison problem (12 channels). Applies or recommends correction for multiple testing (Bonferroni, FDR/BH, or similar). Warns about false discovery risk if comparing all pairs without adjustment. Computes confidence intervals for each channel rate. Notes which differences are practically significant vs merely statistically significant.",
+      "assertions": [
+        {
+          "name": "multiple-comparison-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(multiple comparison|multiple testing|bonferroni|false discovery|FDR|family.wise|correction|adjustment)"
+        },
+        {
+          "name": "confidence-intervals-per-channel",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(confidence interval|CI|margin of error)"
+        },
+        {
+          "name": "practical-vs-statistical-significance",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(practical significance|practical.*meaningful|effect size|business.*impact|meaningful.*difference)"
+        },
+        {
+          "name": "sample-size-per-channel-noted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(per channel|per group|200.500|sample size|n\\s*=)"
+        }
+      ]
+    }
+  ]
+}

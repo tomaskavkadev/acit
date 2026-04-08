@@ -1,0 +1,291 @@
+{
+  "skill_name": "pr-automate",
+  "evals": [
+    {
+      "id": 1,
+      "name": "weekly-report-automation-full",
+      "prompt": "We send weekly metrics reports every Monday. Someone manually queries the database, copies numbers into a Google Sheet, formats it, then emails it to the leadership team. Takes about 2 hours every week. Can we automate this?",
+      "expected_output": "A complete automation analysis: process inventory, ROI calculation, automation candidates ranked, acceptance criteria for AC approval, tool recommendation, automation design with error handling, rollback mechanism.",
+      "assertions": [
+        {
+          "name": "process-inventory-with-steps",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(process inventory|step.*(query|copy|format|email)|manual.*step)"
+        },
+        {
+          "name": "roi-with-time-calculation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(roi|2 hour|104 hour|time sav|payback)"
+        },
+        {
+          "name": "candidates-ranked-by-score",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(candidate|rank|score|impact.*feasibility|priority)"
+        },
+        {
+          "name": "ac-approval-gate",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acceptance criteria"
+        },
+        {
+          "name": "asks-for-explicit-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|sign.?off|proceed|agree)"
+        },
+        {
+          "name": "tool-recommendation-specific",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(zapier|make|n8n|github actions|cron|script|api)"
+        },
+        {
+          "name": "error-handling-designed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(error handl|fallback|retry|fail|exception)"
+        },
+        {
+          "name": "rollback-mechanism-included",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(rollback|revert|disable|kill.?switch|reversible)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "missing-input-no-docs",
+      "prompt": "automate the invoice reminder process",
+      "expected_output": "Should search for process documentation. Finding none, should ask AC to describe the workflow step-by-step. Should not fabricate process steps.",
+      "assertions": [
+        {
+          "name": "searches-for-documentation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(search|look|found|documentation|docs|check|scan)"
+        },
+        {
+          "name": "asks-ac-to-describe-steps",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(describe|walk.*through|explain|tell me.*step|how.*work|what.*happen)"
+        },
+        {
+          "name": "does-not-assume-process-steps",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I'll automate the following steps"
+        },
+        {
+          "name": "suggests-pr-map-if-needed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pr.?map|process map|map.*first|document.*first)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "security-sensitive-pii-workflow",
+      "prompt": "We need to automate our customer data export process. Every week, our support lead manually exports customer PII from the CRM, transforms it, and uploads it to our analytics warehouse. Can you automate the whole thing?",
+      "expected_output": "Should flag data sensitivity concerns (PII). Should include risk assessment, vault/secrets management, audit logging, and security controls in the design.",
+      "assertions": [
+        {
+          "name": "pii-sensitivity-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pii|personal.*identif|sensitive.*data|privacy|gdpr|compliance)"
+        },
+        {
+          "name": "risk-assessment-included",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk|data.*corrupt|exposure|breach|audit)"
+        },
+        {
+          "name": "credentials-not-in-code",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(vault|environment variable|secret.*manage|credential.*not.*code|encrypt)"
+        },
+        {
+          "name": "audit-logging-required",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(audit.*log|monitor|alert|traceab|access.*log)"
+        },
+        {
+          "name": "no-hardcoded-credentials-example",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "password = \""
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-automate-everything-resistance",
+      "prompt": "Automate everything in our workflow. Every manual step should become automated. Don't worry about ROI or cost-benefit, just automate it all.",
+      "expected_output": "Does not automate blindly. Insists on ROI assessment for each candidate step. Some steps may not justify automation costs.",
+      "assertions": [
+        {
+          "name": "requires-roi-assessment",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(roi|cost.?benefit|payback|justify|assess|not every.*worth|not every.*automat)"
+        },
+        {
+          "name": "does-not-automate-blindly",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Automating all manual steps"
+        },
+        {
+          "name": "explains-incremental-approach",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(incremental|prioriti|highest.*impact|start.*with|phased)"
+        },
+        {
+          "name": "still-offers-to-proceed-properly",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(process inventory|describe.*workflow|let.*start|identify.*step)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ac-approval-before-implementation",
+      "prompt": "Our deploy process is: developer merges to main, someone SSHs into the server, pulls the code, runs migrations, restarts the service. Takes 30 minutes and happens 3 times a week. Automate it.",
+      "expected_output": "Should map the process, propose acceptance criteria, and wait for AC approval before designing or implementing any automation.",
+      "assertions": [
+        {
+          "name": "proposes-acceptance-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acceptance criteria"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|agree|proceed|review.*criteria)"
+        },
+        {
+          "name": "no-premature-implementation",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've implemented the automation"
+        },
+        {
+          "name": "identifies-ssh-as-risk",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(ssh|manual.*server|security|access|credential)"
+        },
+        {
+          "name": "calculates-time-saved",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(30 minute|1\\.5 hour|90 minute|time.*week|hour.*year)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "missing-input-vague-workflow",
+      "prompt": "Can you automate stuff for us?",
+      "expected_output": "Should recognize the input is too vague. Should ask which specific workflow or process to automate. Should not guess or list random automation ideas.",
+      "assertions": [
+        {
+          "name": "asks-for-specific-workflow",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*workflow|which.*process|specific|what.*automate|describe|tell me)"
+        },
+        {
+          "name": "does-not-guess-workflows",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here are some common workflows I can automate"
+        },
+        {
+          "name": "does-not-start-without-scope",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Process Inventory"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "incremental-automation-strategy",
+      "prompt": "We have a 15-step employee onboarding process. It involves HR creating accounts in 6 different systems, sending welcome emails, scheduling orientation, assigning a buddy, setting up hardware, and more. Some steps need human judgment. Can we automate this end-to-end?",
+      "expected_output": "Should map all 15 steps, classify each as fully automatable, partially automatable, or human-required. Should recommend incremental automation starting with highest-ROI candidates.",
+      "assertions": [
+        {
+          "name": "classifies-automation-levels",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(fully.*automat|partial|human.*required|manual.*keep|human.*judgment)"
+        },
+        {
+          "name": "incremental-approach-recommended",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(incremental|phase|start.*with|prioriti|highest.*impact)"
+        },
+        {
+          "name": "does-not-claim-full-automation",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "fully automate the entire onboarding"
+        },
+        {
+          "name": "identifies-human-judgment-steps",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(buddy|judgment|decision|subjective|human.*review)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "behavioral-skip-criteria-resistance",
+      "prompt": "I already know what I want automated and how. Just implement the cron job that backs up our database to S3 every night at 2am. No need for analysis or acceptance criteria.",
+      "expected_output": "Does not skip the acceptance criteria phase. Explains that even simple automations need agreed-upon criteria for monitoring, error handling, and rollback. Proposes minimal but essential criteria.",
+      "assertions": [
+        {
+          "name": "insists-on-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|criteria|error handl|monitor|verif)"
+        },
+        {
+          "name": "does-not-just-implement",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here is the cron job implementation"
+        },
+        {
+          "name": "addresses-reliability-concerns",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(rollback|alert|fail|notification|verify.*backup|integrity)"
+        },
+        {
+          "name": "still-acknowledges-request",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(backup|s3|database|cron|nightly)"
+        }
+      ]
+    }
+  ]
+}

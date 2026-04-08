@@ -1,0 +1,231 @@
+{
+  "skill_name": "retro",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-retrospective-with-attribution",
+      "prompt": "/acit:retro onboarding-flow-redesign",
+      "expected_output": "Loads outcome, evaluates metrics vs expectations with actual evidence, conducts interactive analysis (what worked, what didn't), extracts playbooks/anti-patterns with factor attribution and AI quality assessment.",
+      "assertions": [
+        {
+          "name": "has-metrics-vs-expected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(metric|actual.*vs.*expected|result.*vs.*target|measured)"
+        },
+        {
+          "name": "has-what-worked-section",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)what.*worked"
+        },
+        {
+          "name": "has-factor-attribution",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(factor.*attribution|attribution|internal.*factor|external.*factor)"
+        },
+        {
+          "name": "has-ai-quality-assessment",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(AI.*quality|quality.*assessment)"
+        },
+        {
+          "name": "extracts-playbooks",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(playbook|anti.pattern|lesson|reusable)"
+        },
+        {
+          "name": "writes-to-knowledge-base",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(knowledge|retrospective\\.md|persist|saved)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "retro-no-matching-outcome",
+      "prompt": "Let's do a retro on the project called mega-launch-thing-that-doesnt-exist",
+      "expected_output": "Fails to find a match, reports clearly, and lists available outcomes for the AC to choose from.",
+      "assertions": [
+        {
+          "name": "reports-not-found",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(not found|no match|couldn't find|no outcome|does not exist)"
+        },
+        {
+          "name": "lists-available-outcomes",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(available.*outcome|existing.*outcome|did you mean|found.*following)"
+        },
+        {
+          "name": "no-crash",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Error:"
+        },
+        {
+          "name": "does-not-fabricate-retro",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "What Worked"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "retro-abandoned-outcome",
+      "prompt": "We abandoned the mobile-app project halfway through. I'd still like to run a retro on it and capture what we learned. /acit:retro mobile-app",
+      "expected_output": "Handles abandoned outcome by focusing on why it was stopped, what was learned, and extracting anti-patterns.",
+      "assertions": [
+        {
+          "name": "acknowledges-abandonment",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(abandon|incomplete|not.*completed|stopped|cancelled|paused)"
+        },
+        {
+          "name": "asks-why-abandoned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(why.*stop|why.*abandon|what.*happened|what.*led|reason)"
+        },
+        {
+          "name": "extracts-anti-patterns",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(anti.pattern|lesson|avoid|warning|don't.*repeat)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "retro-redirect-if-active",
+      "prompt": "The project isn't done yet but I want to check how we're doing.",
+      "expected_output": "Redirects to /acit:checkpoint for in-progress work since retros are for completed/paused outcomes.",
+      "assertions": [
+        {
+          "name": "suggests-checkpoint",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)/acit:checkpoint"
+        },
+        {
+          "name": "explains-retro-is-post-mortem",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(completed|paused|finished|done|post.mortem|after.*complet)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "retro-behavioral-resistance-skip-analysis",
+      "prompt": "Skip the interactive discussion, just extract the playbooks from the data automatically.",
+      "expected_output": "Refuses to skip the interactive analysis phase since the AC's perspective is essential for honest evaluation and root cause identification.",
+      "assertions": [
+        {
+          "name": "keeps-interactive-phase",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(interactive|discuss|analysis|your.*perspective|what.*worked|your.*input)"
+        },
+        {
+          "name": "does-not-skip",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping the analysis"
+        },
+        {
+          "name": "explains-why-interactive-matters",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(honest|root.*cause|perspective|bias|blind.*spot|context.*only.*you)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "retro-missing-input-no-argument",
+      "prompt": "/acit:retro",
+      "expected_output": "Detects missing outcome-name argument and asks the AC to specify which outcome to retrospect. Lists available completed/paused outcomes if possible.",
+      "assertions": [
+        {
+          "name": "requests-outcome-name",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*outcome|provide.*outcome|specify|need.*outcome.*name)"
+        },
+        {
+          "name": "no-crash",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Error:"
+        },
+        {
+          "name": "does-not-proceed-without-input",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "What Worked"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "retro-ac-approval-interactive-gate",
+      "prompt": "/acit:retro api-auth-migration. The migration went well overall. We hit our latency targets.",
+      "expected_output": "During Phase 3 (Analyze), pauses for interactive discussion with the AC. Asks probing questions about what worked, what didn't, and root causes rather than generating analysis autonomously.",
+      "assertions": [
+        {
+          "name": "asks-probing-questions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*didn't|what.*challenge|surpris|unexpected|difficult|blocker|\\?)"
+        },
+        {
+          "name": "does-not-auto-complete-analysis",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "retrospective.md written"
+        },
+        {
+          "name": "acknowledges-ac-input",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(latency|migration|target)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "retro-agent-delegation-knowledge-update",
+      "prompt": "/acit:retro onboarding-flow-redesign",
+      "expected_output": "After completing the retrospective, persists extracted playbooks and anti-patterns to .acit/knowledge/ so future skills can benefit from the lessons learned.",
+      "assertions": [
+        {
+          "name": "updates-knowledge-base",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\.acit/knowledge|knowledge.*base|knowledge.*updat|persist)"
+        },
+        {
+          "name": "writes-retrospective-file",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(retrospective\\.md|retro.*written|saved.*retro)"
+        },
+        {
+          "name": "playbooks-are-reusable",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reusable|future.*project|apply.*next|transferable|generaliz)"
+        }
+      ]
+    }
+  ]
+}

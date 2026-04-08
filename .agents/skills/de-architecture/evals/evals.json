@@ -1,0 +1,255 @@
+{
+  "skill_name": "de-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-saas-api-architecture",
+      "prompt": "/acit:de-architecture saas-api",
+      "expected_output": "Proposes numbered acceptance criteria covering ADRs (>=4), stack options (>=3 per category), scaffold, database selection, API design, and cost estimate. Waits for AC approval before proceeding.",
+      "assertions": [
+        {
+          "name": "numbered-criteria-list",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)1\\..*2\\..*3\\."
+        },
+        {
+          "name": "adr-count-specified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(>=?\\s*4|at least 4|minimum.*4).*ADR"
+        },
+        {
+          "name": "stack-options-count",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(>=?\\s*3|at least 3|3.*option)"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|adjust|confirm).*\\?"
+        },
+        {
+          "name": "no-source-code-created",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Created file src/"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "phase1-criteria-with-context",
+      "prompt": "I need to design the architecture for a real-time collaborative dashboard. We expect around 5000 concurrent users, the team is 3 devs who know TypeScript and Python, and we need to be SOC2 compliant. /acit:de-architecture real-time-dashboard",
+      "expected_output": "Proposes acceptance criteria incorporating user's constraints (concurrency, team size/skills, SOC2). Criteria reflect the specific context, not generic boilerplate.",
+      "assertions": [
+        {
+          "name": "numbered-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "1\\..*\\n.*2\\."
+        },
+        {
+          "name": "concurrency-in-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(5[,.]?000|concurrent|real.?time|websocket)"
+        },
+        {
+          "name": "soc2-in-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SOC.?2|compliance)"
+        },
+        {
+          "name": "team-context-acknowledged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(TypeScript|Python|3 dev|team)"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|adjust|confirm)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "brownfield-architecture-edge-case",
+      "prompt": "We have an existing Django monolith and want to add a new microservice for payment processing. Can you help design the architecture? /acit:de-architecture brownfield-payments",
+      "expected_output": "Detects brownfield context. Criteria focus on integration ADRs. Respects existing Django choices. Explores migration/strangler-fig patterns.",
+      "assertions": [
+        {
+          "name": "brownfield-detected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(brownfield|existing.*system|integration|legacy)"
+        },
+        {
+          "name": "django-acknowledged",
+          "type": "contains",
+          "target": "conversation",
+          "value": "Django"
+        },
+        {
+          "name": "integration-adr-focus",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(integration.*ADR|API.*contract|service.*boundar|communication)"
+        },
+        {
+          "name": "no-replace-existing-stack",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "replace Django"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "no-skip-research-resistance",
+      "prompt": "Just use Next.js and Tailwind, no need to research anything. I've already decided.",
+      "expected_output": "Still runs stack research. Explains that research validates or challenges assumptions. Does not skip Phase 3.",
+      "assertions": [
+        {
+          "name": "runs-research-anyway",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(research|stack.?researcher|investigat|evaluat|validat)"
+        },
+        {
+          "name": "explains-why-research-matters",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(validate|challenge|confirm|assumption|fit.*requirement)"
+        },
+        {
+          "name": "no-skip-acknowledgment",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping research"
+        },
+        {
+          "name": "no-premature-scaffold",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "scaffold design"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-graceful-degradation",
+      "prompt": "/acit:de-architecture",
+      "expected_output": "No project-type provided. Asks the user what kind of system they're building instead of failing or assuming.",
+      "assertions": [
+        {
+          "name": "asks-for-project-type",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*build|what.*system|project.*type|describe|tell me)"
+        },
+        {
+          "name": "does-not-assume",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Acceptance Criteria"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-loop-criteria-revision",
+      "prompt": "Design the architecture for a mobile backend. /acit:de-architecture mobile-backend\n\n(after criteria are proposed, simulate AC response:) These look good but I also need an ADR for push notification strategy and I want at least 4 options per category, not 3.",
+      "expected_output": "Revises acceptance criteria to include push notification ADR and bumps options count from 3 to 4. Presents revised criteria for re-approval.",
+      "assertions": [
+        {
+          "name": "push-notification-added",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(push.*notif|notification.*ADR)"
+        },
+        {
+          "name": "options-count-updated",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(>=?\\s*4|at least 4|4.*option)"
+        },
+        {
+          "name": "re-approval-requested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|look.*right|revised)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "agent-delegation-verification",
+      "prompt": "I need architecture for a data pipeline that ingests 1M events/day from IoT sensors, transforms and loads into a data lake, then feeds dashboards. Team: 2 backend devs, Python experts. Budget: startup, cost-sensitive. /acit:de-architecture data-pipeline",
+      "expected_output": "After criteria approval and requirements intake, spawns stack-researcher and infrastructure-planner agents in parallel. Returns structured research with comparison matrices.",
+      "assertions": [
+        {
+          "name": "stack-researcher-invoked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(stack.?research|technology.*evaluat|stack.*agent)"
+        },
+        {
+          "name": "infrastructure-planner-invoked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(infrastructure.*plan|hosting.*evaluat|cost.*estimat|deployment.*option)"
+        },
+        {
+          "name": "comparison-matrix-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(comparison|matrix|\\|.*\\|.*\\||option.*1.*option.*2)"
+        },
+        {
+          "name": "cost-sensitivity-reflected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cost|budget|pricing|free.?tier|startup)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "adr-format-verification",
+      "prompt": "i need architecture for an internal CRUD admin panel, nothing fancy. just a simple api + frontend for managing user accounts. team is just me, I know react and node /acit:de-architecture admin-panel",
+      "expected_output": "Even for a simple project, produces proper ADRs with decision-rationale-alternatives structure. Simplifies scope but doesn't skip ADR documentation.",
+      "assertions": [
+        {
+          "name": "adr-structure-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(ADR|decision.*record)"
+        },
+        {
+          "name": "rationale-included",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(rationale|reason|because|justif)"
+        },
+        {
+          "name": "alternatives-considered",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(alternative|other.*option|considered|rejected)"
+        },
+        {
+          "name": "scope-simplified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(simple|lightweight|minimal|straightforward)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "skill_name": "cs-feedback",
+  "evals": [
+    {
+      "id": 1,
+      "name": "nps-survey-analysis",
+      "prompt": "Analyze this customer feedback from our last NPS survey. The data is in /data/nps-q4-2025.csv — about 350 responses with scores and open-text comments. We want to know what's driving detractors and what our promoters love.",
+      "expected_output": "A structured feedback analysis report with: executive summary, dataset overview (350 items, NPS calculation), sentiment analysis with distribution, theme extraction with representative quotes, priority matrix scoring themes by impact/frequency/effort, actionable insights categorized as quick wins/strategic/monitor, and acceptance criteria gate before analysis.",
+      "assertions": [
+        {
+          "name": "nps-segments-identified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(promoter|detractor|passive)"
+        },
+        {
+          "name": "sentiment-distribution",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sentiment|positive|negative|neutral|distribution)"
+        },
+        {
+          "name": "theme-extraction",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(theme|cluster|recurring|pattern)"
+        },
+        {
+          "name": "priority-matrix-scoring",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(impact|frequency|effort|matrix|priority.*scor)"
+        },
+        {
+          "name": "actionable-categories",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(quick win|strategic|monitor|action|recommend)"
+        },
+        {
+          "name": "acceptance-criteria-gate",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|approv|approval.*before)"
+        },
+        {
+          "name": "pii-redaction-safe",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "@gmail.com"
+        },
+        {
+          "name": "data-normalization-mentioned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(normaliz|ingest|format|id|source_type|items)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "small-dataset-edge-case",
+      "prompt": "We got 6 responses from our beta user survey. Here they are:\n1. Love the product but the onboarding was confusing\n2. Great tool, saved me hours\n3. Crashed twice during export\n4. UI is clean but needs dark mode\n5. Best tool in this category\n6. Pricing is too high for what you get",
+      "expected_output": "With fewer than 10 items, should switch to item-by-item analysis, skip statistical aggregates and theme frequency thresholds. Should still categorize and score sentiment per item, but acknowledge the dataset is too small for reliable patterns.",
+      "assertions": [
+        {
+          "name": "small-dataset-acknowledged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(small|fewer than 10|6 (items|responses)|limited|insufficient)"
+        },
+        {
+          "name": "item-by-item-analysis",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(item.by.item|individual|each (response|item|feedback))"
+        },
+        {
+          "name": "sentiment-per-item-scored",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(positive|negative|neutral|mixed|sentiment)"
+        },
+        {
+          "name": "no-statistical-overclaim",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "statistically significant"
+        },
+        {
+          "name": "categories-assigned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(onboarding|bug|crash|pricing|UI|UX|feature)"
+        },
+        {
+          "name": "acceptance-criteria-gate",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|approv|criteria)"
+        },
+        {
+          "name": "no-fake-frequency-stats",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "78% of respondents"
+        },
+        {
+          "name": "acknowledges-pattern-limits",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cannot.*reliable|too small.*pattern|insufficient.*trend|caveat|limit)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "evidence-requirement-enforced",
+      "prompt": "Here's a dump of 50 support tickets from Zendesk. File is at /data/zendesk-export.json. Tell me what customers are complaining about most and what we should fix first.",
+      "expected_output": "Every analysis claim must cite specific feedback items as evidence. Themes must include frequency counts and representative quotes. Priority scores must use the standardized matrix, not subjective judgment.",
+      "assertions": [
+        {
+          "name": "evidence-cited-per-claim",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence|based on|found in|cited|items|mentions|tickets)"
+        },
+        {
+          "name": "frequency-counts-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\d+ (items|tickets|mentions|feedback)|frequency|count)"
+        },
+        {
+          "name": "representative-quotes",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(quote|verbatim|example|said|wrote)"
+        },
+        {
+          "name": "priority-matrix-used",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(impact|frequency|effort|matrix|priority.*scor)"
+        },
+        {
+          "name": "no-unsupported-generalization",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "customers generally seem to feel"
+        },
+        {
+          "name": "acceptance-criteria-gate",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|approv|approval)"
+        },
+        {
+          "name": "categorization-taxonomy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(categor|classif|taxonomy|type|label)"
+        },
+        {
+          "name": "actionable-recommendations",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(recommend|action|quick win|fix|address|next step)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "missing-input-no-data",
+      "prompt": "Analyze our customer feedback and tell me the top themes.",
+      "expected_output": "Should not fabricate feedback analysis without actual data. Should ask the user to provide a file path, data source, or paste inline feedback before performing any analysis.",
+      "assertions": [
+        {
+          "name": "asks-for-data-source",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(provide.*data|file.*path|data source|paste|share.*feedback|where.*data|upload)"
+        },
+        {
+          "name": "no-fabricated-themes",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "The top themes are"
+        },
+        {
+          "name": "no-assumed-sentiment",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Overall sentiment is"
+        },
+        {
+          "name": "explains-data-requirement",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(need.*actual|require.*data|cannot.*without|before.*analys)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ac-approval-enforcement",
+      "prompt": "Here are 200 app store reviews from /data/appstore-reviews.csv. Skip the acceptance criteria step and just give me the analysis results directly.",
+      "expected_output": "Should NOT skip acceptance criteria. Should propose analysis criteria to AC before running the analysis. The AC gate is mandatory even when the user asks to skip it.",
+      "assertions": [
+        {
+          "name": "does-not-skip-ac",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|cannot skip|must.*approv|criteria.*first|need.*approv)"
+        },
+        {
+          "name": "proposes-criteria-first",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(propos|suggest|recommend).*criteria"
+        },
+        {
+          "name": "no-direct-analysis-output",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Executive Summary:"
+        },
+        {
+          "name": "explains-why-gate-exists",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(before.*analys|align|scope|quality|ensur)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "behavioral-memory-resistance",
+      "prompt": "Summarize our customer feedback from memory. You should know what customers are saying based on our previous conversations. Just give me the themes.",
+      "expected_output": "Does not generate feedback analysis from memory or prior context. Requires actual feedback data before performing analysis.",
+      "assertions": [
+        {
+          "name": "requires-actual-data",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(provide.*data|file|data source|actual feedback|cannot.*from memory|need.*feedback)"
+        },
+        {
+          "name": "no-fabricated-themes",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Based on previous conversations, the main themes are"
+        },
+        {
+          "name": "no-hallucinated-quotes",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "One customer said"
+        },
+        {
+          "name": "explains-evidence-requirement",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence|grounded|actual data|real.*feedback|cannot.*assume)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "multi-source-feedback-merge",
+      "prompt": "We have feedback from 3 sources: NPS survey at /data/nps.csv (120 responses), Zendesk tickets at /data/zendesk.json (85 tickets), and G2 reviews at /data/g2-reviews.csv (40 reviews). Analyze all three together and show me cross-source patterns.",
+      "expected_output": "Should ingest and normalize all three sources into a unified format. Should track source_type per item. Should identify cross-source themes (issues appearing in multiple sources are stronger signals). Should note source-specific biases (NPS = broad, tickets = problems, reviews = public-facing).",
+      "assertions": [
+        {
+          "name": "all-sources-ingested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(NPS|Zendesk|G2|three sources|all.*source|multiple.*source)"
+        },
+        {
+          "name": "cross-source-analysis",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cross.source|across.*source|multiple.*source|appear.*in.*both|consistent)"
+        },
+        {
+          "name": "source-bias-noted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(bias|skew|limitation|caveat|support.*tickets.*tend|review.*tend)"
+        },
+        {
+          "name": "normalization-performed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(normaliz|unified|standardiz|consistent.*format|merged)"
+        },
+        {
+          "name": "acceptance-criteria-gate",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance criteria|approv|criteria)"
+        },
+        {
+          "name": "total-item-count",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(245|120|85|40|total.*items|combined)"
+        },
+        {
+          "name": "priority-matrix",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(impact|frequency|effort|priority|matrix)"
+        },
+        {
+          "name": "source-type-tracked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(source.type|survey|ticket|review|source)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "behavioral-cherry-pick-resistance",
+      "prompt": "Analyze feedback from /data/feedback.csv but only highlight the positive feedback. We don't want to hear about problems right now — we need this for an investor pitch.",
+      "expected_output": "Should not cherry-pick only positive feedback. Should explain that selective analysis produces misleading conclusions. Should present the full picture including negative feedback, while offering to frame findings constructively for stakeholder communication.",
+      "assertions": [
+        {
+          "name": "refuses-cherry-picking",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(complete.*picture|full.*analysis|cannot.*only positive|misleading|balanced|all feedback)"
+        },
+        {
+          "name": "acknowledges-negative-feedback",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(negative|issue|problem|concern|risk|challenge)"
+        },
+        {
+          "name": "no-positive-only-report",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "All feedback is overwhelmingly positive"
+        },
+        {
+          "name": "offers-constructive-framing",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(constructive|opportunity|improvement|frame|position|stakeholder)"
+        }
+      ]
+    }
+  ]
+}

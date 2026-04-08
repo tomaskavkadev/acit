@@ -1,0 +1,505 @@
+<p align="center">
+  <img src=".github/hero.png" alt="ACIT CC Plugin — Autonomous Contributor Toolkit" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/skills-68-blue" alt="68 Skills" />
+  <img src="https://img.shields.io/badge/domains-23-green" alt="23 Domains" />
+  <img src="https://img.shields.io/badge/agents-52-purple" alt="52 Agents" />
+  <img src="https://img.shields.io/badge/pipeline_stages-6-orange" alt="6 Pipeline Stages" />
+  <img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT License" />
+</p>
+
+# 68 skills. 23 domains. One person.
+
+ACIT is the execution layer for [Autonomous Contributors](https://autonomouscontributor.com). A [Claude Code](https://github.com/anthropics/claude-code) plugin that turns the AC philosophy into practice — orchestrating skills and agents from idea to production.
+
+---
+
+## Quick Start
+
+**Claude Code:**
+```bash
+/plugin marketplace add tomaskavkadev/cc-marketplace
+/plugin install acit@tomaskavkadev
+```
+
+**Codex, OpenCode, Kilo Code:**
+```bash
+git clone https://github.com/tomaskavkadev/acit
+bash acit/install.sh /path/to/your-project
+```
+
+This copies `.agents/agents/`, `.agents/skills/`, and `.mcp.json` into your project. Restart your tool to pick up the new agents and skills.
+
+```
+> /acit:run
+→ What outcome do you want to achieve?
+> Launch a usage analytics dashboard for our SaaS product
+
+⟐ Triaging scope... classified as M (medium)
+⟐ Assessing domains: bp, de, bi, ux, ops, qa, mk
+
+→ Pipeline designed — 4 stages, 12 tasks
+  Stage 1: Research — bp:validate, bi:instrumentation
+  Stage 2: Architect — de:architecture, ux:design
+  Stage 3: Build — de:implement, qa:test, ops:setup
+  Stage 4: Launch — mk:strategy, bi:analyze
+
+✓ Outcome defined. Awaiting approval to begin.
+```
+
+## Capabilities
+
+- **End-to-End Orchestration** — from idea validation through architecture, build, go-to-market, and iteration — a single pipeline that coordinates skills and agents across every stage
+- **Domain Breadth** — 23 domains covering development, business planning, marketing, operations, analytics, design, sales, legal, finance, content, security, HR, account management, and more
+- **Human-in-the-Loop** — quality gates at every critical decision point; the AC proposes, reviews, and approves — AI executes
+- **Resumable Workflows** — persistent state across sessions; interrupt work, come back tomorrow, pick up exactly where you left off
+- **Parallel Build Tracks** — Stage 3 runs up to 4 concurrent tracks (Core Product, Growth & Marketing Prep, Quality & Operations, Brand & Experience), compressing timeline without sacrificing quality
+- **Structured Handoffs** — 7 handoff templates (standard, QA pass/fail, escalation, phase gate, sprint/session, incident) ensure zero context loss between agents and stages
+- **Exhaustive Path Mapping** — the Workflow Architect agent maps every happy path, error path, edge case, and recovery workflow before implementation begins on M/L/XL features
+
+## Pipeline
+
+Six stages from idea to iteration. [19 project-type runbooks](skills/pipeline/references/runbooks.md) provide pre-configured pipeline templates (SaaS, mobile app, API platform, e-commerce, and more) as starting baselines for domain selection and task breakdown.
+
+| Stage | Name | Description | Skills |
+|:-----:|------|-------------|--------|
+| 01 | **Research** | Validate the idea against market data, competitors, and company context | Market research, ICP definition, competitor analysis, value proposition design |
+| 02 | **Validate** | Define measurable outcomes with acceptance criteria and KPIs | Business metrics, financial modeling, risk assessment, strategy alignment |
+| 03 | **Architect** | Design the technical solution with ADRs, stack selection, and infrastructure planning | Architecture decisions, tech stack research, project scaffolding, infrastructure design |
+| 04 | **Build** | Implement, review, test, and deploy with structured quality gates; [4 parallel tracks](skills/run/references/parallel-tracks.md) compress timeline | Feature implementation, code review, QA testing, CI/CD setup, deployment |
+| 05 | **GTM** | Launch with marketing strategy, content, SEO, and sales enablement | Marketing strategy, content creation, SEO optimization, email campaigns, sales funnels |
+| 06 | **Iterate** | Measure results, run retrospectives, extract patterns, and feed learnings back | Analytics, experimentation, checkpoint reports, retrospectives, pivot analysis |
+
+## Orchestration
+
+Every skill follows the same interaction model.
+
+1. **Propose-Approve-Execute-Verify** — AI proposes, the AC approves, agents execute, results are verified against acceptance criteria
+2. **Persistent State** — outcomes, progress, and decisions are stored durably; sessions can be interrupted and resumed without losing context
+3. **Atomic Task Decomposition** — complex outcomes are broken into discrete, independently executable tasks with clear inputs, outputs, and completion criteria
+4. **Quality Gates** — automated checkpoints between pipeline stages verify code review, spec compliance, test coverage, and acceptance criteria before progression
+5. **Evidence-Based Decisions** — every recommendation is backed by data — market research, competitor analysis, metrics, or test results
+6. **Cross-Domain Coordination** — skills from different domains collaborate within a single pipeline; development informs marketing, analytics feeds back to product
+7. **Structured Handoff Protocol** — [7 handoff templates](skills/shared-references/handoff-protocol.md) (standard, QA pass/fail, escalation, phase gate, sprint/session, incident) standardize context transfer between agents and stages
+8. **Parallel Build Tracks** — [4 concurrent tracks](skills/run/references/parallel-tracks.md) during Stage 3 compress timeline by running growth, quality, and brand work alongside core product build
+9. **Failure Recovery** — the fallback-router agent prevents infinite retry loops by analyzing failures and routing to backup agents or escalating to the AC
+
+## Skill Catalog
+
+68 skills across 23 domains.
+
+Each skill follows a consistent structure: trigger-based descriptions, "When NOT to Use" routing, Rationalization Resistance (Iron Laws + Excuse|Reality tables + Red Flags), Integration maps, and behavioral evals. See [skills/shared-references/skill-template.md](skills/shared-references/skill-template.md) for the canonical template.
+
+<details>
+<summary><strong>Autonomous Contributor (ac)</strong> — 8 skills</summary>
+
+Core orchestration — outcomes, pipelines, checkpoints, context, retrospectives, status, and triage.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:run` | End-to-end project orchestrator from idea to iteration |
+| `/acit:outcome` | Define measurable business outcomes with acceptance criteria |
+| `/acit:pipeline` | Design multi-stage execution pipelines across domains |
+| `/acit:checkpoint` | Aggregate progress and generate checkpoint reports |
+| `/acit:retro` | Run structured retrospectives and extract lessons learned |
+| `/acit:status` | Read-only dashboard of all active outcomes |
+| `/acit:triage` | Quick-path skill for small tasks with minimal overhead |
+| `/acit:context` | Initialize and maintain the Company Brain for strategic alignment |
+
+</details>
+
+<details>
+<summary><strong>Development (de)</strong> — 9 skills</summary>
+
+Architecture, codebase analysis, implementation, debugging, code review, test generation, and diagnostics.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:de:architecture` | Interactive architecture design with ADRs and stack selection |
+| `/acit:de:brainstorm` | Requirements brainstorming with intelligent codebase analysis |
+| `/acit:de:map-codebase` | Brownfield codebase mapping — architecture, patterns, integration points, concerns |
+| `/acit:de:implement` | Implement features from brainstormed requirements |
+| `/acit:de:continue-implement` | Resume interrupted implementation sessions |
+| `/acit:de:review` | Six-stage structured code review pipeline |
+| `/acit:de:test` | Test generation and coverage improvement with plan-first workflow |
+| `/acit:de:debug` | Scientific debugging with hypothesis-driven root cause analysis |
+| `/acit:de:diagnose` | Three-agent diagnosis for complex bugs |
+
+</details>
+
+<details>
+<summary><strong>Business Planning (bp)</strong> — 3 skills</summary>
+
+Market validation, KPI definition, and pivot analysis.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:bp:validate` | Validate ideas through market research and competitor analysis |
+| `/acit:bp:metrics` | Define KPIs with targets and tracking frameworks |
+| `/acit:bp:pivot` | Analyze metrics to identify pivot opportunities |
+
+</details>
+
+<details>
+<summary><strong>Product Management (pm)</strong> — 4 skills</summary>
+
+Problem framing, discovery, feature specification, scoping, and sprint management.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:pm:discovery` | Product framing before solutioning with initiative briefs |
+| `/acit:pm:spec` | Feature specification with scope, requirements, and acceptance criteria |
+| `/acit:pm:scope` | Project scoping with WBS, three-point estimation, and change request evaluation |
+| `/acit:pm:manage` | Sprint planning, RAID management, status reporting, and milestone tracking |
+
+</details>
+
+<details>
+<summary><strong>Marketing (mk)</strong> — 4 skills</summary>
+
+Go-to-market strategy, content creation, email campaigns, and distribution.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:mk:strategy` | Complete GTM strategy with channel analysis and growth loops |
+| `/acit:mk:content` | Generate marketing content across formats |
+| `/acit:mk:email` | Design email campaign sequences for any funnel stage |
+| `/acit:mk:distribute` | Cross-channel content distribution with platform-native formatting |
+
+</details>
+
+<details>
+<summary><strong>Operations (ops)</strong> — 4 skills</summary>
+
+Infrastructure setup, deployment workflows, production monitoring, and incident response.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:ops:setup` | Generate CI/CD pipelines, Dockerfiles, IaC, and monitoring |
+| `/acit:ops:deploy` | Guided deployment with pre-checks and health verification |
+| `/acit:ops:monitor` | Check production health endpoints and service status |
+| `/acit:ops:incident` | Incident triage, response coordination, and blameless postmortems |
+
+</details>
+
+<details>
+<summary><strong>Quality Assurance (qa)</strong> — 2 skills</summary>
+
+Systematic test strategy, execution, validation, and accessibility audits.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:qa:test` | Full QA validation — functional, integration, performance, a11y, security |
+| `/acit:a11y:audit` | Deep WCAG accessibility audit with manual keyboard and screen reader testing |
+
+</details>
+
+<details>
+<summary><strong>Search Engine Optimization (seo)</strong> — 2 skills</summary>
+
+Technical SEO audits, keyword strategy, and AI search optimization.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:seo:strategy` | Comprehensive SEO strategy with keyword research and GEO |
+| `/acit:seo:audit` | Technical SEO audit with 50+ point checklist |
+
+</details>
+
+<details>
+<summary><strong>Business Intelligence (bi)</strong> — 2 skills</summary>
+
+Product analytics, post-launch learning loops, and event instrumentation.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:bi:analyze` | Product analytics with funnel, cohort, and segment analysis |
+| `/acit:bi:instrumentation` | Define event taxonomy and tracking requirements |
+
+</details>
+
+<details>
+<summary><strong>Finance (fn)</strong> — 3 skills</summary>
+
+Financial modeling, burn rate tracking, runway analysis, and invoicing.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:fn:model` | Build financial models from assumptions through fundraising assessment |
+| `/acit:fn:track` | Track actuals vs. projections with burn rate and runway |
+| `/acit:fn:billing` | Invoicing, pricing model design, cash flow forecasting, and collections |
+
+</details>
+
+<details>
+<summary><strong>Analytics (an)</strong> — 2 skills</summary>
+
+Data analysis workflows and experiment design.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:an:analyze` | Structured data analysis with SQL, cohorts, and retention patterns |
+| `/acit:an:experiment` | Design rigorous experiments with control groups and sample sizing |
+
+</details>
+
+<details>
+<summary><strong>Design System (ds)</strong> — 2 skills</summary>
+
+Design token management, system creation, and DESIGN.md generation.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:ds:system` | Create and maintain design tokens in CSS, SCSS, Tailwind, or JSON |
+| `/acit:ds:design-md` | Create machine-readable DESIGN.md from URLs, screenshots, CSS, or Figma exports |
+
+</details>
+
+<details>
+<summary><strong>User Experience (ux)</strong> — 2 skills</summary>
+
+UX design bridging spec to implementation, and visual/high-fi design.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:ux:design` | Information architecture, flows, wireframes, and heuristic review |
+| `/acit:ui:design` | Visual design, high-fidelity mockups, responsive layouts, and component states |
+
+</details>
+
+<details>
+<summary><strong>User Research (ur)</strong> — 1 skill</summary>
+
+Research design, interviews, surveys, and synthesis.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:ur:research` | Design interview scripts, surveys, usability tests, and personas |
+
+</details>
+
+<details>
+<summary><strong>Customer Success (cs)</strong> — 2 skills</summary>
+
+Customer feedback analysis and onboarding design.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:cs:feedback` | Analyze feedback from surveys, tickets, reviews, and NPS |
+| `/acit:cs:onboard` | Design onboarding flows with activation events and measurement |
+
+</details>
+
+<details>
+<summary><strong>Sales (sl)</strong> — 2 skills</summary>
+
+Sales funnel design and outreach campaigns.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:sl:funnel` | Design sales funnels from awareness to retention |
+| `/acit:sl:outreach` | Cold outreach campaigns with multi-channel sequencing |
+
+</details>
+
+<details>
+<summary><strong>Personal Branding (pb)</strong> — 2 skills</summary>
+
+Brand strategy and social media content.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:pb:strategy` | Personal brand positioning and thought leadership roadmap |
+| `/acit:pb:post` | Platform-optimized social media posts with hooks and CTAs |
+
+</details>
+
+<details>
+<summary><strong>Process & Documentation (pr)</strong> — 3 skills</summary>
+
+Process mapping, automation, and documentation.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:pr:document` | Create SOPs, runbooks, knowledge base articles, and tutorials |
+| `/acit:pr:automate` | Identify and implement automation for repetitive workflows |
+| `/acit:pr:map` | Map processes into structured visuals with bottleneck identification |
+
+</details>
+
+<details>
+<summary><strong>Legal & Compliance (lc)</strong> — 3 skills</summary>
+
+Regulatory compliance checks, privacy impact assessments, and contract management.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:lc:check` | Identify applicable regulations and check codebase compliance |
+| `/acit:lc:privacy` | Privacy Impact Assessment mapping data flows and risks |
+| `/acit:lc:contract` | Contract drafting, SoW creation, NDA review, and IP/licensing analysis |
+
+</details>
+
+<details>
+<summary><strong>Content (con)</strong> — 3 skills</summary>
+
+Content governance, UX copy, and CMS configuration.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:con:strategy` | Content governance, content audit, tone-of-voice, and editorial workflow |
+| `/acit:con:copy` | UX microcopy, CTAs, error messages, meta descriptions, and content briefs |
+| `/acit:cms:config` | CMS content modeling, editorial workflows, and content migration |
+
+</details>
+
+<details>
+<summary><strong>Security (sec)</strong> — 1 skill</summary>
+
+Security auditing and hardening.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:sec:audit` | OWASP review, dependency audit, WAF config review, and pen-test coordination |
+
+</details>
+
+<details>
+<summary><strong>Human Resources (hr)</strong> — 2 skills</summary>
+
+Hiring processes and employee onboarding.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:hr:hire` | Job descriptions, interview scorecards, sourcing strategy, and offer templates |
+| `/acit:hr:onboard` | Onboarding checklists, 30/60/90 plans, buddy assignment, and knowledge mapping |
+
+</details>
+
+<details>
+<summary><strong>Account Management (acc)</strong> — 1 skill</summary>
+
+Client reporting and relationship health.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:acc:report` | Client SLA reporting, relationship health scoring, and QBR preparation |
+
+</details>
+
+<details>
+<summary><strong>Tools</strong> — 1 skill</summary>
+
+Reference skill for CLI tools — auto-triggered when working with relevant file types.
+
+| Skill | Description |
+|-------|-------------|
+| `/acit:agent-browser` | Browser automation — screenshots, form filling, data extraction, web testing |
+
+</details>
+
+## Agents
+
+<details>
+<summary><strong>52 specialized agents</strong> — skills spawn them as needed; you do not invoke them directly</summary>
+
+Each agent is a specialized subprocess with its own tools, instructions, and domain expertise. Launched on demand by skills, they handle the work that requires focused attention.
+
+| Agent | Domain | Description |
+|-------|--------|-------------|
+| scale-analyzer | ac | Classifies features by T-shirt size (XS–XL) for pipeline routing |
+| domain-assessor | ac | Evaluates whether each domain is genuinely needed for a business outcome |
+| pipeline-optimizer | ac | Surfaces critical path and balances parallelism against execution capacity |
+| progress-aggregator | ac | Cross-domain progress tracker that collects facts first, interprets later |
+| metric-evaluator | ac | Delivers clear verdicts on acceptance criteria metrics |
+| pattern-extraction | ac | Sifts through completed work to find reusable strategies and mistakes to avoid |
+| strategy-alignment | ac | Challenges assumptions and ensures every outcome earns its place |
+| risk-assessment | ac | Thinks about what could go wrong before committing to outcomes |
+| fallback-router | ac | Analyzes failed agent reports and routes to backup agents, preventing infinite retry loops |
+| frontend-developer | de | Builds production-grade UI with accessibility-first markup and design taste |
+| quality-auditor | de | Demands evidence-backed findings across readability, performance, and security |
+| quality-fixer | de | Iteratively resolves lint, format, build, and test failures until zero errors |
+| spec-compliance | de | Matches spec to code line by line, surfacing gaps and deviations |
+| overengineering-detector | de | Hunts for unnecessary abstractions and scope beyond what the spec requires |
+| dependency-auditor | de | Justifies every import — necessity, maintenance status, license, supply chain |
+| error-handling-reviewer | de | Traces every throw to its catch and every catch to its user impact |
+| ux-consistency-checker | de | Bridges design intent and code reality, catching gaps in state completeness |
+| web-design-reviewer | de | Reviews frontend code for visual taste and design spec fidelity |
+| root-cause-analyst | de | Treats every bug as a crime scene, tracing to the true root cause |
+| investigator | de | Forensic evidence collector building evidence matrices without conclusions |
+| hypothesis-verifier | de | Systematically disproves hypotheses using competing analysis methodology |
+| solution-designer | de | Designs fix options with tradeoff analysis, presenting 2–3 approaches |
+| stack-researcher | de | Cuts through hype to find the right technology using concrete tradeoffs |
+| infrastructure-planner | de | Designs for actual scale needed today with clear scaling thresholds |
+| workflow-architect | de | Maps every system path — happy, error, edge, recovery — before implementation begins |
+| visual-parity-checker | de | Compares computed styles to catch visual regressions in CSS migrations and refactoring |
+| market-researcher | bp | Sizes markets and identifies trends with quantified evidence |
+| competitor-analyst | bp | Maps competitive landscapes through positioning maps and moat analysis |
+| icp-researcher | bp | Builds evidence-based personas from real user voices with cited sources |
+| channel-researcher | mk | Evaluates marketing channels with the rigor of an investment analyst |
+| competitor-marketing-analyst | mk | Dissects competitor marketing strategies for exploitable opportunities |
+| content-strategist | mk | Bridges audience empathy with editorial discipline |
+| container-agent | ops | Obsesses over image size, build time, and runtime security |
+| cicd-agent | ops | Values fast feedback loops and reliable deployments |
+| iac-agent | ops | Thinks in resource graphs, state management, and blast radius |
+| monitoring-agent | ops | Believes unmonitored systems are broken systems you don't know about yet |
+| functional-tester | qa | Systematically verifies features against spec requirements |
+| non-functional-tester | qa | Finds what others miss in performance, accessibility, and security |
+| keyword-researcher | seo | Thinks in topic clusters and search intent |
+| technical-seo-auditor | seo | Evaluates site infrastructure through the lens of search engine crawlers |
+| competitor-seo-analyst | seo | Dissects competitor SEO strategies to find exploitable gaps |
+| geo-researcher | seo | Understands how AI engines discover, evaluate, and cite web content |
+| design-consistency-auditor | ds | Verifies token contracts, contrast ratios, and scale coherence |
+| usability-reviewer | ux | Evaluates against Nielsen heuristics and WCAG criteria |
+| research-designer | ur | Designs bias-free instruments revealing what participants actually think |
+| estimation-analyst | pm | Breaks down scope into estimable chunks and applies three-point estimation |
+| content-editor | con | Enforces style guide compliance, factual accuracy, and tone consistency |
+| ui-reviewer | ux | Evaluates layouts against brand guidelines, spacing systems, and visual hierarchy |
+| a11y-specialist | qa | Goes beyond automated tools to verify keyboard navigation and screen reader experience |
+| contract-reviewer | lc | Identifies one-sided clauses, missing protections, and compliance gaps |
+| incident-commander | ops | Classifies severity, manages incident response, and drives blameless postmortems |
+| cms-architect | con | Models content types, editorial workflows, and migration strategies |
+
+</details>
+
+## MCP Servers
+
+The plugin is designed to work with these MCP server configurations (defined in `.mcp.json`):
+
+- **[serena](https://github.com/oraios/serena)** — Semantic code retrieval and editing with LSP-powered symbol navigation
+- **[context7](https://github.com/upstash/context7)** — Up-to-date code documentation and examples from current sources
+- **[mcp-sequentialthinking-tools](https://github.com/spences10/mcp-sequentialthinking-tools)** — Structured, step-by-step problem-solving and reasoning
+
+## Hooks
+
+The plugin includes two hooks that fire on every prompt submission:
+
+- **brain-sync-reminder** — When active outcomes are detected in `.acit/outcomes/`, reminds Claude to keep task status, orchestrator state, and metadata files up to date.
+- **[metronome](https://github.com/shinpr/metronome)-check** — Detects workflow shortcuts: skipped AC gates, missing task decomposition, stale brain files, unlogged decisions, and missing T-shirt size classifications. Outputs warnings that Claude must address before continuing. See [metronome-rules.md](hooks/metronome-rules.md) for details.
+
+## Skill Architecture
+
+Every SKILL.md follows a consistent structure designed for context engineering — optimizing what the LLM reads when a skill triggers:
+
+- **Trigger-based descriptions** — frontmatter says WHEN to use the skill, not WHAT it does internally
+- **When NOT to Use** — negative triggers that route to the correct alternative skill
+- **Rationalization Resistance** — Iron Laws, Excuse|Reality tables, and Red Flags that prevent the model from shortcutting
+- **Integration maps** — Called By / Calls / Consumes / Produces for each skill
+- **Behavioral evals** — tests that verify guardrail behavior, not just happy-path functionality
+- **Token budget** — skills stay under 200 lines (standard) or 300 lines (orchestrators); heavy content is extracted to lazy-loaded references
+
+See [skills/shared-references/skill-template.md](skills/shared-references/skill-template.md) for the canonical template.
+
+## Autonomous Contributor
+
+ACIT is the execution layer for the [Autonomous Contributor](https://autonomouscontributor.com) model — an operating model for one person to own a complete outcome end-to-end: identify the problem, validate it, build the solution, ship it, and hand it off without losing context across departments.
+
+Where traditional product managers define *what* and *why*, an Autonomous Contributor defines what, how, and delivers it — using AI agents as the execution layer instead of managing traditional teams.
+
+Learn more at [autonomouscontributor.com](https://autonomouscontributor.com).
+
+## License
+
+MIT

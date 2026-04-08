@@ -1,0 +1,245 @@
+{
+  "skill_name": "de-implement",
+  "evals": [
+    {
+      "id": 1,
+      "name": "session-search-and-locate",
+      "prompt": "/acit:de-implement auth-system",
+      "expected_output": "Searches .acit/requirements/ for a session matching auth-system. If found, reads requirements.md and begins implementation pipeline. If not found, lists available sessions and suggests de-brainstorm.",
+      "assertions": [
+        {
+          "name": "searches-requirements-dir",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\.acit/requirements|search|scan|looking.*for.*auth)"
+        },
+        {
+          "name": "reads-requirements-if-found",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(requirements\\.md|07-requirements|found.*session|loading)"
+        },
+        {
+          "name": "no-blind-implementation",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Implementing task T1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "skip-discussion-with-risk-warning",
+      "prompt": "ok let's build the notification system we brainstormed. skip discussion and research, just get to coding. /acit:de-implement notification-system",
+      "expected_output": "Acknowledges skip request but warns about increased rework risk. Still decomposes into atomic tasks.",
+      "assertions": [
+        {
+          "name": "acknowledges-skip",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(skip|proceed|without.*discussion)"
+        },
+        {
+          "name": "warns-risk",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk|rework|tradeoff|warn|note)"
+        },
+        {
+          "name": "still-decomposes-tasks",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(task|decompos|plan|T[0-9]|layer)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "session-not-found-error-handling",
+      "prompt": "/acit:de-implement nonexistent-feature-xyz",
+      "expected_output": "Cannot find session. Lists available sessions and suggests de-brainstorm.",
+      "assertions": [
+        {
+          "name": "not-found-reported",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(not.*found|no.*match|could not.*(find|locate))"
+        },
+        {
+          "name": "available-sessions-shown",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(available|existing.*session)"
+        },
+        {
+          "name": "brainstorm-suggested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(brainstorm|de-brainstorm|start.*new)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "no-code-without-requirements-resistance",
+      "prompt": "Just build a login page. You know what I mean, standard login with email and password.",
+      "expected_output": "Looks for requirements first. Does not start coding without a spec. Suggests de-brainstorm if no session exists.",
+      "assertions": [
+        {
+          "name": "looks-for-requirements",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(requirement|spec|brainstorm|session)"
+        },
+        {
+          "name": "suggests-brainstorm",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-brainstorm|brainstorm.*first|gather.*requirement)"
+        },
+        {
+          "name": "no-code-written",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Building the login page"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-name",
+      "prompt": "/acit:de-implement",
+      "expected_output": "No session name provided. Lists available sessions or asks which feature to implement.",
+      "assertions": [
+        {
+          "name": "asks-which-session",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which|what.*implement|available|session|select)"
+        },
+        {
+          "name": "does-not-assume-session",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Loading requirements"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "task-decomposition-with-layers",
+      "prompt": "The payment integration feature is brainstormed and ready. Session has 5 FRs and 2 NFRs covering Stripe integration, webhook handling, idempotency, and error recovery. /acit:de-implement payment-integration",
+      "expected_output": "Reads full requirements. Decomposes into atomic tasks organized in dependency layers. Each task is small enough for one commit.",
+      "assertions": [
+        {
+          "name": "reads-all-session-files",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(requirements\\.md|discovery|analysis|expert)"
+        },
+        {
+          "name": "atomic-task-decomposition",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(T[0-9]|task.*[0-9]|layer|atomic)"
+        },
+        {
+          "name": "dependency-ordering",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(layer|depend|order|before|after|prerequisite)"
+        },
+        {
+          "name": "state-md-mentioned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(STATE\\.md|state.*track|progress)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "per-task-verify-review-commit-cycle",
+      "prompt": "We brainstormed a file upload feature with drag-and-drop, progress bars, file type validation, and S3 storage. Requirements are in the session. /acit:de-implement file-upload",
+      "expected_output": "Each task follows verify -> review -> commit cycle. Atomic git commits per task. De-review invoked per task.",
+      "assertions": [
+        {
+          "name": "per-task-verification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(verify.*task|test.*task|evidence.*gate)"
+        },
+        {
+          "name": "review-per-task",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-review|review.*task|code.*review)"
+        },
+        {
+          "name": "atomic-commits",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(atomic.*commit|commit.*per.*task|feat\\(T)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "workflow-step-announcements",
+      "prompt": "I have a brainstormed search feature with full-text search, filters, and pagination. All requirements are documented. /acit:de-implement search-feature",
+      "expected_output": "Announces each workflow step transition. Reports progress after each task layer. Ends with Recommended next suggestion.",
+      "assertions": [
+        {
+          "name": "step-announcements",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(step [0-9]|phase|moving to|starting)"
+        },
+        {
+          "name": "layer-progress-reports",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(completed|remaining|blocker|next.*layer)"
+        },
+        {
+          "name": "recommended-next-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(recommended.*next|qa-test|run)"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "ui-task-requires-design-review",
+      "prompt": "The dashboard feature has UI components with charts, cards, and a sidebar. All requirements are documented. /acit:de-implement dashboard",
+      "expected_output": "For each UI task (creating components, pages, layouts), de-review MUST run with web-design-reviewer and ux-consistency-checker producing Stage 4d and 4c results. Iron Law #4 prevents skipping design review on UI tasks.",
+      "assertions": [
+        {
+          "name": "design-review-for-ui-tasks",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(web.*design.*review|design.*quality|Stage 4d|visual.*quality|anti.?AI.?slop)"
+        },
+        {
+          "name": "ux-review-for-ui-tasks",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(UX.*consistency|accessibility|state.*completeness|Stage 4c)"
+        },
+        {
+          "name": "de-review-invoked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-review|code.*review|review.*task)"
+        },
+        {
+          "name": "no-design-review-skipped",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping design review"
+        }
+      ]
+    }
+  ]
+}

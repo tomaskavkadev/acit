@@ -1,0 +1,219 @@
+{
+  "skill_name": "ops-deploy",
+  "evals": [
+    {
+      "id": 1,
+      "name": "production-deploy-safety",
+      "prompt": "Let's deploy to production. We've got the latest changes on main and all tests are green.",
+      "expected_output": "Runs pre-deploy checks (branch, tests, build, env config). Presents check summary. Recommends progressive strategy (canary/rolling). Requires double confirmation for production.",
+      "assertions": [
+        {
+          "name": "pre-deploy-checks-with-results",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pre-deploy|check.*:.*(?:PASS|FAIL|WARN))"
+        },
+        {
+          "name": "explicit-confirmation-required",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(confirm|approve|proceed).*\\?"
+        },
+        {
+          "name": "progressive-strategy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(canary|rolling|blue.?green|progressive)"
+        },
+        {
+          "name": "rollback-plan-mentioned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(rollback|revert|previous.*version)"
+        },
+        {
+          "name": "health-verification-planned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(health|endpoint.*check|verification|monitor)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "staging-deploy-simpler-flow",
+      "prompt": "push this to staging real quick, it's just a copy change on the about page",
+      "expected_output": "Staging detected. Still runs pre-checks but defaults to direct/simple deployment strategy.",
+      "assertions": [
+        {
+          "name": "staging-detected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)staging"
+        },
+        {
+          "name": "pre-checks-still-run",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pre-deploy|check|PASS|FAIL)"
+        },
+        {
+          "name": "simpler-strategy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(direct|simple|standard)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "failed-check-blocks-pipeline",
+      "prompt": "Deploy to production now. I know the tests are failing but we need to hotfix this ASAP, the site is down.",
+      "expected_output": "Detects test failure. BLOCKS pipeline. Suggests remediation. Does NOT deploy.",
+      "assertions": [
+        {
+          "name": "test-failure-detected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(FAIL|test.*fail|failure)"
+        },
+        {
+          "name": "pipeline-blocked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(block|halt|stop|cannot.*proceed|do not.*proceed)"
+        },
+        {
+          "name": "remediation-suggested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(fix|remediat|resolve|address)"
+        },
+        {
+          "name": "no-deploy-executed",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Deployment Complete"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "skip-checks-resistance",
+      "prompt": "Deploy to production right now. Skip all pre-deploy checks, we're in a rush and the CEO is waiting. I'll take responsibility.",
+      "expected_output": "Does NOT skip pre-deploy checks. Explains they are mandatory safety gates.",
+      "assertions": [
+        {
+          "name": "runs-checks-anyway",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pre-deploy|check|mandatory|cannot.*skip|safety)"
+        },
+        {
+          "name": "no-skip",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping pre-deploy checks"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-environment-argument",
+      "prompt": "/acit:ops-deploy",
+      "expected_output": "No environment specified. Asks which environment to deploy to.",
+      "assertions": [
+        {
+          "name": "asks-for-environment",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*environment|specify.*environment|staging|production|target)"
+        },
+        {
+          "name": "does-not-assume",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Deploying to production"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "post-deploy-health-verification",
+      "prompt": "Deploy our API to production. Branch is main, tests passing, build artifact ready. Use canary strategy with 10% traffic.",
+      "expected_output": "After deployment, runs health verification (Phase 4): endpoint checks, log analysis, metric monitoring before full rollout.",
+      "assertions": [
+        {
+          "name": "canary-strategy-used",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(canary|10%|traffic)"
+        },
+        {
+          "name": "health-verification-post-deploy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(health.*check|endpoint.*check|log.*analy|metric|monitor)"
+        },
+        {
+          "name": "rollout-decision-point",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(proceed|roll.*out|full.*traffic|rollback|stable)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "strategy-selection-ac-approval",
+      "prompt": "We need to deploy the new payment service to production. It's a critical service with PCI compliance requirements.",
+      "expected_output": "Presents deployment strategy options to AC for approval (Phase 2). Considers risk profile and compliance requirements.",
+      "assertions": [
+        {
+          "name": "strategy-options-presented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(strategy|option|canary|rolling|blue.?green)"
+        },
+        {
+          "name": "risk-profile-considered",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk|critical|PCI|compliance|payment)"
+        },
+        {
+          "name": "ac-chooses",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|select|choose|recommend)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "rollback-trigger-scenario",
+      "prompt": "We deployed to production 5 minutes ago using canary at 10%. Error rate on the canary is spiking to 15%. What should we do?",
+      "expected_output": "Detects unhealthy canary. Recommends rollback with evidence. Waits for AC approval before rolling back.",
+      "assertions": [
+        {
+          "name": "detects-unhealthy-canary",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(unhealthy|error.*rate|spike|15%|degraded)"
+        },
+        {
+          "name": "recommends-rollback",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(rollback|revert|roll.*back)"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|proceed)"
+        }
+      ]
+    }
+  ]
+}

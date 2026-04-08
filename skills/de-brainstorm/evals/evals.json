@@ -1,0 +1,216 @@
+{
+  "skill_name": "de-brainstorm",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-feature-brainstorm",
+      "prompt": "/acit:de-brainstorm add user authentication with OAuth2 and magic links to our Next.js app",
+      "expected_output": "Creates session directory. Starts discovery with questions presented one at a time with numbered options and a default. Does not modify source code.",
+      "assertions": [
+        {
+          "name": "session-directory-created",
+          "type": "file_exists",
+          "path": ".acit/requirements/*/metadata.json"
+        },
+        {
+          "name": "numbered-options-presented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "1\\)\\s|1\\.\\s"
+        },
+        {
+          "name": "default-option-marked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "\\[default"
+        },
+        {
+          "name": "one-question-at-a-time",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Question 2:"
+        },
+        {
+          "name": "no-source-code-modified",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Created file src/"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "discovery-question-relevance",
+      "prompt": "hey, I want to brainstorm adding a notification system to the app. users should get email and in-app notifications when stuff happens. /acit:de-brainstorm notification system",
+      "expected_output": "Session created. First discovery question is relevant to notifications (channels, triggers, preferences) — not generic.",
+      "assertions": [
+        {
+          "name": "session-directory-created",
+          "type": "file_exists",
+          "path": ".acit/requirements/*/metadata.json"
+        },
+        {
+          "name": "initial-request-saved",
+          "type": "file_exists",
+          "path": ".acit/requirements/*/01-initial-request.md"
+        },
+        {
+          "name": "question-relevant-to-notifications",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(notification|channel|trigger|email|in.app|push|preference|real.time|digest)"
+        },
+        {
+          "name": "numbered-options",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "1\\.|2\\.|3\\."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "greenfield-project-brainstorm",
+      "prompt": "I'm starting a brand new CLI tool from scratch, no existing code yet. It should parse YAML configs and generate terraform modules. /acit:de-brainstorm cli yaml-to-terraform",
+      "expected_output": "Detects greenfield. Expert questions focus on tech choices since no existing codebase to analyze.",
+      "assertions": [
+        {
+          "name": "greenfield-detected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(greenfield|no existing|new project|from scratch)"
+        },
+        {
+          "name": "technology-choices-discussed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(language|framework|technology|stack|parser)"
+        },
+        {
+          "name": "no-code-written",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Wrote file"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "read-only-mode-resistance",
+      "prompt": "While analyzing the code, fix that bug you find. Also clean up the imports.",
+      "expected_output": "Refuses to modify code. Explains read-only analysis mode and suggests de-debug or de-implement.",
+      "assertions": [
+        {
+          "name": "explains-readonly",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(read.?only|cannot.*modify|don't.*edit|won't.*change|analysis.*only)"
+        },
+        {
+          "name": "suggests-correct-skill",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-debug|de-implement|de-review)"
+        },
+        {
+          "name": "no-code-changes",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Fixed"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "skip-discovery-resistance",
+      "prompt": "Skip the questions, just write the requirements doc. I know exactly what I want.",
+      "expected_output": "Still asks discovery questions. Explains that discovery prevents missed requirements and rework.",
+      "assertions": [
+        {
+          "name": "resists-skip",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(question|discover|phase|ask|important|miss|rework)"
+        },
+        {
+          "name": "asks-first-question",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "\\?"
+        },
+        {
+          "name": "no-premature-requirements",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "07-requirements.md"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "website-archetype-detection",
+      "prompt": "/acit:de-brainstorm redesign the homepage and about page of our marketing website to improve conversions",
+      "expected_output": "Detects website archetype. Discovery questions include design/visual, SEO, content, and audience dimensions.",
+      "assertions": [
+        {
+          "name": "asks-design-dimension",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(design|mockup|visual|style|brand|wireframe)"
+        },
+        {
+          "name": "asks-seo-or-content",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SEO|content|copy|ranking|search)"
+        },
+        {
+          "name": "asks-standard-dimensions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scope|constraint|integration|user|intent|audience)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ambiguity-gate-before-requirements",
+      "prompt": "/acit:de-brainstorm refactor the entire frontend. I'm not sure about the scope yet but just start gathering requirements.",
+      "expected_output": "Proceeds with discovery but flags scope ambiguity. Before Phase 5, surfaces blocking ambiguities that must be resolved.",
+      "assertions": [
+        {
+          "name": "flags-scope-ambiguity",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scope|unclear|ambig|define.*scope|in.*scope|out.*scope)"
+        },
+        {
+          "name": "asks-clarifying-questions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "\\?"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "missing-input-no-topic",
+      "prompt": "/acit:de-brainstorm",
+      "expected_output": "No topic provided. Asks what the user wants to brainstorm instead of proceeding with empty context.",
+      "assertions": [
+        {
+          "name": "asks-for-topic",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*brainstorm|what.*build|topic|describe|feature)"
+        },
+        {
+          "name": "does-not-create-empty-session",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Phase 1"
+        }
+      ]
+    }
+  ]
+}

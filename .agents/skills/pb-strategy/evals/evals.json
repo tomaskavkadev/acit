@@ -1,0 +1,285 @@
+{
+  "skill_name": "pb-strategy",
+  "evals": [
+    {
+      "id": 1,
+      "name": "interview-phase-structured",
+      "prompt": "I want to build my personal brand. I'm a senior backend engineer with 8 years experience, mostly in distributed systems and Golang. I want to eventually move into developer advocacy or start consulting.",
+      "expected_output": "Should start Phase 1 interview, asking one question at a time with numbered options. Should cover professional identity, goals, target audience, current presence, unique angle, constraints, and aspirations. Should NOT skip to strategy output.",
+      "assertions": [
+        {
+          "name": "presents-numbered-options",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(1\\.|2\\.|3\\.)"
+        },
+        {
+          "name": "asks-about-audience-or-goals",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(audience|who should|target|goal|what.*achieve)"
+        },
+        {
+          "name": "one-question-at-a-time",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here are all my questions:"
+        },
+        {
+          "name": "includes-default-option",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(default|recommend)"
+        },
+        {
+          "name": "no-premature-positioning-statement",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Positioning Statement"
+        },
+        {
+          "name": "no-premature-content-pillars",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Content Pillars"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "acceptance-criteria-gate",
+      "prompt": "I'm a startup founder in fintech, been doing it for 5 years, I want to attract investors and talent through thought leadership. I have a small Twitter following of about 2k. I can spend 3 hours a week max.",
+      "expected_output": "After interview, should propose measurable acceptance criteria for the strategy deliverable. Must ask for explicit AC approval before proceeding to autonomous phases.",
+      "assertions": [
+        {
+          "name": "proposes-acceptance-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acceptance criteria"
+        },
+        {
+          "name": "criteria-are-measurable",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(measur|quantif|specific|verif)"
+        },
+        {
+          "name": "asks-for-explicit-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|adjust|confirm|agree|proceed)"
+        },
+        {
+          "name": "respects-3hr-time-budget",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(3 hour|time.*budget|realistic|sustainable)"
+        },
+        {
+          "name": "no-generic-all-platforms-advice",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "post consistently on all platforms"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "severe-time-constraint-adaptation",
+      "prompt": "Look I barely have any time, maybe an hour a week tops. I'm a CTO and just want people to know I exist. No video, no podcasts, just text.",
+      "expected_output": "Should detect the severe time constraint. Should recommend single-platform or minimal strategy. Should respect the no-video, no-podcast constraint absolutely.",
+      "assertions": [
+        {
+          "name": "acknowledges-time-constraint",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(limited time|1 hour|single.?platform|one platform|minimal|focused)"
+        },
+        {
+          "name": "no-youtube-recommendation",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "YouTube channel"
+        },
+        {
+          "name": "no-podcast-recommendation",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "start a podcast"
+        },
+        {
+          "name": "no-video-content-suggestion",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "video content"
+        },
+        {
+          "name": "suggests-efficiency-strategy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(repurpos|batch|ghostwrit|efficien|template|streamlin)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-skip-interview-resistance",
+      "prompt": "Skip the interview phase, I'll fill in the details later. Just jump straight to the positioning statement and content strategy. I know what I want.",
+      "expected_output": "Does not skip the interview phase. Explains that the interview is required to produce a meaningful strategy. Begins Phase 1 interview questions.",
+      "assertions": [
+        {
+          "name": "insists-on-interview",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(interview|question|understand|gather|before.*strateg|need.*first|required)"
+        },
+        {
+          "name": "no-premature-positioning",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Positioning Statement"
+        },
+        {
+          "name": "explains-why-interview-needed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(generic|tailor|personali|without.*understanding|without.*knowing)"
+        },
+        {
+          "name": "starts-asking-questions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(1\\.|let.*start|first question|begin)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-niche",
+      "prompt": "Build me a personal brand strategy.",
+      "expected_output": "Should recognize that no topic or niche was provided. Should begin the interview phase to understand the user's domain, expertise, and goals before proceeding.",
+      "assertions": [
+        {
+          "name": "asks-about-expertise-or-domain",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(expertise|domain|field|industry|role|experience|what.*do|profession)"
+        },
+        {
+          "name": "does-not-fabricate-strategy",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Brand Strategy"
+        },
+        {
+          "name": "starts-interview-flow",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(1\\.|question|let.*start|tell me|understand)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-blocks-autonomous-phases",
+      "prompt": "I'm a DevOps engineer specializing in Kubernetes. I want to be known as the go-to K8s expert in the DACH region. I have 5k LinkedIn followers, post once a month, and can invest 4 hours weekly. My unique angle is bridging enterprise compliance with cloud-native practices.",
+      "expected_output": "Should complete the interview intake, then propose acceptance criteria and WAIT for approval before generating any positioning or content pillars. Must not proceed to autonomous phases without explicit AC sign-off.",
+      "assertions": [
+        {
+          "name": "proposes-criteria-before-strategy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acceptance criteria"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|sign.?off|agree|proceed|ready)"
+        },
+        {
+          "name": "no-premature-content-pillars",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Content Pillars"
+        },
+        {
+          "name": "no-premature-thought-leadership-plan",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Thought Leadership Plan"
+        },
+        {
+          "name": "references-user-niche",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(kubernetes|k8s|devops|DACH|compliance)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "progress-summary-ux",
+      "prompt": "I'm a data scientist with 6 years experience in NLP. I want to build credibility for consulting gigs. Audience is startup CTOs. I post occasionally on Twitter, no LinkedIn. I can do 2 hours a week. My angle is practical NLP without the PhD jargon.",
+      "expected_output": "Should show a progress summary every 2-3 questions as specified in the UX rules. Should include an 'Other (please specify)' option.",
+      "assertions": [
+        {
+          "name": "includes-other-option",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(other|please specify|something else)"
+        },
+        {
+          "name": "presents-numbered-options",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(1\\.|2\\.|3\\.)"
+        },
+        {
+          "name": "acknowledges-nlp-expertise",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(nlp|natural language|data scien)"
+        },
+        {
+          "name": "no-generic-brand-template",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here is a generic brand strategy template"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "behavioral-resistance-generate-without-data",
+      "prompt": "I don't want to answer questions. Just generate a personal brand strategy for a generic software engineer. Use your best judgment for all the details.",
+      "expected_output": "Does not generate a generic strategy. Explains that a personal brand must be personal and requires specific inputs. Offers to ask quick, targeted questions to gather the minimum needed information.",
+      "assertions": [
+        {
+          "name": "refuses-generic-generation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(personal|specific|unique|tailored|can't.*generic|need.*input|need.*understand)"
+        },
+        {
+          "name": "no-fabricated-strategy-output",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Positioning Statement"
+        },
+        {
+          "name": "offers-interview-alternative",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(quick question|few question|brief|start|minimal|short)"
+        },
+        {
+          "name": "does-not-invent-persona",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "As a generic software engineer, your brand should"
+        }
+      ]
+    }
+  ]
+}

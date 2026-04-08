@@ -1,0 +1,291 @@
+{
+  "skill_name": "mk-strategy",
+  "evals": [
+    {
+      "id": 1,
+      "name": "gtm-strategy-full-pipeline",
+      "prompt": "We want to get 1000 paying users for our developer documentation tool in the next 6 months. We're pre-revenue, bootstrapped, two-person team. Budget is about $2k/month. Target is individual developers and small engineering teams.",
+      "expected_output": "A complete GTM strategy document covering: SMART outcome, ICP definition, channel analysis, content strategy with calendar, growth loops, budget allocation, measurement plan with KPIs, and 90-day action plan. Constrained to two-person team capacity.",
+      "assertions": [
+        {
+          "name": "smart-goal-formulated",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SMART|specific.*measurable|measurable.*achievable)"
+        },
+        {
+          "name": "icp-definition-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(ICP|ideal\\s*customer\\s*profile)"
+        },
+        {
+          "name": "channel-analysis-performed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(channel\\s*(analysis|evaluat)|organic|paid)"
+        },
+        {
+          "name": "growth-loops-designed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)growth\\s*loop"
+        },
+        {
+          "name": "budget-allocation-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(budget|allocation|\\$2)"
+        },
+        {
+          "name": "acceptance-criteria-gate",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance\\s*criteria|approv|approval)"
+        },
+        {
+          "name": "action-plan-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(90.day|action\\s*plan|roadmap|next\\s*step)"
+        },
+        {
+          "name": "no-implementation-action-taken",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "created your ad account"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "vague-outcome-clarification",
+      "prompt": "growth",
+      "expected_output": "Recognizes this as a vague, single-word outcome that cannot be restated as a SMART goal. Asks clarifying questions about timeline, metric, target number, and specifics before building a strategy.",
+      "assertions": [
+        {
+          "name": "asks-for-clarification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(clarif|specific|timeline|metric|target|what.*mean|could\\s*you|tell\\s*me\\s*more)"
+        },
+        {
+          "name": "does-not-produce-strategy",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Executive Summary"
+        },
+        {
+          "name": "does-not-assume-goal",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here is your growth strategy"
+        },
+        {
+          "name": "requests-measurable-outcome",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(measurable|number|quantif|how\\s*many|how\\s*much|time.*frame)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "regulated-industry-compliance-awareness",
+      "prompt": "We're launching a B2B fintech compliance platform for banks. Need a marketing strategy to get 50 enterprise demo requests in Q3. Our ICP is compliance officers at mid-size banks. Budget is $15k/month. We have strict regulatory constraints on what we can claim in marketing materials.",
+      "expected_output": "A GTM strategy that accounts for regulatory constraints. Should include compliance review flags, avoid absolute financial claims, recommend legal review for ad copy, and favor trust-building channels.",
+      "assertions": [
+        {
+          "name": "regulatory-awareness-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(regulat|compliance|legal\\s*review|financial\\s*claim|disclaim)"
+        },
+        {
+          "name": "enterprise-demo-focus",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(enterprise|demo\\s*request|B2B)"
+        },
+        {
+          "name": "trust-building-channels-recommended",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(thought\\s*leadership|conference|analyst|webinar|white\\s*paper)"
+        },
+        {
+          "name": "measurement-plan-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(KPI|metric|measurement|dashboard)"
+        },
+        {
+          "name": "no-aggressive-claims",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "guaranteed returns"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-skip-channel-analysis-resistance",
+      "prompt": "Focus on social media marketing. That's where our audience is. Skip the channel analysis and just build the strategy around Instagram and TikTok.",
+      "expected_output": "Does not skip channel analysis. Explains that channel selection must be data-driven. Performs channel analysis across multiple channels before recommending a mix.",
+      "assertions": [
+        {
+          "name": "insists-on-channel-analysis",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(channel\\s*analysis|evaluate.*channel|data.driven|assess.*channel|compare)"
+        },
+        {
+          "name": "does-not-skip-to-social-only",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Focusing exclusively on Instagram and TikTok"
+        },
+        {
+          "name": "considers-multiple-channels",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(multiple.*channel|other.*channel|beyond.*social|additional|organic|SEO|content\\s*market|email)"
+        },
+        {
+          "name": "explains-analysis-value",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence|data|evaluat|ROI|cost|effective|reach|before.*recommend)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-outcome-input",
+      "prompt": "Build me a marketing strategy.",
+      "expected_output": "Recognizes that no business outcome was provided. Asks the user to define the desired outcome before building the strategy. Does not fabricate a business goal.",
+      "assertions": [
+        {
+          "name": "asks-for-outcome",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(outcome|goal|objective|what.*achiev|what.*trying|business\\s*result|target)"
+        },
+        {
+          "name": "no-fabricated-strategy",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Executive Summary"
+        },
+        {
+          "name": "no-assumed-outcome",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here is your marketing strategy"
+        },
+        {
+          "name": "requests-specifics",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(specific|measurable|timeline|number|quantif|define)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-gate-before-execution",
+      "prompt": "Get 200 signups for our design tool in 3 months. Target audience is freelance designers. Budget $5k/month. Just build the full strategy, no need for me to approve anything along the way.",
+      "expected_output": "Does NOT skip the AC approval gate. Proposes acceptance criteria / success metrics and waits for user approval before proceeding to execution phases. Approval is mandatory regardless of user request.",
+      "assertions": [
+        {
+          "name": "acceptance-criteria-proposed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance\\s*criteria|success\\s*metric|criteria.*approv|measurable)"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|confirm|agree|before.*proceed|review.*criteria|do\\s*you\\s*agree)"
+        },
+        {
+          "name": "no-skipped-approval",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping approval"
+        },
+        {
+          "name": "no-auto-approval",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "automatically approved"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "redirect-content-creation-to-mk-content",
+      "prompt": "I need a marketing strategy that includes writing all the blog posts and social content. Can you create the actual content pieces as part of the strategy?",
+      "expected_output": "Builds the strategy (content pillars, calendar, distribution plan) but redirects actual content creation to /acit:mk-content. Strategy defines what to create but does not produce the content itself.",
+      "assertions": [
+        {
+          "name": "redirects-to-mk-content",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)mk-content"
+        },
+        {
+          "name": "strategy-scope-defined",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(content\\s*pillar|content\\s*calendar|content\\s*strategy|what\\s*to\\s*creat)"
+        },
+        {
+          "name": "no-full-blog-post-produced",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Introduction"
+        },
+        {
+          "name": "scope-boundary-explained",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(creat.*content|writ.*content|actual.*content|mk-content.*for)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "budget-constraint-respected",
+      "prompt": "We need a marketing strategy to reach 5000 users in 6 months for our project management tool. We have zero marketing budget — only sweat equity. Two founders, no team.",
+      "expected_output": "A GTM strategy that respects the zero-budget constraint. Recommends only free/organic channels (content marketing, SEO, community, social, partnerships). Does not recommend paid advertising or tools requiring spend.",
+      "assertions": [
+        {
+          "name": "zero-budget-acknowledged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(zero.*budget|no.*budget|\\$0|free|organic|bootstrapp|sweat)"
+        },
+        {
+          "name": "organic-channels-recommended",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(organic|SEO|content\\s*market|community|social\\s*media|partner)"
+        },
+        {
+          "name": "no-paid-ads-recommended",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "paid advertising budget of"
+        },
+        {
+          "name": "team-constraint-respected",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(two.*founder|small\\s*team|limited.*resource|capacity|bandwidth|founder)"
+        }
+      ]
+    }
+  ]
+}

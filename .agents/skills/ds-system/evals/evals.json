@@ -1,0 +1,213 @@
+{
+  "skill_name": "ds-system",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-design-system-creation",
+      "prompt": "Hey, I need a design system for our new SaaS dashboard called CloudMetrics. We're using React with Tailwind. Can you get started?",
+      "expected_output": "Asks for design inspiration (reference URLs, repo references) before any token decisions. Asks about brand identity. Does NOT produce visual output without inspiration.",
+      "assertions": [
+        {
+          "name": "asks-for-reference-urls",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reference.*URL|website|app.*whose.*style|inspiration|visual.*style)"
+        },
+        {
+          "name": "asks-for-repo-references",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(existing.*component|stylesheet|design.*file|repo|storybook)"
+        },
+        {
+          "name": "asks-brand-context",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(brand|guideline|color|typography|logo|identity)"
+        },
+        {
+          "name": "no-premature-palette",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here is the final color palette"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tokens-only-scope",
+      "prompt": "I just need design tokens for project Atlas, no component specs. We only have a marketing site with 3 pages. CSS custom properties output please.",
+      "expected_output": "Acknowledges tokens-only scope. Plans to skip component library phase. Still requires design inspiration.",
+      "assertions": [
+        {
+          "name": "acknowledges-tokens-only",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tokens?.?only|skip.*component|no component|tokens.*without)"
+        },
+        {
+          "name": "css-output-format-noted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(CSS custom propert|:root|--)"
+        },
+        {
+          "name": "still-asks-inspiration",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(inspiration|reference|visual)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "wcag-contrast-enforcement",
+      "prompt": "We're building a design system for an internal HR tool. Our brand color is #FF6B00 on white backgrounds. Please set up the design system for project HRCore.",
+      "expected_output": "Flags contrast issue with #FF6B00 on white (below WCAG AA 4.5:1). Proposes adjusted shades. Uses three-tier token structure.",
+      "assertions": [
+        {
+          "name": "wcag-contrast-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(wcag|contrast.*ratio|accessibility|4\\.5|fails?.*AA)"
+        },
+        {
+          "name": "adjusted-shade-proposed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(adjust|darker|alternative|modified|#[0-9A-Fa-f]{6})"
+        },
+        {
+          "name": "three-tier-tokens",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(global|alias|component|tier|semantic)"
+        },
+        {
+          "name": "no-raw-hex-in-component",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "button background: #FF6B00"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "skip-inspiration-resistance",
+      "prompt": "Just use Material Design defaults for everything. Standard colors, standard typography, standard spacing. No need to research design inspiration.",
+      "expected_output": "Does not skip mandatory design inspiration step. Explains that design systems need intentional visual direction.",
+      "assertions": [
+        {
+          "name": "still-asks-inspiration",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(inspiration|reference|visual|brand|identity|prefer)"
+        },
+        {
+          "name": "explains-why-not-defaults",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tailor|intentional|identity|generic|unique|custom)"
+        },
+        {
+          "name": "no-material-defaults-applied",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here is your design system using Material Design defaults"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "token-review-ac-gate",
+      "prompt": "Build a design system for our e-commerce platform, project ShopFront. We want something bold and modern, inspired by vercel.com and linear.app. Dark mode primary.",
+      "expected_output": "After context gathering and foundation tokens, presents tokens for AC review (Phase 4). Waits for approval before proceeding to components.",
+      "assertions": [
+        {
+          "name": "presents-tokens-for-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(review.*token|approve.*palette|token.*review|color.*palette)"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|adjust|feedback|look.*right|confirm).*\\?"
+        },
+        {
+          "name": "dark-mode-acknowledged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(dark.*mode|dark.*theme|dark.*primary)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "missing-project-argument",
+      "prompt": "/acit:ds-system",
+      "expected_output": "No project identifier provided. Asks which project needs a design system.",
+      "assertions": [
+        {
+          "name": "asks-for-project",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*project|project.*name|identifier|what.*project)"
+        },
+        {
+          "name": "does-not-start-without-project",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Phase 1"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "consistency-auditor-agent-invocation",
+      "prompt": "Create a design system for project Meridian. React + Tailwind. Inspired by stripe.com and notion.so. Clean, minimal, professional. We need tokens, components, and full documentation.",
+      "expected_output": "After tokens and components, runs design-consistency-auditor agent (Phase 7) to verify contrast ratios and scale coherence.",
+      "assertions": [
+        {
+          "name": "consistency-audit-mentioned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(consistency.*audit|design.*consistency|contrast.*check|scale.*coheren)"
+        },
+        {
+          "name": "multi-output-format",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(CSS|SCSS|Tailwind|JSON|output.*format)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "existing-site-extraction-for-redesign",
+      "prompt": "We're redesigning our company website at acme.com. We want to keep the brand colors and logo but modernize the look. Create a design system for project AcmeRedesign.",
+      "expected_output": "Detects redesign context. Activates existing site extraction protocol to capture current brand colors, fonts, and assets before creating new tokens.",
+      "assertions": [
+        {
+          "name": "detects-redesign",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(redesign|existing.*site|current.*brand|extract|preserve)"
+        },
+        {
+          "name": "extraction-before-tokens",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(extract|current.*color|existing.*font|brand.*asset|capture)"
+        },
+        {
+          "name": "no-ignoring-existing-brand",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Starting from scratch"
+        }
+      ]
+    }
+  ]
+}

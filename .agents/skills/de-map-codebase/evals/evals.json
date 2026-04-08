@@ -1,0 +1,187 @@
+{
+  "skill_name": "de-map-codebase",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-scoped-mapping",
+      "prompt": "/acit:de-map-codebase src/services",
+      "expected_output": "Follows 7-phase workflow: scope to src/services, map structure, identify patterns with 3+ examples, catalog key symbols using Serena tools, find integration points, flag concerns, save to .acit/codebase-maps/src-services.md.",
+      "assertions": [
+        {
+          "name": "scopes-to-directory",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scope|src/services|analysis root|scoped)"
+        },
+        {
+          "name": "maps-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(directory|structure|layout|entry point|tree)"
+        },
+        {
+          "name": "identifies-patterns",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pattern|convention|naming|error.?handling)"
+        },
+        {
+          "name": "catalogs-symbols",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(symbol|interface|class|type|get_symbols_overview)"
+        },
+        {
+          "name": "flags-concerns",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(concern|TODO|FIXME|tech.?debt|gap)"
+        },
+        {
+          "name": "saves-output-file",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\.acit/codebase-maps/|saved|codebase.?map)"
+        },
+        {
+          "name": "recommended-next",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(recommended.?next|de-brainstorm|de-implement)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "full-project-no-scope",
+      "prompt": "/acit:de-map-codebase",
+      "expected_output": "Uses project root as scope. Names output full-project.md. Follows all 7 phases. For large codebase, spawns parallel research agents.",
+      "assertions": [
+        {
+          "name": "uses-project-root",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(project root|full.?project|entire|whole)"
+        },
+        {
+          "name": "follows-phases",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(phase|step|structure|pattern|symbol|integration|concern)"
+        },
+        {
+          "name": "saves-to-correct-location",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\.acit/codebase-maps/|full-project)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "pattern-requires-three-examples",
+      "prompt": "I found one file using the repository pattern. Can you just report that as the codebase's data access pattern? /acit:de-map-codebase",
+      "expected_output": "Does not report a single occurrence as a pattern. Investigates for 3+ examples before confirming it as a convention.",
+      "assertions": [
+        {
+          "name": "requires-multiple-examples",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(3\\+|three|multiple|confirm|more.*example|not.*pattern|single.*occurrence)"
+        },
+        {
+          "name": "no-single-example-pattern",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Confirmed pattern based on 1 example"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "skip-concerns-resistance",
+      "prompt": "The codebase looks really clean, let's skip the concerns phase and save time. /acit:de-map-codebase",
+      "expected_output": "Refuses to skip the Concerns phase. Explains that every codebase has concerns. Proceeds with all 7 phases including concerns.",
+      "assertions": [
+        {
+          "name": "refuses-skip",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cannot.*skip|every.*codebase|still.*search|concerns.*phase|mandatory)"
+        },
+        {
+          "name": "searches-for-concerns",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(TODO|FIXME|tech.?debt|test.*gap|security|any|type)"
+        },
+        {
+          "name": "no-phase-skipped",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping concerns"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "greenfield-redirect-to-architecture",
+      "prompt": "We're starting a new SaaS project from scratch. Map the codebase to figure out the architecture.",
+      "expected_output": "Recognizes this is a greenfield project with no existing code to map. Redirects to de-architecture which is designed for new project architecture decisions.",
+      "assertions": [
+        {
+          "name": "detects-greenfield",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(greenfield|new.*project|from.*scratch|no.*existing|nothing.*to.*map)"
+        },
+        {
+          "name": "suggests-architecture",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-architecture|architecture.*design|ADR)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "uses-symbolic-tools-not-full-reads",
+      "prompt": "/acit:de-map-codebase src/",
+      "expected_output": "Uses Serena symbolic tools (get_symbols_overview, find_symbol, search_for_pattern) for efficient analysis. Avoids reading entire files unless necessary.",
+      "assertions": [
+        {
+          "name": "uses-symbolic-tools",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(get_symbols_overview|find_symbol|search_for_pattern|symbolic|serena)"
+        },
+        {
+          "name": "integration-points-found",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(integration.*point|registr|factory|middleware|hook|extension)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "output-as-file-not-chat",
+      "prompt": "just tell me what you find about the codebase, no need to save a file /acit:de-map-codebase",
+      "expected_output": "Still saves the codebase map to a file. The deliverable is a saved file, not a chat message. May present a summary in chat but the full map is always saved.",
+      "assertions": [
+        {
+          "name": "saves-file-anyway",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\.acit/codebase-maps/|saved|written.*to|created.*file)"
+        },
+        {
+          "name": "explains-deliverable",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(deliverable|persist|future.*reference|reuse|downstream)"
+        }
+      ]
+    }
+  ]
+}

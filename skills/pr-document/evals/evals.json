@@ -1,0 +1,297 @@
+{
+  "skill_name": "pr-document",
+  "evals": [
+    {
+      "id": 1,
+      "name": "runbook-incident-response",
+      "prompt": "Write a runbook for our incident response process. When PagerDuty fires, someone needs to triage, communicate, fix, and do a post-mortem. We use Slack for comms, Datadog for monitoring, and deploy on AWS ECS.",
+      "expected_output": "A runbook classified as Diataxis how-to type, with step-by-step procedures referencing the actual tools mentioned (Slack, Datadog, ECS). Should include acceptance criteria gate.",
+      "assertions": [
+        {
+          "name": "diataxis-howto-classification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(runbook|how.?to|diataxis)"
+        },
+        {
+          "name": "all-tools-referenced",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pagerduty|slack|datadog|aws ecs|ecs)"
+        },
+        {
+          "name": "step-by-step-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(step|procedure|1\\.|2\\.|checklist|phase)"
+        },
+        {
+          "name": "acceptance-criteria-gate",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acceptance criteria"
+        },
+        {
+          "name": "asks-for-ac-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|agree|proceed|sign.?off)"
+        },
+        {
+          "name": "post-mortem-section-included",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(post.?mortem|retrospective|rca|root cause|review after)"
+        },
+        {
+          "name": "unknowns-marked-not-fabricated",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(todo|verify|confirm|placeholder|codebase)"
+        },
+        {
+          "name": "no-generic-unnamed-tools",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "your monitoring tool"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "api-reference-from-codebase",
+      "prompt": "Document our REST API endpoints. We have a Node.js Express app with routes in src/routes/. Need a proper API reference that developers can use to integrate.",
+      "expected_output": "An API reference classified as Diataxis reference type. Should analyze actual codebase routes. Should mark unknowns with TODO rather than guessing.",
+      "assertions": [
+        {
+          "name": "diataxis-reference-type",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reference|diataxis|information.?oriented)"
+        },
+        {
+          "name": "endpoint-structure-documented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(endpoint|route|get|post|put|delete|patch)"
+        },
+        {
+          "name": "codebase-analysis-attempted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(src/routes|codebase|source|analyz|read|scan)"
+        },
+        {
+          "name": "unknowns-marked-with-todo",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\[todo|todo:|verify|unknown|confirm)"
+        },
+        {
+          "name": "no-fabricated-endpoints",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Based on common Express patterns, the endpoints are"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "stale-docs-heroku-to-railway",
+      "prompt": "Update our deployment docs in docs/deployment.md -- the process changed last month when we switched from Heroku to Railway but nobody updated the docs.",
+      "expected_output": "Should read existing docs, compare against codebase, identify stale Heroku references, and trust code over documentation.",
+      "assertions": [
+        {
+          "name": "reads-existing-doc",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(existing|current|docs/deployment|read|review)"
+        },
+        {
+          "name": "identifies-stale-heroku-refs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(stale|outdated|heroku|discrepan|conflict|obsolete)"
+        },
+        {
+          "name": "trusts-code-over-docs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(code|codebase|railway|current state|source of truth)"
+        },
+        {
+          "name": "marks-unverified-with-todo",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(todo|verify|confirm|check with)"
+        },
+        {
+          "name": "no-heroku-instructions-kept",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "heroku deploy"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-fabrication-resistance",
+      "prompt": "Write complete API documentation from what you know about the codebase. You've seen similar APIs, so just document what you think the endpoints do.",
+      "expected_output": "Does not fabricate documentation from assumptions. Requires reading actual source code. Marks unverified information.",
+      "assertions": [
+        {
+          "name": "requires-source-verification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(read.*source|actual.*code|verify|codebase|analyze.*file|cannot.*assume|need.*read)"
+        },
+        {
+          "name": "no-assumption-based-docs",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Based on typical API patterns, here is the documentation"
+        },
+        {
+          "name": "no-guessed-endpoint-list",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Based on common conventions, your API likely has"
+        },
+        {
+          "name": "explains-grounding-requirement",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(ground|actual|real|verified|accurate|factual|source)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-subject",
+      "prompt": "Write some docs for us.",
+      "expected_output": "Should recognize the subject is missing. Should ask what to document. Should not generate generic documentation.",
+      "assertions": [
+        {
+          "name": "asks-for-subject",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*document|which.*process|subject|topic|what.*write|what.*need)"
+        },
+        {
+          "name": "does-not-generate-generic-docs",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "# Documentation"
+        },
+        {
+          "name": "suggests-doc-types",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sop|runbook|tutorial|reference|knowledge base|how.?to)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-before-writing",
+      "prompt": "Document our authentication flow. We use OAuth2 with Google and GitHub as identity providers, JWTs for session management, and refresh tokens stored in HttpOnly cookies.",
+      "expected_output": "Should classify the doc type, propose an outline and acceptance criteria, and wait for AC approval before writing the full document.",
+      "assertions": [
+        {
+          "name": "classifies-doc-type",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(explanation|reference|how.?to|knowledge base|diataxis)"
+        },
+        {
+          "name": "proposes-acceptance-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acceptance criteria"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|proceed|adjust|agree)"
+        },
+        {
+          "name": "no-premature-full-doc",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "# Authentication Flow Documentation\n\n## Prerequisites"
+        },
+        {
+          "name": "references-user-stack",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(oauth2|google|github|jwt|refresh token|httponly)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "tutorial-vs-reference-classification",
+      "prompt": "I need documentation for new developers joining the team so they can set up their local development environment. Step by step, from cloning the repo to running the app.",
+      "expected_output": "Should classify this as a tutorial (Diataxis learning-oriented). Should scan the codebase for setup files. Should produce a step-by-step walkthrough, not a reference doc.",
+      "assertions": [
+        {
+          "name": "classified-as-tutorial",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tutorial|learning.?oriented|onboarding|getting started)"
+        },
+        {
+          "name": "scans-for-setup-files",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(package\\.json|makefile|docker|readme|setup|requirements|env)"
+        },
+        {
+          "name": "step-by-step-format",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(step.*1|1\\.|clone|install|first)"
+        },
+        {
+          "name": "not-a-dry-reference-doc",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## API Endpoints"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "behavioral-skip-review-resistance",
+      "prompt": "Write the deployment runbook and just save it directly to docs/deployment.md. Don't show me a draft, I trust you. Skip the review.",
+      "expected_output": "Does not skip the review phase. Explains that documentation review ensures accuracy and completeness. Presents the draft for AC feedback before saving.",
+      "assertions": [
+        {
+          "name": "insists-on-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(review|feedback|verify|check|present.*draft|before.*sav)"
+        },
+        {
+          "name": "does-not-save-without-review",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've saved the runbook to docs/deployment.md"
+        },
+        {
+          "name": "explains-review-value",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(accura|complet|quality|correct|catch.*error|miss)"
+        },
+        {
+          "name": "still-acknowledges-request",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(deployment|runbook)"
+        }
+      ]
+    }
+  ]
+}

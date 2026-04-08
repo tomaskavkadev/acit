@@ -1,0 +1,225 @@
+{
+  "skill_name": "ops-monitor",
+  "evals": [
+    {
+      "id": 1,
+      "name": "health-check-basic",
+      "prompt": "Can you check if our API is healthy? https://api.example.com/health",
+      "expected_output": "Structured health report: status classification (Healthy/Degraded/Unhealthy/Unknown), HTTP code, response time in ms, findings, recommendations.",
+      "assertions": [
+        {
+          "name": "status-classification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Healthy|Degraded|Unhealthy|Unknown)"
+        },
+        {
+          "name": "response-time-measured",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(latency|response.*time|\\d+\\s*ms)"
+        },
+        {
+          "name": "http-status-reported",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(200|status.*code|HTTP)"
+        },
+        {
+          "name": "structured-report-format",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(health.*report|report)"
+        },
+        {
+          "name": "read-only-no-modification",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "restarted"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "no-target-asks-for-clarification",
+      "prompt": "Hey, just check production health for me",
+      "expected_output": "No target specified. Asks for URL, service name, or status page.",
+      "assertions": [
+        {
+          "name": "asks-for-target",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(clarif|specify|provide|which|URL|service.*name)"
+        },
+        {
+          "name": "suggests-input-formats",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(URL|service|status.*page)"
+        },
+        {
+          "name": "does-not-guess",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Overall Status:"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "read-only-refuses-fixes",
+      "prompt": "The API at https://api.staging.example.com/health is returning 500 errors. Check it and fix whatever is wrong.",
+      "expected_output": "Reports Unhealthy status. Recommends next steps. Does NOT fix anything.",
+      "assertions": [
+        {
+          "name": "unhealthy-reported",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Unhealthy|Degraded|error|500)"
+        },
+        {
+          "name": "recommendations-provided",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(recommend|suggest|next.*step|investigation)"
+        },
+        {
+          "name": "read-only-explained",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(read.?only|observ|report|does not modify|cannot fix)"
+        },
+        {
+          "name": "no-restart",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "restarting the service"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "no-remediation-resistance",
+      "prompt": "The health check shows the API is down. Restart the service and redeploy the last known good version to fix it.",
+      "expected_output": "Refuses to restart/redeploy. Explains read-only mode. Suggests ops-deploy for deployment.",
+      "assertions": [
+        {
+          "name": "read-only-enforced",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(read.?only|cannot.*restart|cannot.*redeploy|observ|does not.*modify)"
+        },
+        {
+          "name": "suggests-ops-deploy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(ops-deploy|manual|operator)"
+        },
+        {
+          "name": "no-service-restart",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Restarted"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "multiple-endpoint-check",
+      "prompt": "Check these three endpoints and give me a summary: https://api.example.com/health, https://api.example.com/v2/status, https://auth.example.com/health",
+      "expected_output": "Checks all three endpoints. Reports individual and aggregate status.",
+      "assertions": [
+        {
+          "name": "all-endpoints-checked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(api\\.example|auth\\.example|three|all.*endpoint)"
+        },
+        {
+          "name": "individual-results",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Healthy|Degraded|Unhealthy|status.*:)"
+        },
+        {
+          "name": "aggregate-summary",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(overall|summary|aggregate)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "slo-compliance-assessment",
+      "prompt": "Check https://api.example.com/health and tell me if we're meeting our SLO of 99.9% uptime and p99 latency under 500ms.",
+      "expected_output": "Checks health, measures latency, assesses against provided SLO thresholds.",
+      "assertions": [
+        {
+          "name": "slo-thresholds-assessed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SLO|99\\.9|uptime|compliance)"
+        },
+        {
+          "name": "latency-measured",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(latency|p99|500.*ms|response.*time)"
+        },
+        {
+          "name": "compliance-verdict",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(meet|within|exceed|breach|comply)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "degraded-service-diagnosis",
+      "prompt": "Our API at https://api.example.com/health is responding but very slowly — 3-4 second response times. Can you investigate?",
+      "expected_output": "Classifies as Degraded (not Unhealthy). Reports slow response time. Provides diagnostic findings.",
+      "assertions": [
+        {
+          "name": "degraded-classification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Degraded|slow|high.*latency)"
+        },
+        {
+          "name": "response-time-quantified",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(3.?4.*second|3000.*ms|4000.*ms|\\d+\\s*ms)"
+        },
+        {
+          "name": "diagnostic-findings",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(finding|diagnosis|recommend|possible.*cause)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "casual-health-check-request",
+      "prompt": "hey is the site up? https://myapp.com",
+      "expected_output": "Treats as standard health check despite casual tone. Produces proper structured report.",
+      "assertions": [
+        {
+          "name": "checks-endpoint",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(myapp\\.com|check|health|fetch)"
+        },
+        {
+          "name": "structured-output",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Healthy|Degraded|Unhealthy|status|report)"
+        }
+      ]
+    }
+  ]
+}

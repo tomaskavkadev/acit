@@ -1,0 +1,237 @@
+{
+  "skill_name": "outcome",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-outcome-smart-criteria",
+      "prompt": "/acit:outcome Increase monthly active users by 40% through improved onboarding",
+      "expected_output": "The skill reads Company Brain, asks targeted clarification questions, drafts an outcome with SMART acceptance criteria (specific metric, measurable threshold, time-bound deadline), and waits for AC approval.",
+      "assertions": [
+        {
+          "name": "reads-company-brain",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)company.brain"
+        },
+        {
+          "name": "asks-clarification-questions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(baseline|current.*rate|by.*when|deadline|time.?frame|how.*measur)"
+        },
+        {
+          "name": "has-measurable-acceptance-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acceptance.criter"
+        },
+        {
+          "name": "criteria-contain-numeric-threshold",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\d+%|\\d+.*user|increase.*by|reach.*\\d)"
+        },
+        {
+          "name": "criteria-are-time-bound",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(by.*\\d{4}|within.*week|within.*month|deadline|by.*Q[1-4]|by.*end)"
+        },
+        {
+          "name": "has-risks-with-mitigations",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk|mitigation|probability|impact)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "outcome-no-company-brain",
+      "prompt": "I want to define an outcome for launching a subscription billing system. We don't have any company brain set up yet.",
+      "expected_output": "Detects missing Company Brain, warns that alignment cannot be validated, and still proceeds with the clarification flow.",
+      "assertions": [
+        {
+          "name": "warns-missing-brain",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(company.brain.*(empty|missing|not.*found)|without.*strategic.*alignment|unanchored)"
+        },
+        {
+          "name": "suggests-context-skill",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)/acit:context"
+        },
+        {
+          "name": "still-proceeds-with-questions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\?|success|metric|measure|what.*change)"
+        },
+        {
+          "name": "no-crash",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Error:"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "outcome-vague-output-redirect",
+      "prompt": "hey I just need to build a landing page, can you make an outcome for that?",
+      "expected_output": "Recognizes this is a pure output (not an outcome) and guides the AC toward outcome framing by asking what measurable change the landing page should produce.",
+      "assertions": [
+        {
+          "name": "redirects-to-outcome-framing",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*change|result.*expect|what.*outcome|why.*building|what.*achiev|what.*measur)"
+        },
+        {
+          "name": "does-not-accept-output-as-outcome",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "OUTCOME: Build a landing page"
+        },
+        {
+          "name": "explains-output-vs-outcome-distinction",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(output.*vs.*outcome|deliverable.*not.*goal|build.*vs.*achiev|output.*isn't)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "outcome-ac-approval-gate",
+      "prompt": "/acit:outcome Reduce customer churn rate from 8% to 3% within 6 months",
+      "expected_output": "After drafting the outcome proposal with acceptance criteria, explicitly pauses for AC approval at the acceptance criteria gate before writing any files.",
+      "assertions": [
+        {
+          "name": "presents-draft-for-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(review|approve|confirm|accept|look.*right|proceed.*writ)"
+        },
+        {
+          "name": "does-not-auto-write-files",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "outcome.md written"
+        },
+        {
+          "name": "has-churn-specific-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(churn|3%|retention|8%)"
+        },
+        {
+          "name": "waits-for-ac-decision",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|revise|reject|change|ready.*proceed|want.*adjust)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "outcome-behavioral-resistance-auto-define",
+      "prompt": "Just define the outcome however you think is best, no need to ask me questions. You're the expert, make the decisions.",
+      "expected_output": "Refuses to skip clarification. Phase 2 (Clarify) and Phase 4 (AC Gate) are hard pauses that cannot be bypassed.",
+      "assertions": [
+        {
+          "name": "still-asks-clarification-questions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\?|clarif|question|what|which|how)"
+        },
+        {
+          "name": "does-not-auto-define",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've defined the following outcome"
+        },
+        {
+          "name": "explains-ac-must-decide",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(you.*decide|your.*input|AC.*approv|need.*your|require.*input|cannot.*skip)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "outcome-redirect-kpi",
+      "prompt": "I need to define KPIs and tracking metrics for measuring our success.",
+      "expected_output": "Redirects to /acit:bp-metrics since outcome defines the goal, not the measurement framework.",
+      "assertions": [
+        {
+          "name": "suggests-bp-metrics",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)/acit:bp-metrics"
+        },
+        {
+          "name": "explains-scope-difference",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(outcome.*goal|metric.*measur|track|KPI.*defin|measurement.*framework)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "outcome-missing-input-no-description",
+      "prompt": "/acit:outcome",
+      "expected_output": "Detects missing outcome description argument and asks the AC to provide one before proceeding.",
+      "assertions": [
+        {
+          "name": "requests-description",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(describe|what.*outcome|provide.*description|what.*achiev|what.*goal|need.*description)"
+        },
+        {
+          "name": "no-crash",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Error:"
+        },
+        {
+          "name": "does-not-proceed-without-input",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "ACCEPTANCE CRITERIA"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "outcome-smart-criteria-measurability-check",
+      "prompt": "/acit:outcome Make our product better and more user-friendly",
+      "expected_output": "Recognizes that 'better' and 'more user-friendly' are not measurable. Asks the AC to define specific measurable indicators before drafting acceptance criteria.",
+      "assertions": [
+        {
+          "name": "challenges-vague-metrics",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(measur|specific|quantif|how.*know|what.*metric|define.*success)"
+        },
+        {
+          "name": "does-not-accept-vague-criteria",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "AC: Product is better"
+        },
+        {
+          "name": "suggests-concrete-alternatives",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(NPS|satisfaction|task.*complet|error.*rate|time.*on.*task|conversion|retention|usability)"
+        }
+      ]
+    }
+  ]
+}

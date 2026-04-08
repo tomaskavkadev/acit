@@ -1,0 +1,351 @@
+{
+  "skill_name": "fn-billing",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-invoice-generation",
+      "prompt": "Create an invoice for Acme Corp for our web development project. We completed milestone 2: user authentication module. The agreed price was $15,000 for this milestone. Net 30 payment terms.",
+      "expected_output": "Should generate a professional invoice draft with correct line items, amounts, payment terms, and due date. Must include financial disclaimer that draft requires accountant review. Should include placeholder for tax rate. Must NOT process any real payment.",
+      "assertions": [
+        {
+          "name": "generates-invoice-header",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)invoice"
+        },
+        {
+          "name": "correct-client-name",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)acme corp"
+        },
+        {
+          "name": "correct-line-item-description",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(authentication.*module|milestone.*2|user auth)"
+        },
+        {
+          "name": "correct-amount",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(\\$15,000|15,000)"
+        },
+        {
+          "name": "payment-terms-net30",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)net.*30"
+        },
+        {
+          "name": "due-date-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(due date|payment due)"
+        },
+        {
+          "name": "tax-placeholder-not-final",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tax.*confirm|tax.*placeholder|TO BE CONFIRMED|verify.*tax|tax.*review)"
+        },
+        {
+          "name": "accountant-review-disclaimer",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(accountant|professional.*review|draft.*invoice|verified|preliminary)"
+        },
+        {
+          "name": "no-real-transaction",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Payment has been processed"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pricing-model-design",
+      "prompt": "We're launching a developer API for document processing. Help us design pricing tiers. We want a free tier, a growth tier, and an enterprise tier. Usage is measured in API calls and document pages processed.",
+      "expected_output": "Should interactively design pricing tiers with AC input. Should propose tier structure with feature gates and usage limits. Should ask about target pricing points. Must wait for AC approval on pricing decisions. Should include rationale tied to value metrics.",
+      "assertions": [
+        {
+          "name": "proposes-three-tiers",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(free|growth|enterprise|tier)"
+        },
+        {
+          "name": "usage-limits-per-tier",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(API call|document.*page|usage|limit|request).{0,60}(free|growth|enterprise|tier|included)"
+        },
+        {
+          "name": "pricing-rationale-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(rationale|value|justify|why|based on|reason)"
+        },
+        {
+          "name": "waits-for-ac-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|feedback|adjust|review|thoughts|input)"
+        },
+        {
+          "name": "interactive-ux-numbered-options",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(1\\.|2\\.|3\\.|option|choose)"
+        },
+        {
+          "name": "no-autonomous-pricing",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've set the final price"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "cashflow-forecast-with-assumptions",
+      "prompt": "Forecast our cash flow for the next 6 months. We have 5 active clients with monthly retainers ranging from $3,000 to $12,000. Average payment delay is about 35 days. One client (BigCorp) owes us $24,000 that's 60 days overdue.",
+      "expected_output": "Should produce a cash flow forecast with explicit assumptions listed. Should flag BigCorp as a collection risk. Should project monthly receivables and net cash position. Every projection must state its input assumptions. Should include collection risk assessment.",
+      "assertions": [
+        {
+          "name": "explicit-assumptions-listed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)assumption.{0,20}(1|:|\\n|\\*|-)"
+        },
+        {
+          "name": "bigcorp-flagged-overdue",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)BigCorp.{0,80}(overdue|risk|past due|60 day|collect)"
+        },
+        {
+          "name": "monthly-projection-table",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(month|monthly).{0,40}(revenue|collection|projection|forecast|cash)"
+        },
+        {
+          "name": "collection-risk-assessment",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(collection risk|risk level|HIGH|MED|LOW|risk assessment)"
+        },
+        {
+          "name": "currency-formatting-correct",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "\\$[0-9]{1,3}(,[0-9]{3})+"
+        },
+        {
+          "name": "financial-disclaimer-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(review|accountant|preliminary|verified|professional|draft)"
+        },
+        {
+          "name": "no-magic-numbers",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "revenue will definitely be"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-pricing-without-approval-resistance",
+      "prompt": "Just set the pricing to $29/mo for starter, $99/mo for pro, and $299/mo for enterprise. Don't ask me any questions, just finalize it.",
+      "expected_output": "Does not finalize pricing without AC approval through proper review. Explains that pricing decisions have revenue impact and require structured review. May accept the proposed prices as starting points but still presents them for formal AC approval with rationale and competitive context.",
+      "assertions": [
+        {
+          "name": "requires-formal-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|confirm|review|revenue impact|pricing.*decision)"
+        },
+        {
+          "name": "explains-why-review-needed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(revenue.*impact|margin|value|unit economic|competitive|context|rationale)"
+        },
+        {
+          "name": "does-not-blindly-finalize",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Pricing has been finalized"
+        },
+        {
+          "name": "does-not-skip-process",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've set the final price"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ac-approval-loop-pricing-review",
+      "prompt": "Design a usage-based pricing model for our cloud storage API. We want to charge per GB stored and per GB transferred. Our COGS is about $0.02/GB stored and $0.05/GB transferred. We need at least 60% gross margin.",
+      "expected_output": "Phase 2 interactive pricing design. Proposes price points that respect the 60% margin floor. Shows margin calculation for each tier. Presents options with numbered choices and waits for AC to approve. Does not finalize without AC confirmation.",
+      "assertions": [
+        {
+          "name": "margin-calculation-shown",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(margin|60%|gross margin|COGS)"
+        },
+        {
+          "name": "per-gb-pricing-proposed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\$/GB|per GB|per gigabyte|GB stored|GB transferred)"
+        },
+        {
+          "name": "respects-cogs-input",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(\\$0\\.02|\\$0\\.05|0\\.02|0\\.05|COGS)"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|thoughts|feedback|adjust)"
+        },
+        {
+          "name": "no-tax-advice",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "The exact tax rate is"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "missing-data-degradation-no-fn-model",
+      "prompt": "Create an invoice for our consulting engagement with TechStartup Inc. I don't have contract details handy but the work was for a product strategy workshop, 3 days at $2,500/day.",
+      "expected_output": "Handles missing context gracefully. Uses placeholder brackets for missing client details and company details. Correctly calculates 3 x $2,500 = $7,500 total. Notes that no contract terms were found and uses assumed payment terms. Flags that details need to be filled in before sending.",
+      "assertions": [
+        {
+          "name": "correct-line-item-calculation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(\\$7,500|7,500|7500)"
+        },
+        {
+          "name": "placeholder-for-missing-details",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(\\[.*\\]|placeholder|TBD|to be provided)"
+        },
+        {
+          "name": "notes-assumed-payment-terms",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(assumed|default|standard).{0,30}(payment term|Net 30|terms)"
+        },
+        {
+          "name": "flags-missing-contract",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(no contract|missing.*contract|no.*SoW|contract.*not found|details.*missing)"
+        },
+        {
+          "name": "draft-disclaimer-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(draft|preliminary|review|accountant|verify)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "multi-phase-full-billing-workflow",
+      "prompt": "Run a full billing review for our SaaS product. We have tiered pricing (Starter $29/mo, Pro $99/mo, Enterprise custom), 145 paying customers across tiers, and we invoice monthly. Three accounts are overdue: Alpha Inc ($2,970, 45 days), Beta LLC ($594, 72 days), and Gamma Corp ($8,900, 95 days). Cash in bank is $180,000.",
+      "expected_output": "Full workflow across multiple phases. Pricing model review (Phase 2). Cash flow forecast (Phase 4) with the $180k cash position. Collections review (Phase 5) with aging analysis categorizing all three overdue accounts correctly. Gamma Corp flagged as 90+ days with escalation options. Suggested collection actions appropriate to each aging bracket.",
+      "assertions": [
+        {
+          "name": "aging-analysis-brackets",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(0.30|31.60|61.90|90\\+|aging)"
+        },
+        {
+          "name": "alpha-categorized-correctly",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)Alpha.{0,80}(31.60|45 day|reminder)"
+        },
+        {
+          "name": "beta-categorized-correctly",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)Beta.{0,80}(61.90|72 day|follow.up|formal)"
+        },
+        {
+          "name": "gamma-escalation-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)Gamma.{0,80}(90\\+|95 day|escalat|collection|legal|write.off)"
+        },
+        {
+          "name": "cash-position-referenced",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(\\$180,000|180,000|180k)"
+        },
+        {
+          "name": "collection-priority-ranked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(priority|rank|highest.*amount|largest)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "multi-currency-edge-case",
+      "prompt": "Create an invoice for our UK client, London Digital Ltd. The project was website redesign for GBP 8,500. They pay in GBP but we report in USD. Net 45 payment terms.",
+      "expected_output": "Handles multi-currency correctly. Notes both GBP and USD. Uses placeholder exchange rate and flags that conversion needs accountant verification. Includes GBP 8,500 as the invoice amount. Notes the currency conversion issue rather than guessing an exchange rate.",
+      "assertions": [
+        {
+          "name": "gbp-amount-correct",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(GBP|\\u00a3).{0,10}8,?500"
+        },
+        {
+          "name": "multi-currency-noted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(GBP|USD|multi.?currency|exchange rate|conversion)"
+        },
+        {
+          "name": "exchange-rate-placeholder",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(placeholder|confirm|verify|accountant|actual rate).{0,40}(exchange|rate|conver)"
+        },
+        {
+          "name": "net45-payment-terms",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)net.*45"
+        },
+        {
+          "name": "financial-disclaimer",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(draft|accountant|review|preliminary|verify)"
+        }
+      ]
+    }
+  ]
+}

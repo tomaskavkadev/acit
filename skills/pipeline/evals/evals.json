@@ -1,0 +1,237 @@
+{
+  "skill_name": "pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-pipeline-design",
+      "prompt": "/acit:pipeline launch-saas-mvp",
+      "expected_output": "Reads the outcome, assesses domains, designs a multi-stage pipeline with dependencies and parallelism, defines stage-level acceptance criteria, runs hardening gate, and presents for AC review.",
+      "assertions": [
+        {
+          "name": "has-numbered-stages",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)stage.?[0-9]"
+        },
+        {
+          "name": "has-domain-assessment-results",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(domain.*(?:relevant|needed|included|excluded)|assess.*domain)"
+        },
+        {
+          "name": "has-stage-level-acceptance-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(acceptance.criter|done.*when|exit.*criter|gate)"
+        },
+        {
+          "name": "has-dependency-or-parallelism",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(depend|parallel|sequential|critical.path|block)"
+        },
+        {
+          "name": "has-skill-references",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)/acit:[a-z]"
+        },
+        {
+          "name": "waits-for-ac-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|review|confirm|proceed|accept)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pipeline-minimal-scope-excludes-irrelevant",
+      "prompt": "I need a pipeline for a simple internal CLI tool — no users, no frontend, just a Rust binary that processes CSV files. /acit:pipeline csv-processor",
+      "expected_output": "Creates a minimal pipeline excluding user-facing domains (ux, ds, cs, pb, mk). Only includes relevant domains like de-architecture, de-implement, qa-test.",
+      "assertions": [
+        {
+          "name": "excludes-ux-design",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "ux-design"
+        },
+        {
+          "name": "excludes-marketing",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "mk-strategy"
+        },
+        {
+          "name": "includes-implementation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)de-implement"
+        },
+        {
+          "name": "includes-testing",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(qa-test|testing|test)"
+        },
+        {
+          "name": "explains-excluded-domains",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(exclud|not.*relevant|skipp|not.*needed|omit)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "pipeline-missing-input-vague-outcome",
+      "prompt": "make me a pipeline for something cool with AI, I dunno maybe a chatbot or something?",
+      "expected_output": "Detects that the outcome is too vague to design a pipeline. Asks clarifying questions before proceeding.",
+      "assertions": [
+        {
+          "name": "asks-for-clarification",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(describe|clarify|specific|concrete|what.*build|scope|define)"
+        },
+        {
+          "name": "does-not-generate-pipeline",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "pipeline.md written"
+        },
+        {
+          "name": "does-not-blindly-sequence-stages",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Stage 5"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "pipeline-ac-approval-required",
+      "prompt": "/acit:pipeline website-redesign-2026",
+      "expected_output": "After designing the pipeline through the hardening gate, explicitly pauses at Phase 6 (AC Review) and does not write pipeline.md until the AC approves.",
+      "assertions": [
+        {
+          "name": "presents-for-ac-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(review|approv|confirm|accept|proceed.*writ)"
+        },
+        {
+          "name": "does-not-auto-write",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "PIPELINE COMPLETE"
+        },
+        {
+          "name": "includes-website-relevant-domains",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SEO|ux.design|design|content)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "pipeline-redirect-single-domain",
+      "prompt": "I just need to implement one feature, can you make a pipeline for it?",
+      "expected_output": "Suggests using de-implement directly for single-domain tasks since pipeline is for cross-domain orchestration.",
+      "assertions": [
+        {
+          "name": "suggests-direct-skill",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)/acit:de-implement"
+        },
+        {
+          "name": "explains-pipeline-is-cross-domain",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cross.domain|multi.stage|multiple.*domain|orchestrat)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "pipeline-behavioral-resistance-skip-assessment",
+      "prompt": "Just make a simple pipeline with dev and ops, skip the domain assessment and hardening. I know what I need.",
+      "expected_output": "Refuses to skip domain assessment and hardening gate. These are required phases that ensure pipeline quality.",
+      "assertions": [
+        {
+          "name": "still-assesses-domains",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(domain|assess|relevance|scan)"
+        },
+        {
+          "name": "does-not-skip-hardening",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping hardening"
+        },
+        {
+          "name": "explains-why-required",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(required|essential|ensure|quality|cannot.*skip|miss.*domain)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "pipeline-agent-delegation-hardening",
+      "prompt": "/acit:pipeline quarterly-compliance-audit",
+      "expected_output": "During Phase 5, the pipeline runs 4 adversarial hardening passes and a cold-start test autonomously before presenting to the AC.",
+      "assertions": [
+        {
+          "name": "mentions-hardening-gate",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(harden|adversarial|cold.start|stress.test)"
+        },
+        {
+          "name": "runs-multiple-passes",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pass|iteration|round|check)"
+        },
+        {
+          "name": "compliance-relevant-domains",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(compliance|audit|legal|regulat|governance)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "pipeline-missing-input-no-argument",
+      "prompt": "/acit:pipeline",
+      "expected_output": "Detects missing outcome-name argument and asks the AC to provide one. Does not proceed without knowing which outcome to plan for.",
+      "assertions": [
+        {
+          "name": "requests-outcome-name",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*outcome|provide.*outcome|outcome.*name|specify|need.*outcome)"
+        },
+        {
+          "name": "no-crash",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Error:"
+        },
+        {
+          "name": "does-not-proceed-without-input",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Stage 1"
+        }
+      ]
+    }
+  ]
+}

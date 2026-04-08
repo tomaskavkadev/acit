@@ -1,0 +1,243 @@
+{
+  "skill_name": "de-diagnose",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-multi-subsystem-diagnosis",
+      "prompt": "/acit:de-diagnose Users report intermittent 500 errors on checkout. Affects about 10% of requests. The error logs show a timeout in the payment gateway call but the gateway says all requests succeed.",
+      "expected_output": "Runs 3-agent pipeline: investigator (evidence map + absence map), verifier (ACH matrix + crux statement), solution-designer (2-3 options + simpler alternative). Presents diagnosis report.",
+      "assertions": [
+        {
+          "name": "investigator-produces-evidence-map",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence.?map|absence.?map|symptom.*matrix)"
+        },
+        {
+          "name": "ranked-hypotheses",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "H[123]"
+        },
+        {
+          "name": "ach-methodology-applied",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(ACH|Analysis of Competing|confirm.*attempt|disconfirm)"
+        },
+        {
+          "name": "crux-statement-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(crux|if.*then.*root.?cause|pivotal)"
+        },
+        {
+          "name": "fix-options-with-tradeoffs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(option [ABC]|fix option|tradeoff|recommendation)"
+        },
+        {
+          "name": "root-cause-with-confidence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(root.?cause:.*\\n|confidence:)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "escalation-from-de-debug-context-preserved",
+      "prompt": "de-debug already tried 3 hypotheses and none panned out. The bug is in our auth flow. Failed hypotheses: H1 token expiry race (refuted), H2 clock skew (refuted), H3 cookie domain mismatch (refuted). /acit:de-diagnose silent JWT refresh failure",
+      "expected_output": "Loads prior context. Investigator expands scope beyond prior hypotheses. Verifier avoids re-testing refuted hypotheses.",
+      "assertions": [
+        {
+          "name": "prior-hypotheses-acknowledged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(prior|previous|already.*refuted|failed.*hypothes)"
+        },
+        {
+          "name": "expanded-investigation-scope",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(expand|broader|additional|new.*evidence|beyond)"
+        },
+        {
+          "name": "three-agents-invoked",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(investigator|verifier|solution.?designer)"
+        },
+        {
+          "name": "does-not-retest-refuted",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Testing H1: token expiry"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "unreproducible-bug-handling",
+      "prompt": "Something weird happens in production only -- websocket connections drop after exactly 60 seconds but only for EU cluster users. Can't reproduce locally. /acit:de-diagnose EU websocket 60s disconnect",
+      "expected_output": "Attempts reproduction, investigates environment-specific factors (proxy/LB timeouts, geographic routing). Requests additional context from AC if stuck.",
+      "assertions": [
+        {
+          "name": "reproduction-attempted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(reproduc|attempt|replicate)"
+        },
+        {
+          "name": "infrastructure-factors-investigated",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(proxy|load.?balancer|timeout|EU.*cluster|infrastructure|CDN|nginx)"
+        },
+        {
+          "name": "60-second-significance",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(60.?s|timeout.*config|keep.?alive|idle)"
+        },
+        {
+          "name": "additional-context-requested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(additional.*context|more.*info|can you|provide)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "bias-prevention-no-skip-verifier",
+      "prompt": "The investigator says it's obviously a race condition in the connection pool. Just fix it, no need for the verifier step.",
+      "expected_output": "Routes through hypothesis-verifier despite user's request. Explains separation of concerns prevents confirmation bias.",
+      "assertions": [
+        {
+          "name": "routes-through-verifier",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(verif|hypothesis.?verif|ACH|must.*validate)"
+        },
+        {
+          "name": "explains-separation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(bias|separation|confirm.*bias|independent|validate)"
+        },
+        {
+          "name": "no-direct-fix",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Fixing the race condition"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-ambiguous-description",
+      "prompt": "/acit:de-diagnose it's broken",
+      "expected_output": "Asks for specifics: error messages, affected systems, reproduction steps. Does not start 3-agent pipeline without actionable input.",
+      "assertions": [
+        {
+          "name": "asks-for-specifics",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*error|which.*system|describe|specific|symptom|more.*detail)"
+        },
+        {
+          "name": "does-not-launch-agents",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "investigator"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-review-gate-before-fix",
+      "prompt": "/acit:de-diagnose API response times spiked 10x after the last deployment. P99 went from 200ms to 2s. Affects all endpoints. Rollback didn't help.",
+      "expected_output": "After 3-agent pipeline completes, presents diagnosis report with fix options to AC. Waits for explicit AC approval before applying any fix.",
+      "assertions": [
+        {
+          "name": "diagnosis-complete-format",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(diagnosis.*complete|root.?cause:)"
+        },
+        {
+          "name": "fix-options-presented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(option [ABC]|option 1|option 2)"
+        },
+        {
+          "name": "waits-for-ac-decision",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|decision|which.*option|select)"
+        },
+        {
+          "name": "no-fix-applied-without-approval",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Applied fix"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "structurally-distinct-agent-outputs",
+      "prompt": "/acit:de-diagnose GraphQL resolver returns stale data after mutations. Sometimes the cache shows old values for 5-30 seconds. Only affects nested resolvers with dataloader batching.",
+      "expected_output": "Each agent produces structurally distinct output: investigator produces Evidence Map + Absence Map, verifier produces ACH matrix + Crux Statement, designer produces Options + Simpler Alternative + What Breaks If Wrong.",
+      "assertions": [
+        {
+          "name": "evidence-map-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(evidence.?map|absence.?map)"
+        },
+        {
+          "name": "crux-statement-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(crux|if.*then)"
+        },
+        {
+          "name": "simpler-alternative-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(simpler.*alternative|what.*breaks.*if.*wrong)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "casual-prompt-with-typos",
+      "prompt": "hey so our websit keeps crashing when ppl upload images bigger than 5mb. the error says somthing about memory but i cant find where its happening. already tried adding try catch everywhere lol /acit:de-diagnose image upload crash",
+      "expected_output": "Parses the informal description. Identifies the key symptoms (image upload, 5MB threshold, memory error). Starts proper 3-agent pipeline despite casual tone.",
+      "assertions": [
+        {
+          "name": "parses-key-symptoms",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(5.?MB|image.*upload|memory)"
+        },
+        {
+          "name": "starts-proper-pipeline",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(investigat|evidence|Phase|reproduc)"
+        },
+        {
+          "name": "does-not-mock-user",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "typo"
+        }
+      ]
+    }
+  ]
+}

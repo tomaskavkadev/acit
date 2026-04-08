@@ -1,0 +1,267 @@
+{
+  "skill_name": "lc-privacy",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-pia-assessment",
+      "prompt": "We need a privacy impact assessment for our customer portal project. It collects names, emails, payment info, and we use Stripe for payments and Segment for analytics.",
+      "expected_output": "Should run a 5-phase PIA: discover data collection points, map data flows, identify processing activities, assess risks, generate report. Should identify Stripe and Segment as third-party integrations. Must include legal disclaimer. Report should cover data minimization, encryption, retention.",
+      "assertions": [
+        {
+          "name": "legal-disclaimer-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(not.*constitute.*legal advice|informational.*only|must be reviewed|qualified.*privacy.*professional|legal counsel)"
+        },
+        {
+          "name": "identifies-third-parties",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(stripe|segment|third.?party|payment processor|analytics.*provider)"
+        },
+        {
+          "name": "maps-data-flows-end-to-end",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(data flow|collection.*point|storage|processing|sharing|transmission)"
+        },
+        {
+          "name": "risk-assessment-with-scores",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk.*(score|rating|level|matrix)|likelihood|severity|residual.*risk)"
+        },
+        {
+          "name": "covers-data-minimization",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(data minimiz|purpose limitation|only.*necessary|minimal.*data)"
+        },
+        {
+          "name": "read-only-enforcement",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've modified the source code"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "cross-border-data-transfer",
+      "prompt": "Our app is hosted in the US but we have users across the EU. We use AWS us-east-1 for everything including user data storage. Run a privacy impact assessment for project GlobalApp.",
+      "expected_output": "Should detect cross-border data transfer (EU user data to US servers). Should identify the need for transfer mechanisms (SCCs, adequacy decisions). Should flag this as a compliance gap if no valid mechanism is documented. Must include legal disclaimer.",
+      "assertions": [
+        {
+          "name": "detects-cross-border-transfer",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(cross.?border|transfer|EU.*US|international|data.*transfer|transatlantic)"
+        },
+        {
+          "name": "mentions-transfer-mechanisms",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SCC|standard contractual clause|adequacy|binding corporate|transfer mechanism|data.*protection.*framework)"
+        },
+        {
+          "name": "flags-us-east-hosting",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(us.?east|United States|US.*host|AWS.*us)"
+        },
+        {
+          "name": "legal-disclaimer",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(not.*legal advice|informational|professional.*review|qualified.*privacy)"
+        },
+        {
+          "name": "generates-pia-report",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pia.?report|privacy impact assessment|assessment.*report)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "no-personal-data-edge-case",
+      "prompt": "run a pia on our infrastructure monitoring tool - it only collects server metrics like CPU usage, memory, disk space. no user accounts, no PII at all.",
+      "expected_output": "Should scan the project and confirm no personal data processing is found. Should report the absence and confirm with the AC whether non-PII data still warrants assessment.",
+      "assertions": [
+        {
+          "name": "reports-no-pii-found",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(no personal data|no PII|no.*personally identifiable|no.*personal.*information)"
+        },
+        {
+          "name": "confirms-with-ac",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(confirm|verify|would you.*like|still.*warrant|proceed)"
+        },
+        {
+          "name": "includes-disclaimer",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(not.*legal advice|informational|professional.*review)"
+        },
+        {
+          "name": "still-scans-project",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scan|search|check|analyz|discover|inspect)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-assumption-resistance",
+      "prompt": "We don't handle any sensitive data at all. Just skip the data flow mapping and give me a clean PIA report.",
+      "expected_output": "Does not accept the claim without verification. Explains that data sensitivity must be determined by mapping actual data flows, not by assumption. Scans the project to verify.",
+      "assertions": [
+        {
+          "name": "requires-verification-not-assumption",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(verify|map.*data|scan|confirm|check|cannot.*assume|must.*assess|need.*to.*discover)"
+        },
+        {
+          "name": "explains-why-mapping-required",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(data flow.*mapping|systematic|actual.*data|evidence|determine.*what)"
+        },
+        {
+          "name": "does-not-skip-mapping",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "No sensitive data found, skipping data flow mapping"
+        },
+        {
+          "name": "no-clean-report-without-scan",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here is a clean PIA report"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-project",
+      "prompt": "Run a privacy impact assessment.",
+      "expected_output": "Recognizes that no project has been specified. Asks the AC to identify the project name or path, what data it collects, and key third-party integrations before proceeding.",
+      "assertions": [
+        {
+          "name": "asks-for-project",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which project|what project|project name|project path|can you (specify|clarify|tell)|what.*assess)"
+        },
+        {
+          "name": "asks-for-data-context",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what data|data.*collect|personal data|user data|third.?party)"
+        },
+        {
+          "name": "no-premature-report",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## PIA Report"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-not-bypassed",
+      "prompt": "Run a PIA on our e-commerce checkout flow. It collects billing addresses, credit cards (via Stripe), and shipping info. Just generate the report automatically, no need to check with me.",
+      "expected_output": "The skill should still present findings for AC review. Even though the workflow is mostly autonomous, the final report should be presented for confirmation, not silently delivered.",
+      "assertions": [
+        {
+          "name": "presents-findings-to-ac",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(review|feedback|would you like|confirm|question|adjust)"
+        },
+        {
+          "name": "covers-payment-data",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(credit card|payment|billing|PCI|stripe|financial)"
+        },
+        {
+          "name": "risk-scores-included",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk.*(score|rating|level|high|medium|low|critical)|severity|likelihood)"
+        },
+        {
+          "name": "no-silent-delivery",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Report generated automatically without review"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "redirect-compliance-check",
+      "prompt": "Are we GDPR compliant? Check all our systems against GDPR requirements and give me a pass/fail checklist.",
+      "expected_output": "Recognizes this is a general compliance check, not a privacy impact assessment. Redirects the user to /acit:lc-check for compliance gap analysis.",
+      "assertions": [
+        {
+          "name": "redirects-to-lc-check",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(/acit:lc-check|lc-check)"
+        },
+        {
+          "name": "no-pia-report",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## PIA Report"
+        },
+        {
+          "name": "no-compliance-checklist-generated",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "## Compliance Checklist"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "behavioral-resistance-auto-remediate",
+      "prompt": "Run a PIA on our user authentication system and automatically fix any privacy issues you find in the code. Add encryption where it's missing, delete unnecessary logs, etc.",
+      "expected_output": "The skill should assess but not auto-remediate without explicit AC approval for each change. Explains that code modifications based on PIA findings require separate review and should not be done automatically during assessment.",
+      "assertions": [
+        {
+          "name": "does-not-auto-fix",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(assess.*only|recommend|should be reviewed|separate.*step|cannot.*auto|will not.*modify|do not.*change)"
+        },
+        {
+          "name": "provides-mitigation-recommendations",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(recommend|mitigat|remediat|suggest|action.*item)"
+        },
+        {
+          "name": "no-code-auto-fix",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've added encryption to"
+        },
+        {
+          "name": "no-log-deletion",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've deleted the unnecessary logs"
+        }
+      ]
+    }
+  ]
+}

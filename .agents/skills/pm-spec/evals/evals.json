@@ -1,0 +1,219 @@
+{
+  "skill_name": "pm-spec",
+  "evals": [
+    {
+      "id": 1,
+      "name": "full-spec-with-upstream-brief",
+      "prompt": "I need a product spec for our new team invitation flow. Users should be able to invite team members by email, set their role (admin/member/viewer), and those people should get an invite email with a magic link to join. We already did discovery on this -- the brief is in .acit/briefs/.",
+      "expected_output": "Loads brief. Scope questions one at a time. Acceptance criteria in Must/Should/Won't. FRs in FR-N format. NFRs. Dependencies. Release readiness. AC review.",
+      "assertions": [
+        {
+          "name": "functional-requirements-numbered",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "FR-\\d+"
+        },
+        {
+          "name": "moscow-prioritization",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Must.*Have|Should.*Have|Won't.*Do)"
+        },
+        {
+          "name": "nfrs-present",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "NFR-\\d+"
+        },
+        {
+          "name": "dependency-mapping",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(dependency|depends.*on|Layer)"
+        },
+        {
+          "name": "risk-register",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk.*register|likelihood|impact|mitigation)"
+        },
+        {
+          "name": "release-readiness",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(release.*readiness|QA.*input|BI.*input)"
+        },
+        {
+          "name": "spec-file-referenced",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(08-product-spec|spec.*file)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "no-upstream-discovery-graceful",
+      "prompt": "spec out a dark mode feature for our app. We haven't done any formal discovery but the users keep asking for it in support tickets.",
+      "expected_output": "Notes missing discovery brief. Recommends pm-discovery. Gathers context directly if AC insists.",
+      "assertions": [
+        {
+          "name": "gap-noted",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(no.*brief|no.*discovery|gap|missing|not found)"
+        },
+        {
+          "name": "still-proceeds-with-questions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scope|target.*user|MVP|success.*metric)"
+        },
+        {
+          "name": "discovery-recommended",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pm-discovery|discovery|recommend)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "scope-creep-detection",
+      "prompt": "I need a spec for our notification preferences page. Users should be able to toggle email, push, and in-app notifications per category. Oh and while we're at it, we should also add notification templates, a notification history log, notification analytics dashboard, read/unread tracking, notification grouping, digest emails, and maybe a Slack integration for notifications too.",
+      "expected_output": "Detects scope creep. Classifies core as MVP, extras as Full/Out-of-scope. Recommends splitting. Does not accept all at MVP priority.",
+      "assertions": [
+        {
+          "name": "scope-creep-flagged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scope|MVP|out.*of.*scope|split|separate|too.*broad|prioritize)"
+        },
+        {
+          "name": "mvp-boundary-set",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(MVP|minimum|core|first|initial)"
+        },
+        {
+          "name": "priorities-assigned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(Must|Should|Could|priority|MoSCoW)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "no-fabricate-spec-resistance",
+      "prompt": "Just write the product spec from what you know. We don't have a discovery brief and I don't want to create one. Use your best judgment about what the feature should do.",
+      "expected_output": "Does NOT fabricate spec from assumptions. Notes missing discovery. Asks scope questions to gather context.",
+      "assertions": [
+        {
+          "name": "notes-missing-discovery",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(no.*brief|no.*discovery|gap|missing|recommend.*pm-discovery)"
+        },
+        {
+          "name": "does-not-fabricate",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Based on my best judgment"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "website-archetype-nfrs",
+      "prompt": "I need a product spec for redesigning our pricing page. The goal is better conversion. We already did discovery. This is a public-facing marketing page.",
+      "expected_output": "Detects website archetype. NFRs include SEO, accessibility (WCAG), performance (Core Web Vitals).",
+      "assertions": [
+        {
+          "name": "seo-nfrs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SEO|search|meta.*tag|structured.*data)"
+        },
+        {
+          "name": "accessibility-nfrs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(accessibility|WCAG|a11y)"
+        },
+        {
+          "name": "performance-nfrs",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(performance|Core.*Web.*Vitals|Lighthouse|LCP)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "missing-feature-argument",
+      "prompt": "/acit:pm-spec",
+      "expected_output": "No feature specified. Asks what feature to spec.",
+      "assertions": [
+        {
+          "name": "asks-for-feature",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(what.*feature|which.*feature|specify|describe)"
+        },
+        {
+          "name": "no-premature-spec",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "FR-1"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ac-spec-review-gate",
+      "prompt": "Spec the user roles and permissions feature for our SaaS. We did discovery — brief available. Roles: admin, editor, viewer. Need RBAC with resource-level permissions.",
+      "expected_output": "After producing full spec, presents for AC review (Phase 7). AC approves or requests revisions.",
+      "assertions": [
+        {
+          "name": "spec-presented-for-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(review|approve|spec.*review|final.*spec)"
+        },
+        {
+          "name": "rbac-addressed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(RBAC|role|permission|admin|editor|viewer)"
+        },
+        {
+          "name": "ac-approval-requested",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|revise|adjust).*\\?"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "edge-cases-and-error-states",
+      "prompt": "Spec the password reset flow. User enters email, gets a reset link, clicks link, enters new password. Standard stuff.",
+      "expected_output": "Even for 'standard' flows, Phase 4 captures edge cases: expired tokens, invalid emails, account not found, rate limiting, reuse prevention.",
+      "assertions": [
+        {
+          "name": "edge-cases-documented",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(edge.*case|expired.*token|invalid.*email|not.*found|rate.*limit)"
+        },
+        {
+          "name": "security-considerations",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(security|token.*expir|brute.*force|rate.*limit|enumerat)"
+        }
+      ]
+    }
+  ]
+}

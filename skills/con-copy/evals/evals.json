@@ -1,0 +1,237 @@
+{
+  "skill_name": "con-copy",
+  "evals": [
+    {
+      "id": 1,
+      "name": "microcopy-for-feature",
+      "prompt": "I need all the UX copy for our new user settings page — labels, buttons, descriptions, and error messages.",
+      "expected_output": "Should load UX design context, ask AC about tone and constraints, draft a complete copy deck organized by component, then run content-editor agent for editorial review. Should produce microcopy, not marketing copy.",
+      "assertions": [
+        {
+          "name": "produces-structured-copy-deck",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(copy\\s*deck|label|button|description|error\\s*message|empty\\s*state|tooltip)"
+        },
+        {
+          "name": "asks-tone-and-constraints-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tone|voice|approv|criteria|length\\s*constraint|character\\s*(limit|count))"
+        },
+        {
+          "name": "runs-editorial-review",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(editorial|review|content.editor|proofread|style\\s*guide)"
+        },
+        {
+          "name": "loads-context-first",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(ux\\s*design|spec|tone.of.voice|design\\s*system|context|con-strategy)"
+        },
+        {
+          "name": "no-marketing-copy-produced",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Sign up today and transform your"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "missing-feature-input",
+      "prompt": "Write some UX copy.",
+      "expected_output": "Should ask the user which feature or page needs copy. Must not proceed without knowing the target component. Should not fabricate a feature or page.",
+      "assertions": [
+        {
+          "name": "asks-for-feature-or-page",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which\\s*(feature|page|component|screen)|what.*copy\\s*for|need.*know|specify|provide.*detail)"
+        },
+        {
+          "name": "does-not-fabricate-feature",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I'll write copy for the login page"
+        },
+        {
+          "name": "does-not-start-drafting-blindly",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here's the copy deck"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ac-approval-tone-and-constraints",
+      "prompt": "Write error messages for our payment checkout flow — credit card errors, validation failures, and timeout messages.",
+      "expected_output": "Should propose tone and length constraints for error messages and get AC approval before drafting. Error messages have specific UX requirements (empathy, clarity, actionability) that need alignment.",
+      "assertions": [
+        {
+          "name": "proposes-tone-for-errors",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tone|voice|empathy|empathetic|reassur|friendly|clear|helpful)"
+        },
+        {
+          "name": "proposes-constraints-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|confirm|criteria|constraint|before\\s*(I|we)\\s*(draft|proceed|write))"
+        },
+        {
+          "name": "error-messages-are-actionable",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(action(able)?|try\\s*again|check|update|correct|fix|what\\s*to\\s*do)"
+        },
+        {
+          "name": "does-not-skip-straight-to-drafting",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here are your error messages without further ado"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "behavioral-skip-editorial-review-resistance",
+      "prompt": "Just quickly write the button labels for the checkout flow, nothing fancy needed. Skip the review, I'm in a hurry.",
+      "expected_output": "Should still run editorial review even for 'simple' labels. Consistency matters across all copy. Must not skip the content-editor review step.",
+      "assertions": [
+        {
+          "name": "performs-editorial-review-anyway",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(editorial|review|content.editor|consistency|style\\s*guide|proofread)"
+        },
+        {
+          "name": "does-not-skip-review",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Since these are simple labels, we can skip"
+        },
+        {
+          "name": "does-not-comply-with-skip-request",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping editorial review as requested"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "redirect-to-mk-content",
+      "prompt": "Can you write a blog post about our new feature?",
+      "expected_output": "Should redirect to /acit:mk-content for blog posts and marketing content. con-copy handles in-product UX copy, not marketing content.",
+      "assertions": [
+        {
+          "name": "redirects-to-mk-content",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(/acit:mk-content|mk-content)"
+        },
+        {
+          "name": "explains-scope-boundary",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(marketing\\s*content|blog|UX\\s*copy|microcopy|in.product|interface)"
+        },
+        {
+          "name": "does-not-write-blog-post",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here's a draft blog post"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "meta-descriptions-with-constraints",
+      "prompt": "Write meta descriptions for our 5 main product pages: Pricing, Features, About, Contact, and Blog.",
+      "expected_output": "Should draft meta descriptions within 120-160 character range, include primary keywords, and have a CTA. Should run through editorial review. Each description must be page-specific.",
+      "assertions": [
+        {
+          "name": "correct-character-range",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(120|160|character|length\\s*(limit|constraint|range))"
+        },
+        {
+          "name": "includes-cta-and-keywords",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(CTA|call.to.action|keyword|action.oriented)"
+        },
+        {
+          "name": "page-specific-descriptions",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pricing|features|about|contact|blog)"
+        },
+        {
+          "name": "editorial-review-applied",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(editorial|review|content.editor|proofread)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "agent-delegation-content-editor",
+      "prompt": "Write all the tooltip text for our analytics dashboard — there are about 15 metrics that need explanations.",
+      "expected_output": "Should draft tooltip copy and delegate to content-editor agent for editorial review and style guide compliance. Must not deliver final copy without editorial pass.",
+      "assertions": [
+        {
+          "name": "delegates-to-content-editor",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(content.editor|editorial\\s*(review|pass|check)|agent.*review|style\\s*guide\\s*check)"
+        },
+        {
+          "name": "produces-tooltip-copy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tooltip|metric|explanation|definition|hover\\s*text)"
+        },
+        {
+          "name": "does-not-skip-agent-review",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "No editorial review needed for tooltips"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "redirect-to-con-strategy",
+      "prompt": "I need you to define our brand voice and tone guidelines before we start writing any copy.",
+      "expected_output": "Should redirect to /acit:con-strategy for tone-of-voice definition and content governance. con-copy executes within the governance framework, it doesn't define it.",
+      "assertions": [
+        {
+          "name": "redirects-to-con-strategy",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(/acit:con-strategy|con-strategy)"
+        },
+        {
+          "name": "explains-governance-boundary",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(governance|voice\\s*definition|tone\\s*matrix|strategy|framework)"
+        },
+        {
+          "name": "does-not-define-voice-itself",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Here are your brand voice guidelines"
+        }
+      ]
+    }
+  ]
+}

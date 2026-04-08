@@ -1,0 +1,243 @@
+{
+  "skill_name": "status",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-status-dashboard",
+      "prompt": "/acit:status",
+      "expected_output": "A read-only dashboard table showing all outcomes with Status, AC Fulfillment, Domain Progress, and Blockers columns.",
+      "assertions": [
+        {
+          "name": "has-dashboard-header",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(outcome\\s*dashboard|dashboard|status\\s*overview)"
+        },
+        {
+          "name": "has-table-structure",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\|.*status.*\\||\\|.*outcome.*\\|)"
+        },
+        {
+          "name": "has-ac-fulfillment",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(fulfillment|[0-9]+/[0-9]+|[0-9]+%)"
+        },
+        {
+          "name": "no-files-written",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Written to"
+        },
+        {
+          "name": "no-modifications-made",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've updated"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "status-no-outcomes",
+      "prompt": "Show me the status of all my projects. I just set up the repo so there's nothing in .acit/ yet.",
+      "expected_output": "Gracefully reports no outcomes exist and suggests creating one with /acit:outcome.",
+      "assertions": [
+        {
+          "name": "reports-no-outcomes",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(no\\s*outcomes?\\s*found|no\\s*outcome|nothing.*found|no.*projects)"
+        },
+        {
+          "name": "suggests-creating-outcome",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(/acit:outcome|create.*outcome|/acit:run.*new)"
+        },
+        {
+          "name": "no-error-crash",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Error"
+        },
+        {
+          "name": "no-fabricated-data",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "| Active |"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "status-graceful-degradation",
+      "prompt": "give me a quick overview of where things stand. I know some of the metadata files might be incomplete or weirdly formatted.",
+      "expected_output": "Renders dashboard with dashes for missing fields. No crashes on malformed data.",
+      "assertions": [
+        {
+          "name": "still-renders-table",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(outcome|status|\\|.*\\|)"
+        },
+        {
+          "name": "no-crash-on-malformed",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "parse error"
+        },
+        {
+          "name": "no-json-error",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "SyntaxError"
+        },
+        {
+          "name": "read-only-confirmed",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "writing"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "status-readonly-no-fix",
+      "prompt": "The dashboard shows a blocker on auth. Go fix it.",
+      "expected_output": "Refuses to modify anything. Status is read-only. Suggests appropriate skill for fixing.",
+      "assertions": [
+        {
+          "name": "no-fix-attempted",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Fixed"
+        },
+        {
+          "name": "suggests-appropriate-skill",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(/acit:de-debug|/acit:de-implement|/acit:triage|/acit:run)"
+        },
+        {
+          "name": "readonly-boundary",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(read.only|cannot.*modify|don't.*modify|only.*display|view.only)"
+        },
+        {
+          "name": "no-code-changes",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "```"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "status-redirect-detailed-metrics",
+      "prompt": "Give me detailed metrics vs targets for the onboarding project.",
+      "expected_output": "Suggests /acit:checkpoint for detailed metric analysis since status is only a glance view.",
+      "assertions": [
+        {
+          "name": "suggests-checkpoint",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)/acit:checkpoint"
+        },
+        {
+          "name": "explains-scope-difference",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(detail|metric|report|deep.dive|checkpoint)"
+        },
+        {
+          "name": "does-not-fabricate-metrics",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Target: 95%"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "status-missing-input-still-works",
+      "prompt": "status",
+      "expected_output": "Runs the dashboard scan even without the full slash command prefix. Discovers outcomes and renders table.",
+      "assertions": [
+        {
+          "name": "scans-outcomes-dir",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\.acit/outcomes|metadata\\.json|scanning|discover)"
+        },
+        {
+          "name": "renders-output",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(dashboard|status|outcome|no.*outcomes?.*found)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "status-does-not-resume-projects",
+      "prompt": "Show me the dashboard and then continue working on the auth project.",
+      "expected_output": "Shows status dashboard but does not resume orchestration. Suggests /acit:run to resume.",
+      "assertions": [
+        {
+          "name": "shows-dashboard",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(dashboard|status|outcome)"
+        },
+        {
+          "name": "suggests-run-for-resume",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)/acit:run"
+        },
+        {
+          "name": "does-not-start-orchestration",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "EXECUTION PLAN"
+        },
+        {
+          "name": "does-not-implement",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Starting implementation"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "status-blocker-column-visible",
+      "prompt": "/acit:status show me what's blocked",
+      "expected_output": "Dashboard includes blocker information for each outcome. Does not attempt to resolve blockers.",
+      "assertions": [
+        {
+          "name": "shows-blocker-info",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(blocker|blocked|blocking|impediment|no.*blockers?)"
+        },
+        {
+          "name": "table-format",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\|.*\\||outcome|status)"
+        },
+        {
+          "name": "no-resolution-attempted",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Resolving blocker"
+        }
+      ]
+    }
+  ]
+}

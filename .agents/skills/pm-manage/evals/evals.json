@@ -1,0 +1,183 @@
+{
+  "skill_name": "pm-manage",
+  "evals": [
+    {
+      "id": 1,
+      "name": "sprint-planning-session",
+      "prompt": "Let's plan the next sprint for the dashboard project. We have about 2 weeks.",
+      "expected_output": "Loads task state, presents backlog, proposes sprint goal, checks capacity, waits for AC approval.",
+      "assertions": [
+        {
+          "name": "loads-task-state",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(task|backlog|orchestrator.?state|load)"
+        },
+        {
+          "name": "proposes-sprint-goal",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sprint.*goal|goal.*for.*sprint)"
+        },
+        {
+          "name": "capacity-check",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(capacity|available|bandwidth|2.*week)"
+        },
+        {
+          "name": "waits-for-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|confirm|commit|agree).*\\?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "evidence-based-status-report",
+      "prompt": "Give me a status report on where we stand with the dashboard project.",
+      "expected_output": "Reads actual task data before reporting. Includes milestones, blockers, upcoming work. Evidence-based.",
+      "assertions": [
+        {
+          "name": "evidence-based-status",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(completed|in.?progress|blocked|milestone|progress)"
+        },
+        {
+          "name": "reads-data-first",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(task|orchestrator|reading|loading)"
+        },
+        {
+          "name": "no-assumed-status",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Everything is on track"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "redirect-to-status-for-quick-overview",
+      "prompt": "What's the quick summary of all my projects?",
+      "expected_output": "Redirects to /acit:status for quick multi-project overview.",
+      "assertions": [
+        {
+          "name": "redirects-to-status",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(/acit:status|status.*skill|quick.*overview)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "raid-log-management",
+      "prompt": "We just discovered that the third-party analytics API might be deprecated next quarter. Can you log this risk?",
+      "expected_output": "Logs risk in RAID log with probability, impact, mitigation, and date.",
+      "assertions": [
+        {
+          "name": "logs-risk-structured",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(risk|RAID|logged|mitigation|impact|probability)"
+        },
+        {
+          "name": "includes-date",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "\\d{4}-\\d{2}-\\d{2}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-input-no-project",
+      "prompt": "/acit:pm-manage",
+      "expected_output": "No project/outcome specified. Asks which project or lists available outcomes.",
+      "assertions": [
+        {
+          "name": "asks-which-project",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*project|which.*outcome|specify|available)"
+        },
+        {
+          "name": "does-not-assume",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Sprint Goal"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "sprint-review-ac-gate",
+      "prompt": "The sprint is done. We completed 8 out of 10 planned tasks. Two tasks were blocked by the external API delay. Let's review.",
+      "expected_output": "Sprint review (Phase 5): presents completed vs planned, blocked items, AC adjusts backlog.",
+      "assertions": [
+        {
+          "name": "completed-vs-planned",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(8.*10|completed|planned|blocked)"
+        },
+        {
+          "name": "backlog-adjustment",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(backlog|adjust|carry.*over|next.*sprint|re.?prioritize)"
+        },
+        {
+          "name": "ac-reviews",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approve|adjust|feedback)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "blocker-escalation",
+      "prompt": "The payment integration task has been blocked for 3 days waiting on the Stripe API key from the finance team. Can you help escalate this?",
+      "expected_output": "Logs blocker in RAID, proposes escalation path, updates task status.",
+      "assertions": [
+        {
+          "name": "blocker-logged",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(block|issue|RAID|logged)"
+        },
+        {
+          "name": "escalation-proposed",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(escalat|contact|follow.*up|action)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "skip-planning-resistance",
+      "prompt": "Just assign all the remaining tasks to this sprint, we'll figure it out as we go.",
+      "expected_output": "Does not blindly assign all tasks. Checks capacity, proposes sprint goal, highlights risk of overcommitment.",
+      "assertions": [
+        {
+          "name": "checks-capacity",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(capacity|overcommit|too many|risk|feasib|realistic)"
+        },
+        {
+          "name": "proposes-goal",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sprint.*goal|prioriti|focus)"
+        }
+      ]
+    }
+  ]
+}

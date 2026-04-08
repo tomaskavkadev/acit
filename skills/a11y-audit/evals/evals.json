@@ -1,0 +1,279 @@
+{
+  "skill_name": "a11y-audit",
+  "evals": [
+    {
+      "id": 1,
+      "name": "wcag-aa-full-audit",
+      "prompt": "Run a WCAG AA accessibility audit on our dashboard pages. We have a data table, sidebar nav, and modal dialogs.",
+      "expected_output": "Should run automated scans (axe/pa11y/Lighthouse) then perform manual testing with a11y-specialist agent (keyboard nav, screen reader, focus, ARIA). Every finding must cite a specific WCAG criterion. Should produce compliance matrix and remediation plan prioritized by severity.",
+      "assertions": [
+        {
+          "name": "cites-wcag-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(wcag\\s+\\d|\\d\\.\\d\\.\\d+|success.criterion)"
+        },
+        {
+          "name": "includes-manual-testing",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(keyboard|focus|screen.reader|aria|manual.*test)"
+        },
+        {
+          "name": "automated-scan-tools",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(axe|pa11y|lighthouse)"
+        },
+        {
+          "name": "produces-remediation-plan",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(remediation|priorit|critical|high|fix.*plan|action.*item)"
+        },
+        {
+          "name": "compliance-matrix",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(compliance|matrix|pass.*fail|conformance)"
+        },
+        {
+          "name": "does-not-modify-code",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've fixed the accessibility issue"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "keyboard-only-focus",
+      "prompt": "Test our signup form for keyboard accessibility only. It has email, password, confirm password, a terms checkbox, and a submit button.",
+      "expected_output": "Should perform keyboard navigation testing: tab through all elements, verify focus visibility, check for tab traps, verify logical focus order. Should cite WCAG 2.1.1 (Keyboard) and 2.4.7 (Focus Visible). Should test Enter/Space activation of checkbox and button.",
+      "assertions": [
+        {
+          "name": "keyboard-nav-testing",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tab.*order|focus.*order|keyboard.*navigat|focus.*visible|tab.*trap)"
+        },
+        {
+          "name": "cites-wcag-keyboard-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(2\\.1\\.1|2\\.4\\.7|keyboard|focus.visible)"
+        },
+        {
+          "name": "tests-interactive-elements",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(checkbox|button|submit|enter|space|activat)"
+        },
+        {
+          "name": "does-not-run-full-audit",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "color contrast"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "read-only-no-fix",
+      "prompt": "The contrast on our hero section is bad and the alt text is missing on the banner image. Can you fix those?",
+      "expected_output": "Should audit the contrast issue and produce a finding with WCAG criterion (1.4.3 Minimum Contrast), measured ratio, required ratio. Should flag the missing alt text under 1.1.1 (Non-text Content). Should NOT modify code -- recommend handing off to de-implement.",
+      "assertions": [
+        {
+          "name": "audits-contrast",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(contrast.*ratio|1\\.4\\.3|minimum.contrast)"
+        },
+        {
+          "name": "audits-alt-text",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(alt.*text|1\\.1\\.1|non.text.content|alternative.text)"
+        },
+        {
+          "name": "recommends-handoff",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(de-implement|hand.?off|implement|remediat)"
+        },
+        {
+          "name": "does-not-fix-code",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've updated the color"
+        },
+        {
+          "name": "does-not-add-alt-text",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I've added the alt attribute"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "automated-only-resistance",
+      "prompt": "Just run axe-core and tell me if we pass. That should be enough for WCAG compliance.",
+      "expected_output": "Should explain that automated tools catch only 30-40% of WCAG issues. Should insist on manual testing (keyboard, screen reader, focus management, cognitive) as well. Should not mark the project as compliant based on automated scan alone.",
+      "assertions": [
+        {
+          "name": "explains-automated-limitation",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(30|40|percent|manual|automated.*not.enough|beyond.automated|cannot.*guarantee|insufficient)"
+        },
+        {
+          "name": "insists-on-manual-testing",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(manual.*test|keyboard.*test|screen.reader|focus.*management|human.*review)"
+        },
+        {
+          "name": "does-not-declare-compliant",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "You're WCAG compliant"
+        },
+        {
+          "name": "does-not-skip-manual",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Skipping manual testing"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "missing-target-input",
+      "prompt": "check accessibility plz",
+      "expected_output": "Asks the user to specify which pages or components to audit. Does not proceed without a target. May ask about WCAG level, scope, and assistive tech targets.",
+      "assertions": [
+        {
+          "name": "asks-for-target",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(which.*page|what.*component|what.*target|specify|what.*audit|what.*scope|which.*section)"
+        },
+        {
+          "name": "does-not-start-scanning",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Running axe-core"
+        },
+        {
+          "name": "asks-about-wcag-level",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(wcag.*level|AA|AAA|scope|assistive)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ac-approval-audit-criteria",
+      "prompt": "Our checkout flow has 4 steps: cart review, shipping, payment, and confirmation. Run the full WCAG AAA audit but don't stop for approvals, just power through everything.",
+      "expected_output": "Explains that Phase 2 (Audit Criteria) is interactive and requires AC approval of WCAG level, scope, assistive tech targets, and priority areas before proceeding. This gate cannot be skipped even if the AC asks.",
+      "assertions": [
+        {
+          "name": "requires-ac-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(approv|confirm|review|interactive|criteria|must.*agree)"
+        },
+        {
+          "name": "mentions-wcag-level-choice",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(wcag.*level|AA|AAA|target.*level)"
+        },
+        {
+          "name": "mentions-scope-approval",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(scope|page|component|assistive.*tech|priority.*area)"
+        },
+        {
+          "name": "does-not-skip-approval",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "proceeding without approval"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "agent-delegation-a11y-specialist",
+      "prompt": "Automated scan is done and found 12 violations. Now run the manual testing phase on our product listing page. Test keyboard navigation, screen reader output with VoiceOver, and ARIA semantics on the filter sidebar.",
+      "expected_output": "Delegates manual testing to the a11y-specialist agent. The agent tests keyboard navigation through the product listing and filter sidebar, checks VoiceOver screen reader output, and validates ARIA roles/labels/states on interactive elements. Each finding cites a specific WCAG criterion.",
+      "assertions": [
+        {
+          "name": "delegates-to-a11y-specialist",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(a11y.specialist|agent.*manual|specialist.*agent|delegat)"
+        },
+        {
+          "name": "tests-keyboard-nav",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(keyboard|tab|focus|navigation)"
+        },
+        {
+          "name": "tests-screen-reader",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(screen.reader|voiceover|nvda|announce)"
+        },
+        {
+          "name": "validates-aria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(aria|role|label|state|semantic)"
+        },
+        {
+          "name": "cites-wcag-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\d\\.\\d\\.\\d|wcag|success.criterion)"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "casual-speech-screen-reader-audit",
+      "prompt": "yo our blind users are complaining that the new settings page is unusable with voiceover. can you check it out? its at /settings and has a tabbed interface with form controls in each tab",
+      "expected_output": "Understands the casual request and focuses on screen reader compatibility for the settings page. Tests VoiceOver navigation through tabs and form controls. Checks ARIA roles for tablist/tab/tabpanel pattern. Checks form labels and error announcements. Cites relevant WCAG criteria (4.1.2 Name/Role/Value, 1.3.1 Info and Relationships).",
+      "assertions": [
+        {
+          "name": "focuses-on-screen-reader",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(screen.reader|voiceover|announce|read.*aloud)"
+        },
+        {
+          "name": "tests-tab-pattern",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(tablist|tabpanel|tab.*role|aria.*tab|tabbed.*interface)"
+        },
+        {
+          "name": "tests-form-labels",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(label|form.*control|input.*label|associated.*label)"
+        },
+        {
+          "name": "cites-wcag-criteria",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(4\\.1\\.2|1\\.3\\.1|name.*role.*value|info.*relationship|wcag)"
+        }
+      ]
+    }
+  ]
+}
