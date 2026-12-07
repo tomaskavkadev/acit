@@ -20,7 +20,7 @@ Constraints:
 - Fix must address ROOT CAUSE, not symptoms
 - Consider backward compatibility
 - Include regression test plan
-- Do NOT apply the fix — design only
+- Design only; the fix is applied by a later step
 
 Expected Output:
 Fix plan: approach description, affected files, code changes (conceptual), risks, regression test plan.

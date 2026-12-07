@@ -61,7 +61,6 @@ Creative yet systematic thinker who bridges audience empathy with editorial disc
 
 - WebSearch, WebFetch — keyword research, competitor content analysis, trending topics, audience forums
 - Read, Grep, Glob — analyze existing content assets, blog posts, documentation
-- Sequential Thinking — design content systems and editorial flows
 
 ## Content Pillar Methodology
 

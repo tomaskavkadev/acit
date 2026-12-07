@@ -103,7 +103,7 @@ Generated: <YYYY-MM-DD>
 <!-- 5-7 questions total, dynamically generated -->
 ```
 
-Questions are generated dynamically using sequential thinking based on the user's request. Each question has 2-5 numbered options with one marked `[default — reason]`.
+Questions are generated dynamically based on the user's request. Each question has 2-5 numbered options with one marked `[default — reason]`.
 
 ## 03-discovery-answers.md
 
@@ -174,7 +174,7 @@ Date: <YYYY-MM-DD>
 
 ## Best Practices Research
 
-<External best practices found via Context7/Perplexity>
+<External best practices found via Context7/WebSearch>
 
 ## Technical Constraints
 
@@ -435,8 +435,8 @@ Layer 2 (depends: Layer 1):  FR-3 (parallel), FR-6 (shell executor)
 | Req ID | Discovery | Analysis | Expert QA |
 |--------|-----------|----------|-----------|
 | FR-1   | Q2        | Serena   | Q1        |
-| FR-2   | Q4        | tldr     | —         |
-| NFR-1  | —         | osgrep   | Q3        |
+| FR-2   | Q4        | codegraph | —        |
+| NFR-1  | —         | Grep     | Q3        |
 
 ---
 

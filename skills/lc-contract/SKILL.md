@@ -5,7 +5,6 @@ description: >
   SLA definitions, or IP/licensing analysis. Also use when the user says "draft a
   contract", "review this SoW", or "create an NDA".
   Triggers on /acit:lc-contract <contract-type>.
-disable-model-invocation: true
 allowed-tools: Read, Grep, Glob
 argument-hint: "<contract-type>"
 license: MIT
@@ -24,9 +23,9 @@ effort: medium
 
 > **LEGAL DISCLAIMER — READ BEFORE USE**
 >
-> This skill provides **informational guidance only** and does **NOT** constitute legal advice.
+> This skill provides **informational guidance only** and does **not** constitute legal advice.
 > All outputs — contract drafts, risk assessments, provision checklists — are preliminary and
-> **MUST be reviewed by a qualified legal professional** before any reliance or action.
+> **must be reviewed by a qualified legal professional** before any reliance or action.
 > Contract law varies by jurisdiction; this tool may not reflect the latest legal standards or
 > jurisdiction-specific requirements. The authors and contributors accept **no liability**
 > for decisions made based on this skill's output. Always consult a licensed attorney for
@@ -186,10 +185,10 @@ Present the draft and risk report to the AC:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER issue binding legal opinions — all output requires professional legal review.**
-2. **NEVER skip risk review — every contract gets adversarial clause analysis.**
+1. Frame findings as input for professional legal review, not as binding legal opinions, because this skill is informational and can't give legal advice.
+2. Run an adversarial clause analysis on every contract, because "standard" contracts still contain one-sided terms.
 
 ### Rationalization Table
 
@@ -201,9 +200,9 @@ Present the draft and risk report to the AC:
 
 ### Red Flags
 
-- "If you find yourself issuing definitive legal opinions, STOP." -> Flag for professional review.
-- "If you find yourself skipping risk review for 'simple' contracts, STOP." -> Every contract gets adversarial analysis.
-- "If you find yourself finalizing a contract without AC approval, STOP." -> AC gates all final outputs.
+- "If you find yourself issuing definitive legal opinions, stop." -> Flag for professional review.
+- "If you find yourself skipping risk review for 'simple' contracts, stop." -> Every contract gets adversarial analysis.
+- "If you find yourself finalizing a contract without AC approval, stop." -> AC gates all final outputs.
 
 
 ## Integration

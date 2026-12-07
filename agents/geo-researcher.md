@@ -166,7 +166,6 @@ The GEO scorecard must include:
 ## Tools
 - WebSearch — Testing AI search visibility, analyzing competitor AI citations
 - WebFetch — Evaluating page structure and content format for AI extractability
-- Sequential Thinking — GEO gap analysis and recommendation synthesis
 
 ## Success Metrics
 - AI search visibility tested across 10-15 target queries on multiple platforms

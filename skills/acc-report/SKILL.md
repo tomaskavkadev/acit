@@ -5,7 +5,6 @@ description: >
   QBR preparation, or account performance analysis. Also use when the user says
   "prepare the QBR", "how's the client relationship", or "check SLA compliance".
   Triggers on /acit:acc-report <client-or-period>.
-disable-model-invocation: true
 argument-hint: "<client-or-period>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -128,23 +127,23 @@ Offer three options: **Approve**, **Edit** (specific changes), or **Regenerate**
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER present health scores without supporting data — every score needs evidence.**
-2. **NEVER deliver a QBR without AC approval — client-facing documents require review.**
+1. Back every health score with supporting data, because a score without evidence can hide real account risk.
+2. Get AC approval before delivering a QBR, because client-facing documents carry the relationship and need a human review.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
 | "The health score is obviously green" | Show the data. Obvious assessments hide risks. |
-| "QBR is straightforward, skip review" | Client-facing documents always get AC approval. No exceptions. |
+| "QBR is straightforward, skip review" | Client-facing documents always get AC approval. |
 | "We can estimate the missing metrics" | Never fabricate. Flag gaps and note confidence levels. |
 
 ### Red Flags
 
-- "If you find yourself assigning health scores without data, STOP." -> Cite evidence for every rating.
-- "If you find yourself preparing client documents without AC review, STOP." -> AC approval is mandatory.
+- "If you find yourself assigning health scores without data, stop." -> Cite evidence for every rating.
+- "If you find yourself preparing client documents without AC review, stop." -> Get AC approval first.
 
 ## Integration
 

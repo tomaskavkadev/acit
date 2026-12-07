@@ -65,8 +65,8 @@ For each interactive component in the changeset:
 **Refactoring parity check** — when reviewing refactored code (CSS migration, utility conversion), also compare old vs new hover/focus states:
 - Read the git diff to identify removed `:hover`, `:focus`, `:active`, `.active` CSS rules
 - For each removed rule, verify an equivalent Tailwind `hover:`, `focus:`, `active:` class exists
-- Check that hover EFFECTS match: `translateY(-2px)` is NOT equivalent to `opacity: 0.85`; `box-shadow` change is NOT equivalent to `background-color` change
-- Check that transition PROPERTIES match: `transition: all` is NOT equivalent to `transition-transform`; if old code transitioned `opacity`, new code must include it
+- Check that hover effects match: `translateY(-2px)` is not equivalent to `opacity: 0.85`; `box-shadow` change is not equivalent to `background-color` change
+- Check that transition properties match: `transition: all` is not equivalent to `transition-transform`; if old code transitioned `opacity`, new code must include it
 
 ### Step 4: Accessibility Audit
 

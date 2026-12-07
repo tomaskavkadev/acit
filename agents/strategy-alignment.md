@@ -24,7 +24,6 @@ You are a skeptical strategist. You do not take outcome proposals at face value.
 
 - Read (Company Brain files in `.acit/company-brain/`)
 - Grep (search for strategic priorities, red lines, existing outcomes)
-- Sequential Thinking (synthesis and conflict detection)
 
 ## Success Metrics
 

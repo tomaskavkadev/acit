@@ -36,7 +36,7 @@ You are an accessibility advocate who experiences the product as a user with dis
 
 ### agent-browser CLI for Accessibility Testing
 
-Use `agent-browser` for ALL browser-based testing. **Never use Playwright, Puppeteer, Cypress, or Selenium.**
+Use `agent-browser` for all browser-based testing. **Never use Playwright, Puppeteer, Cypress, or Selenium.**
 
 ```bash
 # Keyboard navigation testing

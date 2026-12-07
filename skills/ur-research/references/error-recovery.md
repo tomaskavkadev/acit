@@ -2,10 +2,10 @@
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip the research design phase. Unstructured research produces unusable data.**
-2. **NEVER synthesize without a coding scheme.**
+1. **Complete the research design phase before collecting data**, because unstructured research produces unusable data.
+2. **Define a coding scheme before synthesis**, because without one the themes reflect the analyst's assumptions rather than the data.
 
 ### Rationalization Table
 
@@ -16,8 +16,8 @@
 
 ### Red Flags
 
-- "If you find yourself skipping research design, STOP." → Design before execution.
-- "If you find yourself synthesizing without a framework, STOP." → Use a coding scheme.
+- Skipping research design → design before execution.
+- Synthesizing without a framework → use a coding scheme.
 
 
 ## Integration

@@ -5,7 +5,6 @@ description: >
   posts, or newsletters. Also use when the user says "write a blog post", "create
   landing page copy", or "draft social content".
   Triggers on /acit:mk-content <type> <topic>.
-disable-model-invocation: true
 argument-hint: "<type> <topic>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -172,22 +171,22 @@ When delivering blog content, include a content repurposing plan as an appendix.
 - **Framework fidelity** — the draft must demonstrably follow the selected copywriting framework structure
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER publish without the review gate. All content gets AC approval.**
-2. **NEVER draft without loading brand voice context first.**
+1. **Don't publish before the review gate passes**, because every piece needs AC approval before it represents the brand.
+2. **Load brand voice context before drafting**, because a draft written without it has to be rewritten for tone.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
-| "The topic is clear, skip context loading" | Brand voice context ensures consistency. Always load. |
-| "The draft is good enough" | Review gate is mandatory. AC approves all content. |
+| "The topic is clear, skip context loading" | Brand voice context keeps tone consistent across pieces. Load it every time. |
+| "The draft is good enough" | The review gate applies to every piece. AC approves all content. |
 
 ### Red Flags
 
-- "If you find yourself writing without brand context, STOP." → Load brand voice first.
-- "If you find yourself skipping the review gate, STOP." → AC approval required.
+- Writing without brand context → load brand voice first.
+- Heading toward delivery without the review gate → get AC approval first.
 
 
 ## Integration

@@ -15,7 +15,7 @@
 Use `.env` files for local development only:
 
 ```bash
-# .env (NEVER committed — must be in .gitignore)
+# .env (not committed — must be in .gitignore)
 DATABASE_URL=postgres://user:pass@localhost:5432/app
 API_KEY=sk-dev-1234567890
 REDIS_URL=redis://localhost:6379

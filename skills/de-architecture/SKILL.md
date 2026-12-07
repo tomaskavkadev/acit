@@ -5,7 +5,6 @@ description: >
   architecture design with ADR documentation, or needs a system design before
   implementation. Also use when the user says "what stack should we use",
   "design the architecture", or "we need ADRs". Triggers on /acit:de-architecture <project-type>.
-disable-model-invocation: true
 argument-hint: "<project-type>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -112,7 +111,7 @@ Feed each agent the Requirements Summary from Phase 2.
 
 ### Research Scope
 
-Agents investigate using Context7, Perplexity, and WebSearch. Each returns:
+Agents investigate using Context7 and the built-in web search (WebSearch / WebFetch). Each returns:
 
 - Options evaluated (>= 3 per category)
 - Comparison matrix with scoring
@@ -241,10 +240,10 @@ For C4 model levels, cloud architecture patterns (Strangler Fig, Sidecar, CQRS, 
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER pick a stack without running parallel research agents.** Personal preference ≠ best fit.
-2. **NEVER skip ADR documentation.** Every major decision needs rationale captured.
+1. **Pick a stack only after the parallel research agents have reported**, because personal preference is not the same as best fit for these requirements.
+2. **Write an ADR for every major decision**, because the captured rationale stops the decision from being re-litigated later.
 
 ### Rationalization Table
 
@@ -252,12 +251,12 @@ For C4 model levels, cloud architecture patterns (Strangler Fig, Sidecar, CQRS, 
 |---|---|
 | "The obvious choice is React/Next.js" | Run stack-researcher. The obvious choice may not fit the requirements. |
 | "ADRs are overhead for a small project" | ADRs prevent re-litigation of decisions. Write them regardless. |
-| "I already know the best architecture" | Research validates or challenges assumptions. Always research. |
+| "I already know the best architecture" | Research validates or challenges assumptions. Research anyway. |
 
 ### Red Flags
 
-- "If you find yourself selecting technologies before requirements intake, STOP." → Gather requirements first.
-- "If you find yourself skipping the AC's approval of acceptance criteria, STOP." → Architecture criteria need AC sign-off.
+- Selecting technologies before requirements intake → stop and gather requirements first.
+- Skipping the AC's approval of acceptance criteria → stop; architecture criteria need AC sign-off.
 
 ## Integration
 

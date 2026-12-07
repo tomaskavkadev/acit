@@ -83,7 +83,7 @@ For each element, run on BOTH production and local:
 })()
 ```
 
-Flag ANY difference: numeric values >1px apart, color mismatches, transition property list changes, height/width >2px.
+Flag any difference: numeric values >1px apart, color mismatches, transition property list changes, height/width >2px.
 
 ### Step 4: Hover/Focus/Active State Comparison
 

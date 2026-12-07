@@ -18,8 +18,8 @@ Run preflight checks per [references/preflight-tools.md](preflight-tools.md). Th
 **Runs after Preflight, before any stage execution.** See [SKILL.md — Execution Plan](../SKILL.md#execution-plan-mandatory-first-step) for the full protocol.
 
 1. **Classify** the request (Full Pipeline / Targeted Task / Resume)
-1a. **Disambiguate** — if the request is ambiguous (broad verb + no specifics, two or more ambiguity signals), ask 3-5 archetype-aware questions before finalizing classification. See [../SKILL.md — Scope Disambiguation](../SKILL.md#scope-disambiguation-if-request-is-ambiguous) and [../../shared-references/intake-contract.md](../../shared-references/intake-contract.md) for the full contract.
-2. **Select agents** — consult [agent-routing.md](agent-routing.md) for the right agents. Never use a skill name as an agent `subagent_type`.
+1a. **Disambiguate** — if the request is ambiguous (broad verb + no specifics, two or more ambiguity signals), ask 3-5 archetype-aware questions before finalizing classification. See [execution-plan-protocol.md — Scope Disambiguation](execution-plan-protocol.md) and [../../shared-references/intake-contract.md](../../shared-references/intake-contract.md) for the full contract.
+2. **Select agents** — take each `subagent_type` from [agent-routing.md](agent-routing.md), because a skill name passed as `subagent_type` fails; skills are invoked with the `Skill` tool.
 3. **Present** the plan to the AC using the EXECUTION PLAN format
 4. **Wait** for AC approval before any execution
 5. **Record** in `orchestrator-state.md` under the Execution Plan section

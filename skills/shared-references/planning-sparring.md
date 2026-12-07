@@ -8,9 +8,9 @@ Forces structured decomposition of the AC's request before route selection. Catc
 
 - **Always** before EP.2 (skill/agent selection) for Full Pipeline classification
 - **Always** before EP.2 for Targeted Task when estimated scope >= M
-- **SKIP** for Resume classification (already has a plan)
-- **SKIP** for Targeted Task when scope is clearly XS/S and request is unambiguous
-- **SKIP** if AC explicitly waives sparring (log the waiver: `Sparring skipped: <AC rationale>`)
+- **Skip** for Resume classification (already has a plan)
+- **Skip** for Targeted Task when scope is clearly XS/S and request is unambiguous
+- **Skip** if AC explicitly waives sparring (log the waiver: `Sparring skipped: <AC rationale>`)
 
 ---
 
@@ -74,7 +74,7 @@ Each constraint classified per [barrier-taxonomy.md](barrier-taxonomy.md): assum
 
 ### Check 5: Critical Unknowns
 
-List what MUST be validated before routing can be confident:
+List what needs validating before routing can be confident:
 
 | Unknown | Impact If Wrong | How to Validate | When |
 |---------|----------------|-----------------|------|

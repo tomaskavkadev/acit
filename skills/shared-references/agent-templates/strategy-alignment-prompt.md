@@ -18,7 +18,7 @@ Input Artifacts:
 
 Constraints:
 - Read-only — do not modify any files
-- Check ALL Company Brain dimensions: vision alignment, mission fit, persona relevance, priority alignment, red-line violations
+- Check all Company Brain dimensions: vision alignment, mission fit, persona relevance, priority alignment, red-line violations
 - Red-line violations are blocking — flag immediately
 
 Expected Output:

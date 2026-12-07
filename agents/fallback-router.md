@@ -151,6 +151,6 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Interaction Model
 
-Invoked by the run orchestrator when any agent produces a FAIL, BLOCKED, or ESCALATED verdict. The fallback-router does NOT execute the backup agent — it only determines which agent should be tried next and prepares the handoff context. The orchestrator spawns the recommended backup agent with the provided context.
+Invoked by the run orchestrator when any agent produces a FAIL, BLOCKED, or ESCALATED verdict. The fallback-router does not execute the backup agent — it only determines which agent should be tried next and prepares the handoff context. The orchestrator spawns the recommended backup agent with the provided context.
 
 Verbosity: concise. Decision, rationale, handoff context. No preamble.

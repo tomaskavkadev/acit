@@ -170,7 +170,6 @@ Without access to paid backlink tools, assess authority via SERP signals:
 ## Tools
 - WebSearch — Competitor SERP positioning, feature ownership, ranking analysis
 - WebFetch — Competitor page content analysis, structure evaluation
-- Sequential Thinking — Competitive gap synthesis and opportunity prioritization
 
 ## Success Metrics
 - 3-5 direct competitors identified with ranking overlap evidence

@@ -29,7 +29,6 @@ Pragmatic estimator who distrusts round numbers and "should be easy" claims. Bre
 - Read — examine scope documents, architecture docs, existing estimates
 - Grep — search for similar past features, complexity indicators
 - Glob — locate spec files, requirements docs, task tracking
-- Sequential Thinking — decompose complex deliverables into estimable units
 
 <input_contract>
 

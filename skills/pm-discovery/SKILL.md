@@ -5,7 +5,6 @@ description: >
   analysis, or needs an initiative brief. Also use when the user says "what problem
   are we solving", "who are the stakeholders", or "frame this initiative".
   Triggers on /acit:pm-discovery <initiative>.
-disable-model-invocation: true
 argument-hint: "<initiative>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -63,13 +62,13 @@ The output is an initiative brief that feeds into `ur-research`, `pm-spec`, `out
 ### Steps
 
 See [references/steps.md](references/steps.md) for details.
-#
+
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip the interactive questioning phase. Problem framing requires AC input.**
-2. **NEVER produce a brief without constraints analysis.**
+1. Run the interactive questioning phase before writing anything, because the AC holds domain knowledge that documents can't supply and problem framing depends on it.
+2. Include a constraints analysis in every brief, because constraints define the solution space that downstream skills work within.
 
 ### Rationalization Table
 
@@ -80,8 +79,8 @@ See [references/steps.md](references/steps.md) for details.
 
 ### Red Flags
 
-- "If you find yourself writing a brief without AC questions, STOP." → Ask first.
-- "If you find yourself omitting constraints, STOP." → Constraints shape the solution space.
+- "If you find yourself writing a brief without AC questions, stop." → Ask first.
+- "If you find yourself omitting constraints, stop." → Constraints shape the solution space.
 
 ## Integration
 
@@ -106,7 +105,7 @@ Announce: "Context gathered. I have background on [summary]. Starting problem fr
 
 **Goal:** Understand the problem space through structured questioning. The AC holds domain knowledge that no amount of document-reading can replace --- this phase extracts it.
 
-Use sequential thinking to generate 5-7 questions tailored to the initiative and the context gathered in Phase 1. Do not use a fixed question list.
+Generate 5-7 questions tailored to the initiative and the context gathered in Phase 1. Do not use a fixed question list.
 
 ### Question Dimensions
 
@@ -161,94 +160,7 @@ See [references/phase-4-stakeholders.md](references/phase-4-stakeholders.md) for
 
 See [references/phase-5-brief.md](references/phase-5-brief.md) for brief structure and output format.
 
-# Initiative Brief: <Initiative Name>
-
-**Created:** <date>
-**Status:** Draft
-**AC:** <name if known>
-
----
-
-## Problem Statement
-
-<2-3 sentences: Who has the problem, what the problem is, and why it matters.
-Use the format: "[Problem owners] currently [current painful state] because
-[root cause]. This results in [measurable impact]." >
-
-## Context & Background
-
-<Strategic context from Phase 1. Why this aligns with company goals.
-Prior attempts and what was learned.>
-
-## Current State
-
-<How people cope today. Workarounds, costs, pain points.
-Quantify where possible.>
-
-## Desired State
-
-<What "solved" looks like. What changes for the problem owners.
-Be concrete without prescribing a solution.>
-
-## Why Now
-
-<The trigger or urgency. What happens if delayed. Market timing,
-competitive pressure, regulatory deadlines, or internal momentum.>
-
-## Target Users / Problem Owners
-
-<Who experiences this problem. Segments, roles, or personas.
-How they describe the problem in their own words.>
-
-## Stakeholder Map
-
-| Stakeholder | Role (RACI) | Interest Level | Influence Level | Key Concern |
-|-------------|-------------|----------------|-----------------|-------------|
-| <name/role> | R/A/C/I     | High/Med/Low   | High/Med/Low    | <concern>   |
-
-## Success Metrics
-
-| Metric | Current Baseline | Target | Timeframe | Measurement Method |
-|--------|-----------------|--------|-----------|-------------------|
-| <metric> | <current> | <target> | <timeframe> | <how measured> |
-
-## Constraints
-
-| Category | Constraint | Impact on Initiative |
-|----------|-----------|---------------------|
-| Technical | <constraint> | <impact> |
-| Business | <constraint> | <impact> |
-| Organizational | <constraint> | <impact> |
-| External | <constraint> | <impact> |
-
-## Dependencies
-
-### This Initiative Depends On
-- <prerequisite> --- <why needed>
-
-### Depends on This Initiative
-- <downstream initiative> --- <what it needs from us>
-
-## Risk Register
-
-| Risk | Likelihood | Impact | Mitigation |
-|------|-----------|--------|------------|
-| <risk> | H/M/L | H/M/L | <mitigation strategy> |
-
-## Scope Boundaries
-
-### In Scope
-- <item>
-
-### Out of Scope
-- <item> --- <reason>
-
-## Recommended Next Steps
-
-1. <next action> --- feeds into `<skill>`
-2. <next action>
-3. <next action>
-```
+Keep the brief as long as the reader needs to act on it and no longer: leave out filler sections and don't repeat summaries across sections.
 
 ### Quality Checks
 

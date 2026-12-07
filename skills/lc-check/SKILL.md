@@ -5,7 +5,6 @@ description: >
   compliance, or needs a compliance gap analysis. Also use when the user says "are
   we compliant", "check regulations", or "what legal requirements apply".
   Triggers on /acit:lc-check <scope>.
-disable-model-invocation: true
 allowed-tools: Read, Grep, Glob
 argument-hint: "<scope>"
 license: MIT
@@ -24,9 +23,9 @@ effort: medium
 
 > **LEGAL DISCLAIMER — READ BEFORE USE**
 >
-> This skill provides **informational guidance only** and does **NOT** constitute legal advice.
+> This skill provides **informational guidance only** and does **not** constitute legal advice.
 > All outputs — checklists, gap analyses, compliance assessments — are preliminary and
-> **MUST be reviewed by a qualified legal professional** before any reliance or action.
+> **must be reviewed by a qualified legal professional** before any reliance or action.
 > Regulations change frequently; this tool may not reflect the latest amendments or
 > jurisdiction-specific interpretations. The authors and contributors accept **no liability**
 > for decisions made based on this skill's output. Always consult a licensed attorney or
@@ -202,22 +201,22 @@ After the initial compliance check, ongoing obligations include:
 - **Scope-bounded** — only checks criteria the AC approved; no silent scope expansion
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER issue compliance verdicts — flag gaps for professional legal review.**
-2. **NEVER skip regulation identification phase.**
+1. Flag gaps for professional legal review instead of issuing compliance verdicts, because this skill is informational and can't give legal advice.
+2. Run the regulation identification phase first, because the applicable regulations determine what gets checked.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
-| "We only need to check GDPR" | Identify ALL applicable regulations first. |
+| "We only need to check GDPR" | Identify all applicable regulations first. |
 | "The code looks compliant" | Compliance requires systematic checking, not glancing. |
 
 ### Red Flags
 
-- "If you find yourself issuing definitive legal verdicts, STOP." → Flag for professional review.
-- "If you find yourself skipping regulation identification, STOP." → Scope determines regulations.
+- "If you find yourself issuing definitive legal verdicts, stop." → Flag for professional review.
+- "If you find yourself skipping regulation identification, stop." → Scope determines regulations.
 
 
 ## Integration

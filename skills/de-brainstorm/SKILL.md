@@ -6,7 +6,6 @@ description: >
   implementing. Also use when the user says "what should we build", "let's plan
   this feature", "I have an idea for", or needs requirements before /acit:de-implement.
   Triggers on /acit:de-brainstorm <topic>.
-disable-model-invocation: true
 argument-hint: "<topic>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -51,7 +50,7 @@ This means: read and analyze existing code, search the codebase, research best p
 |-------|------|------|-------------|
 | 1 | **Setup** | Autonomous | Create session directory, consult knowledge base for prior learnings, save initial request, initialize metadata |
 | 2 | **Discovery** | Interactive | 5-7 dynamically generated questions, one at a time, with numbered options |
-| 3 | **Analysis** | Autonomous | READ-ONLY codebase exploration; reuses existing codebase map or produces one for future use |
+| 3 | **Analysis** | Autonomous | Read-only codebase exploration; reuses existing codebase map or produces one for future use |
 | 4 | **Expert Questions** | Interactive | 5-7 questions grounded in Phase 3 findings, referencing actual files and symbols |
 | 5 | **Requirements** | Autonomous | Synthesize all phases into spec with skill recommendation + spec review gate |
 
@@ -82,7 +81,7 @@ All files written to `.acit/requirements/YYYYMMDD-HHMMSS-slug/`:
 
 ## Question Design
 
-Questions are **dynamically generated** using sequential thinking — not hardcoded. Each question has:
+Questions are **dynamically generated** — not hardcoded. Each question has:
 
 - 2-5 numbered options
 - One option marked `[default — brief reason]`
@@ -118,7 +117,7 @@ Phases 2 (Discovery) and 4 (Expert Questions) require user participation. Questi
 </phase>
 
 <phase type="autonomous">
-Phases 1 (Setup), 3 (Analysis), and 5 (Requirements) run without user input. Phase 3 performs READ-ONLY codebase analysis.
+Phases 1 (Setup), 3 (Analysis), and 5 (Requirements) run without user input. Phase 3 performs read-only codebase analysis.
 </phase>
 
 ### Brownfield vs Greenfield Detection
@@ -138,7 +137,7 @@ For brownfield projects, Phase 3 must identify:
 - Test infrastructure and CI patterns to reuse
 ## Analysis Tools
 
-Phase 3 uses Serena, tldr, osgrep (always), and optionally Context7/Perplexity for external research — see [Phases](references/phases.md#phase-3-codebase-analysis-autonomous) for the full tool execution order and rules.
+Phase 3 uses Grep/Read, codegraph (when the repo has a `.codegraph/` index), Serena, and optionally Context7 and the built-in web search (WebSearch / WebFetch) for external research — see [Phases](references/phases.md#phase-3-codebase-analysis-autonomous) for the full tool execution order and rules.
 
 ## Skill Detection
 
@@ -154,9 +153,9 @@ Recommended next:
 
 ## Constraints
 
-- **NEVER assume** — if the AC's request is vague or has multiple interpretations, ask for clarification BEFORE proceeding. Present options, don't pick defaults silently.
+- **Ask rather than assume** — if the AC's request is vague or has multiple interpretations, ask for clarification before proceeding, because a silently picked default becomes a wrong requirement. Present options instead of choosing for the AC.
 - **Locate `.acit/` workspace** — verify an active `.acit/outcomes/<slug>/` workspace exists for this work. If not, ask the AC which outcome this brainstorm belongs to. Log the brainstorm session in the outcome's `tasks.md`.
-- **READ-ONLY for source code** — never modifies project source files
+- **Read-only for source code** — never modifies project source files
 - **Writes only to `.acit/requirements/`** — session files and `_current-requirement`
 - **Interactive** — Phases 2 and 4 require user participation; Phases 1, 3, and 5 are autonomous
 - **Progress tracked via `metadata.json`** in the session directory
@@ -164,23 +163,23 @@ Recommended next:
 - **Workflow close-out required** — always tell the AC what the next command is after requirements are generated
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER modify code.** This skill is READ-ONLY analysis. Requirements gathering only.
-2. **NEVER skip the codebase analysis phase.** Even greenfield projects have existing patterns to understand.
+1. **Leave code unmodified**, because this skill only gathers requirements; implementation belongs to `/acit:de-implement`.
+2. **Run the codebase analysis phase every time**, because even greenfield projects have existing patterns to understand.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
-| "I can see the obvious implementation, let me just code it" | READ-ONLY. This skill gathers requirements, period. |
+| "I can see the obvious implementation, let me just code it" | Read-only. This skill gathers requirements; implementation comes later. |
 | "The codebase is small, no need to analyze" | Analyze anyway. Small codebases have conventions worth respecting. |
 | "The AC answered enough questions" | Complete all phases. Partial requirements lead to partial implementations. |
 
 ### Red Flags
 
-- "If you find yourself about to write or modify any code file, STOP." → Read-only. No exceptions.
-- "If you find yourself generating requirements without AC input, STOP." → Requirements come from discovery dialogue.
+- About to write or modify a code file → stop; this skill is read-only.
+- Generating requirements without AC input → stop; requirements come from the discovery dialogue.
 
 ## Integration
 

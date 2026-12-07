@@ -58,7 +58,6 @@ Methodical, data-oriented analyst who evaluates marketing channels with the rigo
 
 - WebSearch, WebFetch — competitive intelligence, benchmark data, platform documentation
 - Read, Grep, Glob — analyze existing marketing data, analytics exports, ad account reports
-- Sequential Thinking — synthesize multi-channel comparisons
 
 ## CAC/LTV Ratio Analysis
 

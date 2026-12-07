@@ -54,7 +54,7 @@ Update `metadata.json`: set `phase` to `"discovery"`.
 
 ### Step 2.1: Generate Questions
 
-Use **sequential thinking** to generate contextual questions:
+Generate contextual questions:
 
 - Analyze what's ambiguous or unclear in the request
 - Focus on WHAT the user wants, not HOW to implement
@@ -119,7 +119,7 @@ Update `metadata.json`: set `phase` to `"analysis"`.
 
 ## Phase 3: Codebase Analysis (Autonomous)
 
-**Goal:** Autonomously explore the codebase to understand existing architecture, patterns, and constraints. **NO USER INTERACTION — fully autonomous. Strictly READ-ONLY.**
+**Goal:** Autonomously explore the codebase to understand existing architecture, patterns, and constraints. **Runs without user interaction and is strictly read-only.**
 
 ### Check for Existing Codebase Map
 
@@ -135,67 +135,52 @@ Before running a full analysis, check if a reusable codebase map already exists:
    - **Save results as a reusable codebase map** to `.acit/codebase-maps/` (in addition to `04-analysis.md`)
    - This way, future brainstorms and `/acit:de-implement` can reuse the map without re-scanning
 
-### STRICT READ-ONLY MODE
+### Read-only mode
 
-**ALLOWED tools:**
+Phase 3 analyses; it doesn't change code, because the design questions in Phase 4 must be grounded in the code as it is.
 
-- Read, Glob, Grep — file reading and searching
-- Serena (read-only): `find_symbol`, `search_for_pattern`, `get_symbols_overview`, `find_referencing_symbols`
-- tldr — `structure`, `calls`, `layers`, `context`, `search`
-- osgrep — `index`, `search`, `skeleton`, `symbols`
+**Use:**
+
+- Read, Glob, Grep — reading files and exact search
+- codegraph — `codegraph_explore` (when `.codegraph/` exists)
+- Serena, read-only — `find_symbol`, `get_symbols_overview`, `find_referencing_symbols`
 - Context7 — `resolve-library-id`, `query-docs`
-- Perplexity — `perplexity_ask`, `perplexity_reason`
-- Sequential Thinking — synthesis and coordination
-- Bash (read-only): `ls`, `git log`, `git diff`
+- Web search — `WebSearch`, `WebFetch`
+- Bash, read-only — `ls`, `git log`, `git diff`
 
-**FORBIDDEN tools:**
-
-- Edit, Write, NotebookEdit — NEVER (except writing to session directory and `.acit/codebase-maps/`)
-- Serena (write): `replace_symbol_body`, `insert_after_symbol`, `insert_before_symbol`, `rename_symbol` — NEVER
-- Bash (write): `touch`, `cp`, `mv` (except in session dir and codebase-maps), `git commit`, `npm install` — NEVER
-
-**EXCEPTION:** Write tool is allowed for creating `04-analysis.md` in the session directory AND for saving/updating codebase maps in `.acit/codebase-maps/`.
+**Don't use in this phase:** Edit, Write and NotebookEdit (except for `04-analysis.md` in the session directory and maps in `.acit/codebase-maps/`), Serena's editing tools (`replace_symbol_body`, `insert_after_symbol`, `insert_before_symbol`, `rename_symbol`), and Bash commands that write (`touch`, `cp`, `mv` outside the session and map directories, `git commit`, `npm install`).
 
 ### Recommended Tool Order
 
-Use **sequential thinking** to coordinate intelligent analysis. The order below is recommended but not rigid — adapt based on the project context and which tools yield useful results:
+The order is a default, not a rule; adapt it to the project and to which tools return useful results. See the `code-intel` skill for routing details.
 
-#### 1. Serena — Symbolic Analysis
+#### 1. Structure — codegraph or Grep
+
+- With `.codegraph/`: `codegraph_explore "<topic or entry point>"` for the relevant symbols, their source and the call paths between them
+- Without it: Glob for the layout, Grep for entry points and identifiers named in discovery, then Read the key files
+
+#### 2. Symbols — Serena
 
 - `get_symbols_overview` on files likely relevant to the topic
-- `find_symbol` to locate specific classes, functions, types mentioned in discovery
-- `find_referencing_symbols` to trace dependencies and usage patterns
-- `search_for_pattern` for non-symbol patterns (config values, string literals)
+- `find_symbol` (with `include_body=true`) for specific classes, functions and types mentioned in discovery
+- `find_referencing_symbols` to trace dependencies, usage patterns and blast radius
 
-#### 2. tldr — Structural Analysis
-
-- `tldr structure .` or targeted directory for codemap
-- `tldr calls <symbol>` for call graph of key entry points
-- `tldr layers .` if architectural layers are relevant
-
-#### 3. osgrep — Semantic Search
-
-- `osgrep index` if not already indexed
-- `osgrep search "<meaning-based query>"` for concept-based discovery
-- `osgrep skeleton <file>` to see signatures of relevant files
-
-#### 4. Context7 — Library Documentation (if applicable)
+#### 3. Context7 — Library Documentation (if applicable)
 
 - `resolve-library-id` to find the library
 - `query-docs` for relevant API docs and examples
 
 Skip if the topic doesn't involve external libraries.
 
-#### 5. Perplexity — External Research (if applicable)
+#### 4. Web Search — External Research (if applicable)
 
-- `perplexity_ask` for quick factual answers
-- `perplexity_reason` for complex architectural trade-offs
+- `WebSearch` for current best practices, pricing or known issues; `WebFetch` to read a specific page
 
 Skip if codebase analysis alone is sufficient.
 
-#### 6. Sequential Thinking — Synthesis
+#### 5. Synthesis
 
-- Connect findings from all previous tools
+- Connect findings from the previous steps
 - Identify conflicts or gaps between what exists and what's needed
 - Formulate constraints and risks
 - Prepare grounded questions for Phase 4
@@ -217,7 +202,7 @@ Update `metadata.json`: set `phase` to `"expert"`, set `progress.analysis.status
 
 ### Step 4.1: Generate Questions
 
-Use **sequential thinking** to generate implementation questions:
+Generate implementation questions:
 
 - Reference ACTUAL files and patterns found in Phase 3
 - Questions should finalize implementation approach
@@ -226,7 +211,7 @@ Use **sequential thinking** to generate implementation questions:
 - Focus on HOW to implement, not WHAT to build
 - Include "Why this matters" section citing analysis findings
 
-**Every question MUST reference specific findings:**
+**Ground every question in specific Phase 3 findings**, because questions without code references could have been asked in Phase 2:
 
 - "Found `Logger` class at `src/utils/logger.ts`. How should we implement user logging?"
 - "The call graph shows `processPayment()` → `validateCard()` → `chargeProvider()`. Where should the retry logic be inserted?"
@@ -259,16 +244,16 @@ After all expert questions are answered, check whether any **open questions** re
 - Contradictions between discovery answers and codebase constraints
 - Decisions that couldn't be made without codebase context
 
-**The spec MUST ship with zero open questions.** If unresolved questions remain after expert answers:
+**Ship the spec with zero open questions**, because implementation can't resolve them without the AC. If unresolved questions remain after expert answers:
 
 1. Formulate them as additional expert questions with concrete options
 2. Ask the user using the same UX rules (one at a time, numbered options)
 3. Record answers in `06-expert-answers.md` under a "Resolved Open Questions" section
-4. Do NOT defer them to `07-requirements.md` — every question must have an answer
+4. Don't defer them to `07-requirements.md` — every question needs an answer
 
 ### Guidelines
 
-- Do NOT ask questions that could have been asked in Phase 2. These must be grounded in code.
+- Skip questions that could have been asked in Phase 2; these need to be grounded in code.
 - If a Phase 3 tool section was empty, don't try to reference its findings.
 - If the user's answer contradicts a codebase constraint, flag the conflict and ask for resolution.
 

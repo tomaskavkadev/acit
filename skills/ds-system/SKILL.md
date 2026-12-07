@@ -5,7 +5,6 @@ description: >
   generated CSS/token files, or wants consistent branding across a product. Also
   use when the user says "create a design system", "define our tokens", or
   "standardize components". Triggers on /acit:ds-system <project>.
-disable-model-invocation: true
 argument-hint: "<project>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -35,7 +34,6 @@ Creates and maintains a design system: design tokens, component specifications, 
 | Project name | Initialize or extend a design system for that project |
 | No argument | Error — project identifier is required |
 
-
 ## When NOT to Use
 
 - **One-off styling** → apply styles directly in code
@@ -61,9 +59,9 @@ Creates and maintains a design system: design tokens, component specifications, 
 
 Collect the information needed to make informed design system decisions.
 
-### Design Inspiration — MANDATORY
+### Design Inspiration (required)
 
-**Before proceeding with token or component decisions, ask the AC for design inspiration.** Do NOT default to generic palettes or standard component styles without understanding the AC's visual preferences.
+**Before proceeding with token or component decisions, ask the AC for design inspiration**, because generic palettes and standard component styles produce a system that doesn't reflect the AC's visual preferences.
 
 1. **Ask for reference URLs** — "Can you share 2-3 websites or apps whose visual style you'd like to draw from? (color palette, typography, spacing, overall feel)"
 2. **Ask for repo references** — "Are there existing components, stylesheets, or design files in this repo (or related repos) that should inform the design system?"
@@ -71,56 +69,15 @@ Collect the information needed to make informed design system decisions.
 
 **If the AC has no specific inspiration:** Present 3 distinct mood options (e.g., "minimal/clean", "bold/vibrant", "warm/editorial") with example descriptions. Let the AC choose before proceeding.
 
-**Never assume a visual direction.** The difference between a generic design system and a good one is grounded inspiration.
+**Base the visual direction on what the AC chose, not on assumptions.** The difference between a generic design system and a good one is grounded inspiration.
 
-### Existing Site Extraction — MANDATORY for Redesigns
+### Existing Site Extraction (required for redesigns)
 
-**When the project involves redesigning, refactoring, or refreshing an existing live website or application, this extraction step is REQUIRED before any token or component decisions.** This is not optional context — it is the factual foundation for all design decisions.
+**When the project redesigns, refactors, or refreshes an existing live website or application, run the extraction protocol before any token or component decisions**, because the existing site's real colors, fonts, logo, and spacing are the factual foundation for the design system, not optional context.
 
-**Detection:** This protocol activates when any of these are true:
-- The outcome references an existing URL (e.g., "redesign sportresort.cz")
-- The runbook is #19 (Website / App Refactor & Redesign) or #17 (Migration / Replatforming)
-- The AC mentions "keep the brand", "same colors", "keep the logo", or similar preservation intent
-- An existing site URL was provided during intake/disambiguation
+The protocol activates when the outcome references an existing URL, the runbook is #19 (Website / App Refactor & Redesign) or #17 (Migration / Replatforming), the AC expresses preservation intent ("keep the brand", "same colors", "keep the logo"), or an existing site URL was provided during intake. For the detection rules, the seven extraction steps (open the site, palette, typography, logo, fonts, spacing, screenshots), and the `existing-site-extraction.md` output, read [references/existing-site-extraction.md](references/existing-site-extraction.md).
 
-**Extraction Protocol:**
-
-1. **Open the existing site** using `agent-browser open <URL>`
-2. **Extract the actual color palette** from the site's CSS:
-   - Use `agent-browser` JS evaluation to read computed styles on key elements (headings, buttons, links, backgrounds, accents)
-   - Download and read external CSS files referenced by the page
-   - Record every brand color as an exact hex value: `Primary: #4E9C00, Secondary: #333333, ...`
-   - Do NOT invent or approximate colors. `#3D8B37` is NOT `#4E9C00`.
-3. **Extract typography:**
-   - Read computed `font-family` from body, headings, and navigation
-   - Identify the exact font names (e.g., "Museo Sans Rounded", not "a rounded sans-serif")
-   - Record font weights used (check multiple elements: body, h1, h2, bold text, nav items)
-   - Check if web fonts are loaded via Google Fonts, Adobe Fonts, or self-hosted @font-face
-4. **Download the actual logo:**
-   - Locate the logo element (usually `<img>`, `<svg>`, or background-image on a header element)
-   - Download the actual file (SVG preferred, PNG/WebP as fallback). Use `curl` or `agent-browser` to save it.
-   - If the logo is an inline SVG, extract the SVG markup
-   - NEVER recreate a logo as styled text. The actual file is the only acceptable source.
-5. **Download font files** (if self-hosted):
-   - Read @font-face declarations from the site's CSS
-   - Download each referenced font file (woff2, woff, ttf)
-   - If fonts are from a service (Google Fonts, Adobe Fonts), document the font name and service for proper inclusion
-6. **Extract spacing and layout patterns:**
-   - Measure section padding, grid gaps, card padding on 3-5 key pages
-   - Document the spacing scale the site uses
-7. **Capture reference screenshots:**
-   - Screenshot the homepage, one interior page, and one feature page on desktop (1440px) and mobile (375px)
-   - These screenshots become the reference baseline for visual verification throughout the build
-
-**Output:** An `existing-site-extraction.md` document with:
-- Color palette (exact hex values, labeled by usage)
-- Typography (font names, weights, sizes)
-- Logo file path (downloaded to project assets)
-- Font file paths (downloaded or service reference)
-- Spacing patterns
-- Reference screenshot file paths
-
-**This document becomes a mandatory input for Phase 3 (Foundation Tokens).** Token decisions that contradict the extracted values without explicit AC approval are a violation of Iron Law #13.
+That document is a required input for Phase 3 (Foundation Tokens). Token decisions that contradict the extracted values need explicit AC approval.
 
 ### Questions to Resolve
 
@@ -258,13 +215,7 @@ Present the complete design system documentation to the AC for final review.
 
 ### Documentation Structure
 
-1. **Overview** — purpose, scope, usage guidelines
-2. **Token reference** — all tokens by category with values and usage
-3. **Component reference** — each component with variants, sizes, states, and code snippets
-4. **Integration guide** — how to import and use the generated token files
-5. **Dark mode guide** — switching mechanism and token behavior (if applicable)
-6. **Responsive guide** — breakpoint usage and component behavior across screen sizes
-7. **Governance** — contribution guidelines, deprecation process, versioning policy
+The document has seven sections (overview, token reference, component reference, integration guide, dark mode guide, responsive guide, governance); see [references/documentation-structure.md](references/documentation-structure.md#design-system-doc-sections) for what each covers.
 
 AC reviews and approves: "Approve, adjust, or reject?"
 
@@ -287,31 +238,29 @@ See [references/documentation-structure.md](references/documentation-structure.m
 | Feeds | `de-implement` | Token files and component specs guide implementation |
 | Feeds | `ds-design-md` | Token definitions and component specs as input for DESIGN.md generation |
 
-
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER generate tokens without design inspiration research. Default ≠ differentiated.**
-2. **NEVER skip the token review gate with the AC.**
-3. **NEVER propose changing brand colors or fonts when the AC said "keep them."** If the AC explicitly states "keep the logo", "keep the fonts", or "keep the brand colors", those elements are constraints, not suggestions. The design system must work WITH the existing brand assets, not replace them. Proposing alternatives to explicitly preserved brand elements violates the AC's constraint and wastes trust.
+1. **Research design inspiration before generating tokens**, because defaults produce an undifferentiated system.
+2. **Pass the token review gate with the AC before building components**, because every component maps to these tokens and later changes ripple through all of them.
+3. **Keep brand colors and fonts unchanged when the AC said "keep them."** If the AC explicitly states "keep the logo", "keep the fonts", or "keep the brand colors", those elements are constraints, not suggestions. The design system works with the existing brand assets rather than replacing them, because proposing alternatives to explicitly preserved elements ignores the AC's constraint and costs trust.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
 | "Material Design defaults are fine" | Research inspiration first. Differentiation matters. |
-| "The AC can review tokens later" | Token review is mandatory before component generation. |
+| "The AC can review tokens later" | Token review comes before component generation. |
 | "The existing site's colors don't match design-taste best practices" | The brand colors are the AC's constraint. Adapt the design system to work with them, not against them. Propose complementary colors, not replacements. |
 | "I'll use a similar font that's easier to include" | Extract and use the actual font. If the font requires licensing, inform the AC — don't silently substitute. |
 | "I can approximate the logo with CSS" | Download the actual logo file. There is no acceptable approximation. |
 
 ### Red Flags
 
-- "If you find yourself generating tokens without inspiration research, STOP." → Research first.
-- "If you find yourself skipping the AC review of tokens, STOP." → AC approves before proceeding.
-- "If you find yourself writing hex values without extracting them from the existing site, STOP." → Run the Existing Site Extraction protocol first.
-
+- "If you find yourself generating tokens without inspiration research, stop." → Research first.
+- "If you find yourself skipping the AC review of tokens, stop." → AC approves before proceeding.
+- "If you find yourself writing hex values without extracting them from the existing site, stop." → Run the Existing Site Extraction protocol first.
 
 ## Error Recovery
 
@@ -323,16 +272,7 @@ See [references/edge-cases.md](references/edge-cases.md) for edge case handling.
 
 ## Session Artifacts
 
-| Artifact | Location | Created By | Consumed By |
-|----------|----------|------------|-------------|
-| `context.md` | `.acit/design-system/<project>/` | Phase 1 | Phase 2 (criteria), Phase 3 (token decisions) |
-| `design-tokens.md` | `.acit/design-system/<project>/` | Phase 3 | Phase 5 (component mapping), Phase 6 (generation source), Phase 7 (audit) |
-| `component-specs.md` | `.acit/design-system/<project>/` | Phase 5 | Phase 6 (token generation context), Phase 7 (audit), `de-implement` |
-| `tokens/` | `.acit/design-system/<project>/tokens/` | Phase 6 | Phase 7 (audit), `de-implement` (import into project) |
-| `consistency-audit.md` | `.acit/design-system/<project>/` | Phase 7 (agent) | Phase 8 (review), AC decision |
-| `design-system-doc.md` | `.acit/design-system/<project>/` | Phase 8 | `de-implement` (integration guide), onboarding |
-| `CHANGELOG.md` | `.acit/design-system/<project>/` | Phase 8+ | Version tracking, governance |
-| `DESIGN.md` | Project root or `.acit/outcomes/<slug>/` | `ds-design-md` (optional) | `de-implement`, AI coding agents |
+For the artifact table (location, creating phase, consumers), see [references/documentation-structure.md](references/documentation-structure.md#session-artifacts).
 
 ## Constraints
 

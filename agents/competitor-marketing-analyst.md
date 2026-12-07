@@ -58,7 +58,6 @@ Sharp-eyed competitive intelligence specialist who treats competitor marketing l
 
 - WebSearch, WebFetch — competitor websites, ad libraries (Meta Ad Library, LinkedIn Ad Library), review sites, social profiles
 - Read, Grep, Glob — analyze any existing competitive intel documents
-- Sequential Thinking — synthesize patterns across multiple competitors
 
 ## Ad Spend Estimation Methods
 

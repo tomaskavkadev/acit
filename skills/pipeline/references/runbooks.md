@@ -2266,7 +2266,7 @@ Stage 5: Iterate
 | Iterate | Low | Post-incident review only |
 
 **Common Risks:**
-1. **Skipping review under pressure** — Hotfixes are the most dangerous changes; de-review is NOT optional
+1. **Skipping review under pressure** — Hotfixes are the most dangerous changes; de-review is not optional
 2. **Incomplete root cause analysis** — Fixing symptoms instead of causes leads to repeat incidents
 3. **Missing regression tests** — Fix causes new bug; qa-test must verify no regressions
 4. **Communication gap** — Stakeholders unaware of incident status; communicate status early and often

@@ -6,7 +6,6 @@ description: >
   "write tests", "add tests", "improve coverage", "test this", "what's untested",
   "we need tests for this", or "increase test coverage".
   Triggers on /acit:de-test [scope].
-disable-model-invocation: true
 argument-hint: "[scope]"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -22,6 +21,8 @@ effort: medium
 ## Overview
 
 Generates meaningful tests for existing code. Analyzes the target code's behavior, identifies untested paths, and writes tests that verify actual functionality — not just line coverage. Complements `qa-test` which validates feature-level acceptance criteria, not code-level test generation.
+
+Tests are part of the deliverable of any code change, not an optional extra. Whenever this skill runs on code that changed (after `de-implement`, a `de-debug` fix, or a refactor), write or update tests for every behaviour change in scope unless the AC opted out of tests for that work — don't wait to be asked for each one.
 
 ```
 /acit:de-test [scope]
@@ -104,7 +105,7 @@ For detailed procedures, language-specific patterns, and coverage gap analysis s
 ## Workflow Protocol
 
 - Announce each completed phase before starting the next
-- Phase 3 is a hard gate — never generate tests without user-approved plan
+- Phase 3 is a hard gate — generate tests only from a user-approved plan
 - Never silently skip a phase; present skip impact and get AC confirmation
 - End with a "Recommended next" block:
 
@@ -124,14 +125,15 @@ Recommended next:
 5. Test files go in the project's conventional test location
 6. One assertion per concern (multiple assertions OK if testing one concept)
 7. No test interdependence — each test runs in isolation
+8. Cover every behaviour change in scope — new behaviour gets new tests, changed behaviour gets updated tests — unless the AC opted out of tests for that work
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER generate tests without presenting a plan first.** The user must approve what gets tested.
-2. **NEVER modify production code to make a test pass.** Report the bug; don't hide it.
-3. **NEVER report success if any test is failing.** All tests pass, or the report says they don't.
+1. **Present a test plan before generating tests**, because the user approves what gets tested.
+2. **Leave production code unchanged when a test fails; report the bug instead**, because changing it to make a test pass hides the defect.
+3. **Report success only when every test passes**, because a green report with failing tests misleads every later stage; otherwise the report says which tests fail.
 
 ### Rationalization Table
 
@@ -139,14 +141,14 @@ Recommended next:
 |---|---|
 | "The plan step is overhead for a single file" | Plans prevent wasted work. A 30-second review saves rewriting 8 tests. |
 | "I'll just fix this small production code issue to unblock the test" | That's a code change, not a test. Report it. Fixing production code is `de-implement` or `de-debug` scope. |
-| "These tests are straightforward, no edge cases needed" | Edge cases are where bugs hide. Always include boundary values and error paths. |
-| "I'll skip running the full suite, just the new tests passed" | New tests can break existing ones via shared state. Always run the full suite. |
+| "These tests are straightforward, no edge cases needed" | Edge cases are where bugs hide. Include boundary values and error paths. |
+| "I'll skip running the full suite, just the new tests passed" | New tests can break existing ones via shared state. Run the full suite. |
 
 ### Red Flags
 
-- "If you find yourself writing a test that mocks the unit under test, STOP." → You're testing the mock, not the code.
-- "If you find yourself modifying source code alongside test code, STOP." → Report the issue; don't mix concerns.
-- "If you find yourself skipping the plan because the scope is small, STOP." → Present the plan. Always.
+- Writing a test that mocks the unit under test → stop; you'd be testing the mock, not the code.
+- Modifying source code alongside test code → stop; report the issue instead of mixing concerns.
+- Skipping the plan because the scope is small → stop and present the plan; small scopes get one too.
 
 ## Integration
 

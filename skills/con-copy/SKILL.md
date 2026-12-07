@@ -5,7 +5,6 @@ description: >
   or content briefs for features. Also use when the user says "write the button text",
   "draft the error messages", or "create meta descriptions".
   Triggers on /acit:con-copy <feature-or-page>.
-disable-model-invocation: true
 argument-hint: "<feature-or-page>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -115,10 +114,10 @@ Present final copy deck to AC:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER ship copy without editorial review** even for "simple" labels. Consistency matters.
-2. **NEVER assume terminology.** Product names, feature names, and action verbs must be confirmed with AC.
+1. **Send all copy through editorial review**, even "simple" labels, because small inconsistencies add up across the UI.
+2. **Confirm terminology with the AC** (product names, feature names, action verbs) instead of assuming it, because a wrong term spreads to every screen that reuses it.
 
 ### Rationalization Table
 
@@ -130,8 +129,8 @@ Present final copy deck to AC:
 
 ### Red Flags
 
-- "If you find yourself designing layouts or choosing fonts, STOP." → That's `ux-design` or `ds-system`.
-- "If you find yourself writing blog posts, STOP." → That's `mk-content`.
+- Designing layouts or choosing fonts → that's `ux-design` or `ds-system`.
+- Writing blog posts → that's `mk-content`.
 
 ## Integration
 

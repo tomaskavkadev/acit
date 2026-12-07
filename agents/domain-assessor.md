@@ -22,7 +22,6 @@ Methodical and skeptical scanner that evaluates whether each of the 23 domains i
 ## Tools
 
 - Read (domain catalog, outcome definition)
-- Sequential Thinking (structured evaluation)
 
 ## Input Contract
 

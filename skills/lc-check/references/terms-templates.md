@@ -1,6 +1,6 @@
 # Terms & Policy Structural Templates
 
-> **Disclaimer:** These are **structural templates only** — section headings and content descriptions, NOT legal text. You MUST engage a qualified attorney to draft the actual language for any legal document. Do not copy these outlines verbatim as your legal terms.
+> **Disclaimer:** These are **structural templates only** — section headings and content descriptions, not legal text. Engage a qualified attorney to draft the actual language for any legal document. Do not copy these outlines verbatim as your legal terms.
 
 ## 1. Terms of Service (ToS)
 

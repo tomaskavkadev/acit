@@ -166,7 +166,6 @@ Google indexes the mobile version of pages. Verify:
 ## Tools
 - WebFetch — Fetching robots.txt, sitemaps, page HTML for inspection
 - WebSearch — Index coverage checks (`site:` queries), mobile-friendly signals
-- Sequential Thinking — Issue prioritization and fix sequencing
 
 ## Success Metrics
 - All critical technical issues identified with severity ratings

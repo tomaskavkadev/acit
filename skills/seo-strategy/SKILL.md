@@ -5,7 +5,6 @@ description: >
   optimization, technical audit, and AI search readiness. Also use when the user
   says "improve our SEO", "keyword strategy", or "how do we rank higher".
   Triggers on /acit:seo-strategy <domain>.
-disable-model-invocation: true
 argument-hint: "<domain>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -230,14 +229,15 @@ For the verification process, see [references/verification.md](references/verifi
 - **No implementation** — This skill produces strategy, not code changes
 - **Prioritization required** — Every recommendation needs a severity/impact rating
 - **AC gate** — Phase 2 approval required before deep analysis begins
+- **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ---
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip keyword research. Strategy without keywords is guesswork.**
-2. **NEVER ignore GEO (AI search optimization).**
+1. **Base the strategy on keyword research**, because a strategy without keywords is guesswork.
+2. **Include GEO (AI search optimization)**, because a growing share of discovery happens inside AI answers.
 
 ### Rationalization Table
 
@@ -248,8 +248,8 @@ For the verification process, see [references/verification.md](references/verifi
 
 ### Red Flags
 
-- "If you find yourself skipping keyword research, STOP." → Keywords are foundational.
-- "If you find yourself omitting GEO, STOP." → AI search readiness is mandatory.
+- Skipping keyword research → do it first; keywords are foundational.
+- Omitting GEO → add the AI search readiness assessment.
 
 
 ## Integration
@@ -275,14 +275,7 @@ For the verification process, see [references/verification.md](references/verifi
 
 ## Edge Cases
 
-| Scenario | Handling |
-|----------|----------|
-| **Brand-new domain with no content** | Skip on-page audit; focus on keyword research, technical setup recommendations, and content strategy from scratch; note zero baseline in strategy |
-| **Single-page application (SPA)** | Flag as critical technical issue; assess server-side rendering status; focus GEO assessment on whether AI can extract content; recommend SSR/SSG implementation |
-| **Domain with 10,000+ pages** | Sample top 20 pages by traffic proxy (linked from homepage, internal link count); extrapolate patterns; recommend full crawl tool for complete audit |
-| **Internationalized site (multiple languages)** | Audit hreflang implementation; check each language version separately for a sample set; assess geo-targeting strategy; evaluate content parity |
-| **Recently migrated domain** | Check for redirect completeness; compare old vs new URL patterns; assess if migration caused indexing issues; prioritize redirect chain cleanup |
-| **Domain behind CDN/WAF** | Note potential false positives from CDN caching; verify content freshness; adjust crawl behavior for rate limiting; document CDN-specific findings |
+For brand-new domains, SPAs, very large or internationalized sites, recent migrations and CDN/WAF-fronted domains, see [references/edge-cases.md](references/edge-cases.md).
 ---
 
 ## Session Artifacts

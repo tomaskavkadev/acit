@@ -5,7 +5,6 @@ description: >
   wants benchmarks and tracking plans, or needs to establish how success will be
   measured. Also use when the user says "how do we measure success", "what KPIs",
   or "define metrics". Triggers on /acit:bp-metrics <outcome>.
-disable-model-invocation: true
 argument-hint: "<outcome>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -34,12 +33,13 @@ Translates a business outcome into concrete, measurable KPIs backed by industry 
 - **No implementation** -- this skill defines what to measure, not how to build the data pipeline
 - **Counter-metrics required** -- every primary KPI must have a counter-metric to guard against Goodhart's Law
 - **Metric hierarchy** -- all KPIs must ladder up to a North Star metric; orphan metrics are not allowed
+- **Length follows the reader** -- no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER define a metric without a benchmark or baseline.**
-2. **NEVER skip counter-metrics. Every KPI needs a guardrail against gaming.**
+1. **Give every metric a benchmark or baseline**, because numbers without context mislead.
+2. **Pair every KPI with a counter-metric**, because a KPI without a guardrail invites gaming.
 
 ### Rationalization Table
 
@@ -51,8 +51,8 @@ Translates a business outcome into concrete, measurable KPIs backed by industry 
 
 ### Red Flags
 
-- "If you find yourself defining metrics without baselines, STOP." → Every metric needs a starting point.
-- "If you find yourself skipping the research phase, STOP." → Benchmarks require research.
+- Defining metrics without baselines → find a starting point for each.
+- Skipping the research phase → do the research; benchmarks depend on it.
 
 
 ## Integration

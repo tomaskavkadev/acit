@@ -6,7 +6,6 @@ description: >
   /acit:run needs a pipeline after outcome definition. Also use when the user
   says "plan the execution", "what's the roadmap", or "how do we get there".
   Triggers on /acit:pipeline <outcome-name>.
-disable-model-invocation: true
 argument-hint: "<outcome-name>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -200,10 +199,10 @@ For starter pipeline templates (SaaS MVP, Content Website, API/Backend Service),
 - The skill never modifies project source code. Its only output is `pipeline.md` (and console interaction).
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER design a pipeline without reading the outcome definition first.** Pipelines serve outcomes — no outcome, no pipeline.
-2. **NEVER omit domain assessment.** Every domain must be evaluated for relevance, even if most are skipped.
+1. **Read the outcome definition before designing a pipeline,** because pipelines serve outcomes — no outcome, no pipeline.
+2. **Assess every domain for relevance,** even if most are skipped, because cross-domain dependencies are easy to miss otherwise.
 
 ### Rationalization Table
 
@@ -211,13 +210,13 @@ For starter pipeline templates (SaaS MVP, Content Website, API/Backend Service),
 |---|---|
 | "This is a simple project, one domain is enough" | Assess all domains. Simple projects still need validation and deployment. |
 | "I know which skills are needed" | Use the domain-assessor agent. Your intuition may miss cross-domain dependencies. |
-| "Parallelization isn't needed for this" | Always map dependencies first. Serial-by-default wastes time. |
+| "Parallelization isn't needed for this" | Map dependencies first. Serial-by-default wastes time. |
 | "The AC already described the pipeline they want" | AC input informs; it doesn't replace domain assessment and dependency analysis. |
 
 ### Red Flags
 
-- "If you find yourself listing skills without dependency mapping, STOP." → Dependencies determine execution order.
-- "If you find yourself skipping the AC review of the pipeline, STOP." → The AC must approve the execution plan.
+- Listing skills without dependency mapping → map dependencies first; they determine execution order.
+- Skipping the AC review of the pipeline → present it; the AC approves the execution plan.
 
 ## Integration
 

@@ -327,7 +327,7 @@ The Company Brain is not a one-time setup — it evolves as the AC learns. Skill
 For the full protocol on when and how to propose updates during workflow runs, see [brain-update-protocol.md](brain-update-protocol.md).
 
 **Key rules:**
-- NEVER write to Company Brain files without AC approval
+- Write to Company Brain files only after AC approval
 - Proposals show current vs. proposed content
 - The AC can approve, revise, or dismiss any proposal
 - Product Context (outcome-level) overrides Company Brain (company-level) — see [product-context-schema.md](product-context-schema.md)

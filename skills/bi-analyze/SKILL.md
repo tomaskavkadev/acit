@@ -5,7 +5,6 @@ description: >
   behavior patterns, or wants to investigate a product question with data. Also use
   when the user says "how are users behaving", "what's our conversion rate", or
   "analyze product metrics". Triggers on /acit:bi-analyze <question>.
-disable-model-invocation: true
 argument-hint: "<question>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -213,10 +212,10 @@ If the AC requests refinements, loop back to the relevant phase (typically Phase
 - **Text-based output** — all visualizations use text-based formats (ASCII charts, markdown tables, sparklines) suitable for terminal and markdown rendering
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER report metrics without checking data quality first.**
-2. **NEVER present correlation as causation.**
+1. Check data quality before reporting metrics, because bad data produces confident but wrong conclusions.
+2. Present correlations as relationships, not causes, because analytics data alone can't establish causation.
 
 ### Rationalization Table
 
@@ -228,8 +227,8 @@ If the AC requests refinements, loop back to the relevant phase (typically Phase
 
 ### Red Flags
 
-- "If you find yourself reporting metrics without source verification, STOP." → Verify every data point.
-- "If you find yourself recommending changes based on one data point, STOP." → Look for patterns.
+- "If you find yourself reporting metrics without source verification, stop." → Verify every data point.
+- "If you find yourself recommending changes based on one data point, stop." → Look for patterns.
 
 
 ## Integration

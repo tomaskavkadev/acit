@@ -15,7 +15,7 @@ No skill should exceed 300 lines after extraction.
 
 ---
 
-## What MUST Stay Inline
+## What Stays Inline
 
 These sections are always loaded when the skill triggers, so they must be inline:
 
@@ -24,7 +24,7 @@ These sections are always loaded when the skill triggers, so they must be inline
 - When NOT to Use (3-5 items)
 - Workflow table (5-10 rows)
 - Constraints (3-8 items)
-- Rationalization Resistance (Iron Laws + table + Red Flags)
+- Rationalization Resistance (Core rules + table + Red Flags)
 - Integration map (4 rows)
 - Session Artifacts table
 - References section (links only)

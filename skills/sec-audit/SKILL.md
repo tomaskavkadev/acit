@@ -5,7 +5,6 @@ description: >
   scan, WAF/rate-limit configuration review, or pen-test coordination. Also use when
   the user says "check our security", "run an OWASP audit", or "are we secure".
   Triggers on /acit:sec-audit <target>.
-disable-model-invocation: true
 argument-hint: "<target>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -138,10 +137,10 @@ Present to AC:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER deploy security fixes without AC approval** — even critical vulnerabilities go through review.
-2. **NEVER disclose findings outside the project** — responsible disclosure only.
+1. **Deploy security fixes only after AC approval**, even for critical vulnerabilities, because an unreviewed fix can break production or hide the real exposure.
+2. **Keep findings inside the project** (responsible disclosure), because published details of unpatched vulnerabilities help attackers.
 
 ### Rationalization Table
 
@@ -153,8 +152,8 @@ Present to AC:
 
 ### Red Flags
 
-- "If you find yourself applying patches instead of reporting findings, STOP." --> This skill audits; `de-review` and `de-implement` fix.
-- "If you find yourself downgrading severity to avoid alarming the AC, STOP." --> Report accurate severity. Let the AC make risk decisions.
+- "If you find yourself applying patches instead of reporting findings, stop." --> This skill audits; `de-review` and `de-implement` fix.
+- "If you find yourself downgrading severity to avoid alarming the AC, stop." --> Report accurate severity. Let the AC make risk decisions.
 
 ## Integration
 

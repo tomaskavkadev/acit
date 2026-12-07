@@ -5,7 +5,6 @@ description: >
   de-debug has exhausted 3+ hypotheses without finding root cause. Also use when
   the user says "this is a complex bug", "I can't figure this out", or "multiple
   systems are involved". Triggers on /acit:de-diagnose <description>.
-disable-model-invocation: true
 argument-hint: "<bug description>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -75,7 +74,7 @@ Prepare context document:
 - Constraints: Evidence collection only — do not test hypotheses
 - Expected Output: Investigation report with:
   - **Evidence Map** — what was observed (symptoms × subsystems matrix)
-  - **Absence Map** — what was EXPECTED but NOT found (missing symptoms, absent errors, silent failures)
+  - **Absence Map** — what was expected but not found (missing symptoms, absent errors, silent failures)
   - Reproduction record, 3-5 ranked hypotheses
 - Escalation Target: AC
 
@@ -189,26 +188,26 @@ Based on AC decision:
 - **Max 2 investigation cycles** — if the investigator-verifier loop runs twice without confirmation, escalate to AC
 - **Escalation protocol** — follow [shared-references/escalation-protocol.md](../shared-references/escalation-protocol.md) for all escalations
 - **Context protocol** — follow [shared-references/context-protocol.md](../shared-references/context-protocol.md) for all agent context passing
-- **Structurally distinct outputs** — each agent MUST use its required output shape. Investigator produces maps (Evidence Map + Absence Map), verifier produces attempt pairs + Crux Statement, designer produces options + Simpler Alternative + What Breaks If Wrong. Different shapes prevent accidental convergence on the same interpretation.
+- **Structurally distinct outputs** — each agent uses its required output shape. Investigator produces maps (Evidence Map + Absence Map), verifier produces attempt pairs + Crux Statement, designer produces options + Simpler Alternative + What Breaks If Wrong. Different shapes prevent accidental convergence on the same interpretation.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER let the solution-designer see the investigator's raw evidence** before hypothesis-verifier validates. Separation prevents confirmation bias.
-2. **NEVER skip the AC review** before applying the fix. The AC approves the diagnosis and fix plan.
+1. **Keep the investigator's raw evidence from the solution-designer until hypothesis-verifier has validated it**, because that separation prevents confirmation bias.
+2. **Get AC review before applying the fix**, because the AC approves the diagnosis and fix plan.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
 | "The investigator already found the cause" | Evidence ≠ verified root cause. Hypothesis-verifier must validate. |
-| "All three agents agree, no need for AC review" | AC review is mandatory. Agent consensus doesn't replace human approval. |
+| "All three agents agree, no need for AC review" | AC review still applies. Agent consensus doesn't replace human approval. |
 | "This could be solved with de-debug" | If you're in de-diagnose, de-debug's limits were already hit. |
 
 ### Red Flags
 
-- "If you find yourself sharing context between investigator and solution-designer directly, STOP." → Route through hypothesis-verifier.
-- "If you find yourself applying a fix without AC approval, STOP." → Present the diagnosis; wait for approval.
+- Sharing context between investigator and solution-designer directly → stop and route through hypothesis-verifier.
+- Applying a fix without AC approval → stop, present the diagnosis, and wait for approval.
 
 ## Integration
 

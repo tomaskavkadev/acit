@@ -5,7 +5,6 @@ description: >
   or analytical workflows, build visualizations, or produce insight reports. Also use
   when the user says "analyze this data", "what does the data show", or "build me
   a dashboard". Triggers on /acit:an-analyze <question>.
-disable-model-invocation: true
 argument-hint: "<question>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -140,10 +139,10 @@ If the AC requests refinements, loop back to the relevant phase (typically Phase
 - **Causal language discipline** — use "correlates with" for observational findings, reserve "causes" for controlled experiments only
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER present conclusions without showing the query/methodology.**
-2. **NEVER skip AC approval of acceptance criteria.**
+1. Show the query or methodology alongside every conclusion, because conclusions without it can't be checked or reproduced.
+2. Get AC approval of the acceptance criteria before analysing, because they define what counts as an answered question.
 
 ### Rationalization Table
 
@@ -155,8 +154,8 @@ If the AC requests refinements, loop back to the relevant phase (typically Phase
 
 ### Red Flags
 
-- "If you find yourself presenting numbers without citing data sources, STOP." → Every metric needs a source.
-- "If you find yourself skipping the acceptance criteria phase, STOP." → AC defines what 'answered' means.
+- "If you find yourself presenting numbers without citing data sources, stop." → Every metric needs a source.
+- "If you find yourself skipping the acceptance criteria phase, stop." → AC defines what 'answered' means.
 
 
 ## Integration

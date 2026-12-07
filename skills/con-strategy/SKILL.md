@@ -5,7 +5,6 @@ description: >
   definition, editorial workflow, or content model design. Also use when the user says
   "define our content strategy", "audit existing content", or "create a style guide".
   Triggers on /acit:con-strategy <brand-or-product>.
-disable-model-invocation: true
 argument-hint: "<brand-or-product>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -123,13 +122,14 @@ Present complete governance framework to AC:
 3. **Audit before strategy** — if content exists, audit it before designing the system
 4. **Concrete examples** — every voice/tone guideline must include do/don't examples
 5. **No design decisions** — defer all visual/layout decisions to `ux-design` or `ds-system`
+6. **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER assume the brand voice.** Even if the brand "feels" casual, get explicit AC approval on voice attributes.
-2. **NEVER skip the content model** even for simple blogs. Every content system has types and relationships.
+1. **Get explicit AC approval on voice attributes instead of assuming the brand voice**, because even a brand that "feels" casual is read differently by each writer.
+2. **Define the content model, even for simple blogs**, because every content system has types and relationships.
 
 ### Rationalization Table
 
@@ -141,8 +141,8 @@ Present complete governance framework to AC:
 
 ### Red Flags
 
-- "If you find yourself writing content instead of defining the system, STOP." → Redirect to `mk-content` or `con-copy`.
-- "If you find yourself making visual design decisions, STOP." → Defer to `ux-design` or `ds-system`.
+- Writing content instead of defining the system → redirect to `mk-content` or `con-copy`.
+- Making visual design decisions → defer to `ux-design` or `ds-system`.
 
 ## Integration
 

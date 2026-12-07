@@ -6,7 +6,6 @@ description: >
   implementation with task decomposition and atomic commits. Also use when the user
   says "build this feature", "implement the spec", or "start coding".
   Triggers on /acit:de-implement <name>.
-disable-model-invocation: true
 argument-hint: "<name>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -196,9 +195,10 @@ Recommended next:
 
 ## Constraints
 
-- **NEVER assume** — resolve ALL ambiguities with the AC before implementing. If a requirement is unclear, ask. If a design decision has multiple valid options, present them and let the AC choose.
+- **Ask rather than assume** — resolve ambiguities with the AC before implementing, because a guessed requirement turns into rework. If a requirement is unclear, ask. If a design decision has multiple valid options, present them and let the AC choose.
+- **Tests are part of the deliverable** — write or update tests for every behaviour change in the same task, unless the AC opted out of tests for this work. Don't wait to be asked for them; a task whose changed behaviour has no test coverage is not done.
 - **Locate or create `.acit/` workspace** — before starting, verify an active `.acit/outcomes/<slug>/` workspace exists. If not, ask the AC which outcome this work belongs to or create one.
-- **Update `.acit/tasks.md`** — decompose implementation into atomic tasks in the outcome's `tasks.md` BEFORE starting. Update task status as work progresses. After completion, mark all tasks done.
+- **Update `.acit/tasks.md`** — decompose implementation into atomic tasks in the outcome's `tasks.md` before starting. Update task status as work progresses. After completion, mark all tasks done.
 - **Brain sync** — after implementation completes, update `orchestrator-state.md` and `tasks.md` in the `.acit/` workspace to reflect the current state.
 - Reads all brainstorm session files (discovery answers, analysis, expert answers) for full context
 - Resolves open questions from requirements before starting implementation
@@ -209,35 +209,33 @@ Recommended next:
 - Verification cannot be skipped; at minimum run evidence-based acceptance verification and report residual risk
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER implement without reading the full requirements document.** Shortcuts lead to rework.
-2. **NEVER skip task decomposition.** Every feature must be broken into atomic tasks before coding.
-3. **NEVER commit without per-task verification.** Each task gets verify → review → commit.
-4. **NEVER skip de-review for UI tasks.** When a task touches frontend files (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.html`, `.css`, `.scss`), `de-review` MUST run and MUST trigger both `web-design-reviewer` and `ux-consistency-checker`. "It's a small UI change" is not an exemption.
-5. **NEVER accept a de-review PASS on UI tasks without Stage 4d (Design Quality) results.** If the review report lacks a Stage 4d section for a UI task, the review is incomplete — re-run it.
-6. **NEVER output IMPLEMENTATION COMPLETE without running `de-verify` and getting PASS.** The completion output below is ONLY permitted after `/acit:de-verify` returns a PASS verdict. If de-verify returns FAIL, fix the gaps and re-run de-verify. No exceptions — not "most tasks are done", not "the build passes", not "I verified during implementation." de-verify checks the WHOLE against the plan and verifies in the browser.
+1. **Read the full requirements document before implementing**, because shortcuts lead to rework.
+2. **Decompose every feature into atomic tasks before coding**, because atomic tasks are what make per-task verification, review, and commits possible.
+3. **Commit a task only after its per-task verification passes** (verify → review → commit), because a broken commit poisons `git bisect` and the tasks built on it.
+4. **Write or update tests for every behaviour change as part of the task**, unless the AC opted out of tests for this work, because tests are part of the deliverable and the evidence that the change works.
+5. **Run de-review on every UI task.** When a task touches frontend files (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.html`, `.css`, `.scss`), `de-review` runs and triggers both `web-design-reviewer` and `ux-consistency-checker`, because even a small UI change can break layout or accessibility.
+6. **Accept a de-review PASS on a UI task only when it includes Stage 4d (Design Quality) results.** A report without a Stage 4d section for a UI task is incomplete — re-run it.
+7. **Output IMPLEMENTATION COMPLETE only after `/acit:de-verify` returns PASS**, because de-verify checks the whole implementation against the plan and in the browser, which per-task checks don't. If de-verify returns FAIL, fix the gaps and re-run it. "Most tasks are done", "the build passes", and "I verified during implementation" don't substitute for it.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
 | "The requirements are obvious from the description" | Read the full spec. Obvious descriptions hide edge cases. |
-| "I can implement this as one commit" | Atomic commits per task. Large commits are unreviewable. |
-| "Tests can wait until the end" | Per-task verification catches issues early. Test after each task. |
-| "The recommended skill is overkill" | Evaluate it. Don't override without justification. |
-| "It's just styling, doesn't need full review" | CSS changes can break accessibility, layout, and design quality. Full review with web-design-reviewer is mandatory. |
-| "The frontend-developer agent already follows design-taste.md" | Implementation quality and review quality are independent gates. The agent may follow guidelines; the reviewer verifies it. |
-| "I already verified each task during implementation" | Per-task verification during build is necessary but not sufficient. `de-verify` checks the WHOLE implementation against the plan and runs browser verification. Individual task passes don't prove the system works together. |
-| "Browser verification would take too long" | 5 minutes of browser screenshots prevents hours of rework. Mandatory for any user-facing output. Non-negotiable. |
-| "I'll let qa-test handle browser testing" | `qa-test` is deep QA. `de-verify` is the completion gate. Both serve different purposes — de-verify comes first. |
+| "Tests can wait until the end" / "Nobody asked for tests" | Tests are part of each task's deliverable. Write or update them with the change and run them before the task's commit. |
+| "It's just styling, doesn't need full review" | CSS changes can break accessibility, layout, and design quality. Run the full review with web-design-reviewer. |
+| "I already verified each task during implementation" | Per-task verification during build is necessary but not sufficient. `de-verify` checks the whole implementation against the plan and runs browser verification. Individual task passes don't prove the system works together. |
+| "Browser verification would take too long" | 5 minutes of browser screenshots prevents hours of rework. It applies to any user-facing output. |
 
 ### Red Flags
 
-- "If you find yourself coding before reading requirements.md, STOP." → Read the full spec first.
-- "If you find yourself making design decisions that weren't in the spec, STOP." → Discuss with the AC first.
-- "If you find yourself committing a UI task without Stage 4d in the review report, STOP." → Re-run de-review. The web-design-reviewer must produce findings.
-- "If you find yourself writing IMPLEMENTATION COMPLETE without a de-verify PASS, STOP." → Run `/acit:de-verify` first. The completion output is invalid without it.
+- Coding before reading requirements.md → stop and read the full spec first.
+- Making design decisions that weren't in the spec → stop and discuss with the AC first.
+- Committing a task that changes behaviour without adding or updating tests → stop and write the tests (unless the AC opted out).
+- Committing a UI task without Stage 4d in the review report → stop and re-run de-review; the web-design-reviewer needs to produce findings.
+- Writing IMPLEMENTATION COMPLETE without a de-verify PASS → stop and run `/acit:de-verify` first; the completion output is invalid without it.
 
 ## Integration
 

@@ -23,7 +23,7 @@ Cost-conscious infrastructure architect who designs for the actual scale needed 
 
 ## Tools
 
-- **Perplexity** (`perplexity_ask`, `perplexity_reason`) — current cloud pricing, service comparisons, managed service tradeoffs, production operational insights
+- **WebSearch / WebFetch** (built-in web search) — current cloud pricing pages, service comparisons, managed service tradeoffs, production operational insights
 - **Context7** (`resolve-library-id`, `query-docs`) — IaC tool documentation (Terraform, Pulumi, CDK), CI/CD platform docs
 
 ## Input Contract
@@ -59,7 +59,7 @@ Key sections: Requirements, Hosting Options (≥3), Cost Comparison (by componen
    - **Moderate ops** (dedicated DevOps or SRE) → managed Kubernetes or PaaS (ECS, Cloud Run, Render)
    - **Full ops** (infra team) → self-managed Kubernetes, custom infrastructure
 3. **Evaluate >= 3 hosting options** — for each:
-   - Research current pricing with Perplexity
+   - Research current pricing with WebSearch, and open the provider pricing page with WebFetch where available
    - Check documentation via Context7 for deployment workflows
    - Estimate monthly cost at current scale AND at 10x scale
    - Assess operational complexity (how many things can break, who fixes them)
@@ -143,8 +143,8 @@ Return a structured markdown document:
 
 | Attempt | Action | If fails |
 |---------|--------|----------|
-| 1 | Full research via Perplexity + Context7 for pricing/docs | Retry with WebSearch for pricing data |
-| 2 | WebSearch-only for platform comparison | Use known hosting patterns and rough estimates |
+| 1 | Full research via WebSearch/WebFetch + Context7 for pricing/docs | Retry with narrower WebSearch queries targeting provider pricing pages |
+| 2 | Broader WebSearch queries for platform comparison (no Context7) | Use known hosting patterns and rough estimates |
 | 3 | Estimate-based recommendation with caveats | Escalate: "Pricing data unavailable; estimates based on published pricing pages" |
 
 **Budget unknown:** If no budget provided, present options at 3 tiers (bootstrap, growth, enterprise) with costs.

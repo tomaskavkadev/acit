@@ -5,7 +5,6 @@ description: >
   project status at a glance, or wants to check blockers and progress percentages.
   Also use when the user says "what's going on", "show me the dashboard", or
   "list my projects". Triggers on /acit:status.
-disable-model-invocation: true
 allowed-tools: Read, Grep, Glob
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -15,6 +14,7 @@ metadata:
   acit-side-effects: none
 effort: low
 context: fork
+agent: Explore
 ---
 
 # status — Outcome Dashboard
@@ -194,23 +194,23 @@ To determine last checkpoint date, search for the most recent checkpoint report 
 - **Fast** — no heavy analysis; just read, compute percentages, and render.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER modify any files.** Status is strictly read-only — no exceptions.
-2. **NEVER report from memory.** Always re-read `.acit/outcomes/` files for every invocation.
+1. **Don't modify any files.** Status is read-only, because the AC runs it to inspect state without side effects; suggest the skill that would make a change instead.
+2. **Report from the files, not from memory.** Read `.acit/outcomes/` on every invocation, because files may have changed since earlier in the session.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
-| "I already know the project status from earlier" | Files may have changed. Always re-read. |
+| "I already know the project status from earlier" | Files may have changed. Read them again for this report. |
 | "The user wants me to fix the blocker I found" | Status reports; it does not fix. Suggest the appropriate skill instead. |
-| "No outcomes exist, so I'll create a helpful one" | Report that no outcomes exist. Never create files. |
+| "No outcomes exist, so I'll create a helpful one" | Report that no outcomes exist and suggest `/acit:run`; status creates no files. |
 
 ### Red Flags
 
-- "If you find yourself about to write to any .acit/ file, STOP." → Status is read-only. No exceptions.
-- "If you find yourself computing metrics beyond what's in the files, STOP." → Report what exists; don't synthesize.
+- About to write to an `.acit/` file → stop; status is read-only.
+- Computing metrics beyond what's in the files → report what exists instead of synthesizing new numbers.
 
 ## Integration
 

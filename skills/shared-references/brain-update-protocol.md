@@ -4,7 +4,7 @@
 
 The Company Brain is a living document. Skills that produce strategic insights — user research findings, competitive analysis, design system decisions, positioning changes — may surface information that should update the Company Brain. This protocol defines when and how to propose those updates.
 
-**Key principle:** NEVER write to Company Brain files without AC approval. Always propose, never auto-update.
+**Key principle:** Write to Company Brain files only after AC approval, because the brain is the AC's statement of strategy and every skill reads it. Propose changes; don't auto-update.
 
 ---
 
@@ -86,7 +86,7 @@ Approve all, pick specific ones, revise, or dismiss?
 
 ## Rules
 
-1. **NEVER auto-update.** Every brain change requires explicit AC approval.
+1. **No auto-updates.** Every brain change requires explicit AC approval.
 2. **Show current vs. proposed.** The AC must see what exists before deciding what changes.
 3. **AC can dismiss.** Not every finding needs to update the brain. "Dismiss" is a valid response — log it and move on.
 4. **Scope matters.** If the finding applies only to this outcome (not company-wide), propose a Product Context update instead of a Company Brain update. See [product-context-schema.md](product-context-schema.md).

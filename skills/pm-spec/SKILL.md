@@ -5,7 +5,6 @@ description: >
   acceptance criteria, and release readiness inputs. Also use when the user says
   "spec this feature", "write the requirements", or "what exactly are we building".
   Triggers on /acit:pm-spec <feature>.
-disable-model-invocation: true
 argument-hint: "<feature>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -240,27 +239,29 @@ The completion summary in Phase 7 must always include concrete downstream recomm
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER write specs without consuming the discovery brief first (if it exists).**
-2. **NEVER finalize scope without AC approval.**
+1. Read the discovery brief (if it exists) before writing the spec, because it carries the problem framing and constraints the spec builds on.
+2. Finalize scope only after AC approval, because scope is the AC's decision.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
 | "I can spec from the description alone" | Consume discovery brief and requirements first. |
-| "Scope is clear, skip AC review" | AC must approve scope. Always. |
+| "Scope is clear, skip AC review" | The AC approves scope, even when it looks clear. |
 
 ### Red Flags
 
-- "If you find yourself writing specs without inputs, STOP." → Consume upstream artifacts first.
-- "If you find yourself finalizing scope without AC, STOP." → AC decides scope.
+- "If you find yourself writing specs without inputs, stop." → Consume upstream artifacts first.
+- "If you find yourself finalizing scope without AC, stop." → AC decides scope.
 
 
 ## Output File
 
 See [references/output-format.md](references/output-format.md) for the spec output file structure.
+
+Keep the spec as long as the reader needs to act on it and no longer: leave out filler sections and don't repeat summaries across sections.
 
 ## References
 

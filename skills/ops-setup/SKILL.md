@@ -5,7 +5,6 @@ description: >
   or monitoring configuration. Also use when the user says "set up deployment",
   "configure CI/CD", or "containerize this".
   Triggers on /acit:ops-setup <project>.
-disable-model-invocation: true
 argument-hint: "<project>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -136,22 +135,22 @@ Walk through each deliverable with the AC:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER generate infrastructure config without reading architecture decisions first.**
-2. **NEVER skip AC approval of acceptance criteria.**
+1. **Read the architecture decisions before generating infrastructure config**, because the ADRs fix the platform, runtime, and scaling choices the config has to match.
+2. **Get AC approval of the acceptance criteria before generating anything**, because config built against unapproved criteria usually has to be redone.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
 | "Standard Docker setup works" | Read ADRs first. Architecture drives infrastructure choices. |
-| "CI/CD is straightforward" | Always verify against project requirements. |
+| "CI/CD is straightforward" | Check the pipeline against the project requirements. |
 
 ### Red Flags
 
-- "If you find yourself generating config without reading ADRs, STOP." → Architecture first.
-- "If you find yourself skipping AC criteria approval, STOP." → AC approves before generation.
+- "If you find yourself generating config without reading ADRs, stop." → Architecture first.
+- "If you find yourself skipping AC criteria approval, stop." → AC approves before generation.
 
 
 ## Integration

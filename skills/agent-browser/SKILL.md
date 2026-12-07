@@ -147,7 +147,7 @@ Usage:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
 1. **NEVER use for tasks that don't require a real browser.** API calls don't need browser automation.
 2. **NEVER leave browser sessions running after task completion.** Clean up resources.
@@ -161,8 +161,8 @@ Usage:
 
 ### Red Flags
 
-- "If you find yourself opening a browser for an API call, STOP." → Use HTTP tools instead.
-- "If you find yourself leaving sessions open, STOP." → Clean up resources.
+- "If you find yourself opening a browser for an API call, stop." → Use HTTP tools instead.
+- "If you find yourself leaving sessions open, stop." → Clean up resources.
 
 ## Integration
 

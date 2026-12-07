@@ -5,7 +5,6 @@ description: >
   content migration planning, or structured content governance setup. Also use when
   the user says "set up the CMS", "design content types", or "plan the content
   migration". Triggers on /acit:cms-config <cms-or-project>.
-disable-model-invocation: true
 argument-hint: "<cms-or-project>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -134,10 +133,10 @@ Present to AC:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER configure CMS without a content model** — design the model first.
-2. **NEVER migrate content without a rollback strategy** — data loss is irreversible.
+1. **Design and approve the content model before configuring the CMS**, because configuration built without a model has to be reworked once the model exists.
+2. **Document a rollback strategy before migrating content**, because data lost in a migration is often unrecoverable.
 
 ### Rationalization Table
 
@@ -149,8 +148,8 @@ Present to AC:
 
 ### Red Flags
 
-- "If you find yourself writing implementation code instead of configuration specs, STOP." --> This skill designs; `de-implement` codes.
-- "If you find yourself starting migration without a rollback plan, STOP." --> Document rollback before any data moves.
+- "If you find yourself writing implementation code instead of configuration specs, stop." --> This skill designs; `de-implement` codes.
+- "If you find yourself starting migration without a rollback plan, stop." --> Document rollback before any data moves.
 
 ## Integration
 

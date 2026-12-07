@@ -5,7 +5,6 @@ description: >
   strategic change is needed. Also use when the user says "should we pivot",
   "this isn't working", or "evaluate our options".
   Triggers on /acit:bp-pivot <outcome>.
-disable-model-invocation: true
 argument-hint: "<outcome>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -33,12 +32,13 @@ Evaluates whether your current strategy needs a fundamental change in direction.
 - **Max 5 candidates** — Phase 3 filters to the most relevant options to keep evaluation manageable
 - **Pivot accounting required** — Every recommendation must include measurable criteria to evaluate whether the pivot is working
 - **Persevere option always present** — The analysis must always include "persevere with adjustments" as a baseline option
+- **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER recommend a pivot without data. Gut feelings aren't pivot criteria.**
-2. **NEVER skip the persevere vs pivot decision matrix.**
+1. **Base any pivot recommendation on data**, because gut feelings aren't pivot criteria.
+2. **Run the persevere vs pivot decision matrix**, because it makes the trade-off explicit for the AC.
 
 ### Rationalization Table
 
@@ -50,8 +50,8 @@ Evaluates whether your current strategy needs a fundamental change in direction.
 
 ### Red Flags
 
-- "If you find yourself recommending a pivot without data analysis, STOP." → Analyze first.
-- "If you find yourself skipping the decision matrix, STOP." → Structure the decision.
+- Recommending a pivot without data analysis → analyze first.
+- Skipping the decision matrix → structure the decision with it.
 
 
 ## Integration
@@ -237,7 +237,7 @@ If reducing risk of failure: [recommendation + rationale]
 If maximizing learning: [recommendation + rationale]
 ```
 
-Use this format ONLY when evidence genuinely supports multiple valid pivots. If one candidate clearly leads, state it directly.
+Use this format only when evidence genuinely supports multiple valid pivots. If one candidate clearly leads, state it directly.
 
 </pivot_assessment>
 

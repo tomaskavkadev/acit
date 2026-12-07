@@ -5,7 +5,6 @@ description: >
   compared against acceptance-criteria targets, or needs a status report for
   leadership. Also use when the user asks "how are we doing", "where do we
   stand", or "show me a progress report". Triggers on /acit:checkpoint [outcome-name].
-disable-model-invocation: true
 argument-hint: "[outcome-name]"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -109,24 +108,24 @@ Use this format ONLY when evidence supports divergent valid paths. If one clear 
 - **Report freshness** -- all data in the report must be from the current run; never cache or reuse prior checkpoint data
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER fabricate metrics.** If data is missing, report "UNKNOWN" — never estimate or use user guesses as measured values.
-2. **NEVER skip the metric-evaluator agent.** Every checkpoint must have measured values vs targets, even if partial.
+1. **Report only measured metrics.** If data is missing, report "UNKNOWN" rather than an estimate or a user guess, because leadership decisions rest on these numbers.
+2. **Run the metric-evaluator agent on every checkpoint,** because each checkpoint needs measured values against targets, even if partial.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
-| "I can summarize from memory" | Always re-read .acit/ files. Memory drifts; files are source of truth. |
+| "I can summarize from memory" | Read the .acit/ files for each checkpoint. Memory drifts; files are the source of truth. |
 | "Metrics haven't changed since last time" | Measure anyway. Staleness itself is a finding worth reporting. |
 | "Only one outcome, so a simple summary is fine" | Same structure regardless of count. Consistency enables comparison over time. |
 | "The AC just wants a quick update" | Quick ≠ shallow. Use the full report structure; it's already designed to be scannable. |
 
 ### Red Flags
 
-- "If you find yourself writing metric values without reading the actual data files, STOP." → Read the source files. Report what's there, not what you remember.
-- "If you find yourself skipping the progress-aggregator agent to save time, STOP." → The agent exists to prevent blind spots in domain coverage.
+- Writing metric values without reading the data files → read the source files and report what's there, not what you remember.
+- Skipping the progress-aggregator agent to save time → run it; it exists to prevent blind spots in domain coverage.
 
 ## Error Recovery
 

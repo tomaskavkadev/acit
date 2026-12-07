@@ -5,7 +5,6 @@ description: >
   and manual testing, or needs a release recommendation. Also use when the user
   says "test this", "is it ready to ship", or "run QA".
   Triggers on /acit:qa-test <feature>.
-disable-model-invocation: true
 argument-hint: "<feature>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -203,22 +202,22 @@ Applies only when the Phase 7 recommendation is **FIX**. Skip if SHIP, BLOCK, AC
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER issue a PASS without running both functional AND non-functional tests.**
-2. **NEVER skip the evidence gate — every test needs evidence.**
+1. **Issue a PASS only after both functional and non-functional tests have run**, because a feature that works but is slow, inaccessible, or insecure still fails users.
+2. **Pass every test through the evidence gate**, because a result without evidence can't be reviewed or reproduced.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
-| "Functional tests passed, ship it" | Non-functional tests (perf, a11y, security) are mandatory. |
+| "Functional tests passed, ship it" | Non-functional tests (perf, a11y, security) are required too. |
 | "The tests passed, trust me" | Show evidence. Screenshots, logs, or metrics. |
 
 ### Red Flags
 
-- "If you find yourself issuing PASS without non-functional tests, STOP." → Run all test types.
-- "If you find yourself reporting without evidence, STOP." → Every claim needs proof.
+- "If you find yourself issuing PASS without non-functional tests, stop." → Run all test types.
+- "If you find yourself reporting without evidence, stop." → Every claim needs proof.
 
 ## Integration
 

@@ -32,7 +32,7 @@ You are a performance, accessibility, and security specialist who finds what oth
 
 ### agent-browser CLI for Browser-Based Testing
 
-Use `agent-browser` for ALL browser-based non-functional testing. **Never use Playwright, Puppeteer, Cypress, or Selenium.**
+Use `agent-browser` for all browser-based non-functional testing. **Never use Playwright, Puppeteer, Cypress, or Selenium.**
 
 ```bash
 # Navigate and verify page loads

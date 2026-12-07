@@ -97,7 +97,7 @@ Match the request against signal keywords. If no archetype is clear, use **Gener
 
 Each archetype defines mandatory discovery dimensions — not fixed wording, but topics that must be covered. Skills generate their own questions targeting these dimensions.
 
-**Minimum coverage rule:** All dimensions marked in the archetype's table must be addressed — either answered by the AC's request, asked during disambiguation, or explicitly waived by the AC with impact noted. Asking 3-4 shallow questions when the archetype has 7 dimensions does NOT satisfy the contract. Before presenting the execution plan, verify every dimension has a resolution (answered, asked, or waived). If a dimension was not covered, go back and ask — do not proceed to planning.
+**Minimum coverage rule:** All dimensions marked in the archetype's table must be addressed — either answered by the AC's request, asked during disambiguation, or explicitly waived by the AC with impact noted. Asking 3-4 shallow questions when the archetype has 7 dimensions does not satisfy the contract. Before presenting the execution plan, verify every dimension has a resolution (answered, asked, or waived). If a dimension was not covered, go back and ask — do not proceed to planning.
 
 ### Website / Frontend
 
@@ -202,7 +202,7 @@ COHERENCE CHECK: PASS | FAIL (N conflicts)
 
 ### Rules
 
-- **NEVER proceed to planning with unresolved conflicts.** A coherent but incomplete picture is better than a complete but contradictory one.
+- **Resolve conflicts before planning.** A coherent but incomplete picture is better than a complete but contradictory one, because a plan built on contradictory answers fails in execution.
 - **Surface conflicts explicitly.** Do not try to "resolve" contradictions by choosing one answer over another. Present the conflict and let the AC decide.
 - **Check against Company Brain.** If Company Brain exists, every request must be checked against personas (does the target audience match?), priorities (does this support a current priority?), and red-lines (does anything violate a constraint?). Mismatches are not automatic blockers, but they must be surfaced.
 - **Re-run after AC resolves conflicts.** If the AC changes an answer to resolve a conflict, re-check all pairs involving the changed answer.

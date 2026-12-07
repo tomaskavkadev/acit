@@ -5,7 +5,6 @@ description: >
   milestone tracking. Also use when the user says "plan the sprint", "what's the
   RAID log", or "show milestone progress".
   Triggers on /acit:pm-manage <outcome-or-sprint>.
-disable-model-invocation: true
 argument-hint: "<outcome-or-sprint>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -113,10 +112,10 @@ Present to AC:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip sprint planning** even if "we know what needs to be done." Planning surfaces conflicts.
-2. **NEVER report status without reading actual task data.** Optimistic status reports hide real problems.
+1. Run sprint planning even if "we know what needs to be done", because planning surfaces conflicts and overcommitment.
+2. Read the actual task data before reporting status, because optimistic status reports hide real problems.
 
 ### Rationalization Table
 
@@ -128,8 +127,8 @@ Present to AC:
 
 ### Red Flags
 
-- "If you find yourself reporting 'on track' without checking task data, STOP." → Read the actual state.
-- "If you find yourself skipping RAID updates, STOP." → Risks don't disappear because you don't log them.
+- "If you find yourself reporting 'on track' without checking task data, stop." → Read the actual state.
+- "If you find yourself skipping RAID updates, stop." → Risks don't disappear because you don't log them.
 
 ## Integration
 

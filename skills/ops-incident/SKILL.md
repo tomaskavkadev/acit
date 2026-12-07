@@ -5,7 +5,6 @@ description: >
   facilitation and runbook updates. Also use when the user says "the site is down",
   "we have an incident", or "run a postmortem".
   Triggers on /acit:ops-incident <incident-description>.
-disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash, WebFetch
 argument-hint: "<incident-description>"
 license: MIT
@@ -169,7 +168,7 @@ Generate a blameless postmortem document:
 - <positive observations>
 
 ### What Went Wrong
-- <process/system failures — NEVER individual blame>
+- <process/system failures — no individual blame>
 
 ### Action Items
 | ID | Action | Owner | Priority | Due Date |
@@ -213,10 +212,10 @@ Update relevant runbooks with lessons learned:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip severity classification — even for "minor" issues. Every incident gets a SEV rating.**
-2. **NEVER assign blame to individuals in postmortems — focus on system/process failures.**
+1. **Classify severity for every incident, including "minor" ones**, because the SEV rating drives escalation, response time, and postmortem depth.
+2. **Attribute postmortem findings to system and process failures, not individuals**, because blame makes people hide information and leaves the underlying gap unfixed.
 
 ### Rationalization Table
 
@@ -228,9 +227,9 @@ Update relevant runbooks with lessons learned:
 
 ### Red Flags
 
-- "If you find yourself blaming an individual, STOP." -> Reframe as a system/process failure.
-- "If you find yourself skipping the postmortem for a 'minor' incident, STOP." -> Every incident gets a postmortem.
-- "If you find yourself deploying a fix without AC approval, STOP." -> AC gates all remediation actions.
+- "If you find yourself blaming an individual, stop." -> Reframe as a system/process failure.
+- "If you find yourself skipping the postmortem for a 'minor' incident, stop." -> Every incident gets a postmortem.
+- "If you find yourself deploying a fix without AC approval, stop." -> AC gates all remediation actions.
 
 
 ## Integration

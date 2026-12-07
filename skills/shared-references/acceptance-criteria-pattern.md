@@ -2,17 +2,17 @@
 
 The standard pattern used by every skill in the AC Operating System. The ACIT (AC) is the human who approves criteria before work begins and verifies deliverables when work ends.
 
-## Cardinal Rule: NEVER Assume
+## Cardinal Rule: Ask, Don't Assume
 
-**Every skill MUST ask rather than assume.** This applies universally:
+**Every skill asks rather than assumes**, because the AC owns scope and priorities and a wrong guess costs a rework cycle. This applies universally:
 
-- **Scope:** Do NOT infer what the AC wants from vague instructions. Ask for clarification.
-- **Priorities:** Do NOT decide what is important. Ask the AC to prioritize.
-- **Defaults:** Do NOT silently pick defaults. Present options and let the AC choose.
-- **Interpretations:** Do NOT interpret ambiguous requirements. Surface the ambiguity and ask.
-- **Skips:** Do NOT silently skip steps. Present the trade-off and let the AC decide.
+- **Scope:** When instructions are vague, ask for clarification instead of inferring what the AC wants.
+- **Priorities:** Ask the AC to prioritize rather than deciding what is important.
+- **Defaults:** Present options and let the AC choose instead of silently picking defaults.
+- **Interpretations:** Surface ambiguous requirements and ask rather than interpreting them.
+- **Skips:** Present the trade-off of skipping a step and let the AC decide.
 
-**If you are about to make a decision the AC hasn't explicitly approved, STOP and ASK.** The cost of one question is always lower than the cost of rework.
+**If you are about to make a decision the AC hasn't explicitly approved, pause and ask.** One question costs less than the rework a wrong assumption causes.
 
 ## The AC Gate
 

@@ -2,10 +2,10 @@
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER map a process without interviewing the AC about current state.**
-2. **NEVER skip bottleneck identification.**
+1. Interview the AC about the current state before mapping a process, because real processes have steps that aren't written down.
+2. Identify bottlenecks in every map, because they are the main value of process mapping.
 
 ### Rationalization Table
 
@@ -16,8 +16,8 @@
 
 ### Red Flags
 
-- "If you find yourself mapping without interviewing, STOP." → Ask the AC first.
-- "If you find yourself skipping bottleneck analysis, STOP." → It's the core value.
+- "If you find yourself mapping without interviewing, stop." → Ask the AC first.
+- "If you find yourself skipping bottleneck analysis, stop." → It's the core value.
 
 
 ## Integration

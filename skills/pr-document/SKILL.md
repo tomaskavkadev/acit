@@ -5,7 +5,6 @@ description: >
   tutorials, or knowledge base articles. Also use when the user says "write docs",
   "document this process", or "create a runbook".
   Triggers on /acit:pr-document <subject>.
-disable-model-invocation: true
 argument-hint: "<subject>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -117,6 +116,8 @@ Draft the document using the appropriate template from the standards reference. 
 - **Keep sections focused** — one concept per section, use cross-references for related topics
 - **Documentation-as-code** — write docs alongside source, use version control, enable automated generation where possible
 
+Keep the document as long as the reader needs to act on it and no longer: leave out filler sections and don't repeat summaries across sections.
+
 ### Phase 5: Review
 
 Present the complete draft to the AC:
@@ -148,10 +149,10 @@ Documentation is written to the location agreed upon in Phase 2. Common location
 - **Documentation-as-code** — docs live alongside source and are version-controlled
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER write documentation without gathering information from the source first.**
-2. **NEVER skip the review phase.**
+1. Gather information from the source before writing documentation, because documentation written from memory drifts from reality.
+2. Run the review phase for every document, because the AC confirms accuracy before others rely on it.
 
 ### Rationalization Table
 
@@ -162,8 +163,8 @@ Documentation is written to the location agreed upon in Phase 2. Common location
 
 ### Red Flags
 
-- "If you find yourself writing without source information, STOP." → Gather first.
-- "If you find yourself skipping review, STOP." → AC approves all documentation.
+- "If you find yourself writing without source information, stop." → Gather first.
+- "If you find yourself skipping review, stop." → AC approves all documentation.
 
 
 ## Integration

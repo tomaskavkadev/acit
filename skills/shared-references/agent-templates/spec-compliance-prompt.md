@@ -17,7 +17,7 @@ Input Artifacts:
 | Acceptance Criteria | — | {{acceptance_criteria}} |
 
 Constraints:
-- Check EVERY acceptance criterion — no skipping
+- Check every acceptance criterion; an unchecked criterion reads as a pass downstream
 - Evidence required for each check (file path + line number)
 - Mark unclear criteria as "Needs Discussion"
 

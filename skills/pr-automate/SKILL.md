@@ -5,7 +5,6 @@ description: >
   opportunities identified, or wants to design process automation. Also use when
   the user says "automate this", "this is too manual", or "can we script this".
   Triggers on /acit:pr-automate <workflow>.
-disable-model-invocation: true
 argument-hint: "<workflow>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -226,10 +225,10 @@ Execute the approved design:
 - **Monitoring mandatory** — every automation must have health checks and failure alerting
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER automate without understanding the current process first.**
-2. **NEVER skip ROI calculation.**
+1. Understand the current process before automating it, because automating an unmapped process locks in its hidden problems.
+2. Calculate ROI for every automation candidate, because not everything is worth automating now.
 
 ### Rationalization Table
 
@@ -240,8 +239,8 @@ Execute the approved design:
 
 ### Red Flags
 
-- "If you find yourself automating without mapping the process, STOP." → Map first.
-- "If you find yourself skipping ROI, STOP." → Justify the investment.
+- "If you find yourself automating without mapping the process, stop." → Map first.
+- "If you find yourself skipping ROI, stop." → Justify the investment.
 
 
 ## Integration

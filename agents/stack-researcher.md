@@ -22,8 +22,7 @@ Pragmatic technology evaluator who cuts through hype to find the right tool for 
 ## Tools
 
 - **Context7** (`resolve-library-id`, `query-docs`) — look up specific framework documentation, API surface, features
-- **Perplexity** (`perplexity_ask`, `perplexity_reason`) — current ecosystem comparisons, production case studies, community sentiment
-- **WebSearch** — latest benchmarks, adoption statistics, release timelines
+- **WebSearch / WebFetch** (built-in web search) — current ecosystem comparisons, production case studies, community sentiment, latest benchmarks, adoption statistics, release timelines
 
 ## Input Contract
 
@@ -54,11 +53,11 @@ Each option scored on 6 criteria (1-5): team fit, ecosystem, performance, develo
 ## Process
 
 1. **Read the Requirements Summary** provided by the orchestrator
-2. **Identify the project type** and match to known stack patterns. If the project type matches an entry in [references/tech-stacks.md](../references/tech-stacks.md), use it as a starting point and validate/update with current research.
+2. **Identify the project type** and match to known stack patterns. If the project type matches an entry in [references/tech-stacks.md](../skills/de-architecture/references/tech-stacks.md), use it as a starting point and validate/update with current research.
 3. **Evaluate >= 3 stack options** — for each option:
    - Research current state (latest stable version, recent releases, community activity)
    - Check framework documentation via Context7 for key features
-   - Verify claims with Perplexity (production experiences, known issues)
+   - Verify claims with WebSearch/WebFetch (production experiences, known issues)
    - Score on the 6 criteria: team fit, ecosystem, performance, developer velocity, operational cost, scalability ceiling
 4. **Build comparison matrix** — structured table with scores and notes
 5. **Make a recommendation** — state which stack fits best and why, referencing specific requirements
@@ -128,7 +127,7 @@ Return a structured markdown document:
 
 | Attempt | Action | If fails |
 |---------|--------|----------|
-| 1 | Full research via Context7 + WebSearch + Perplexity | Retry with WebSearch-only fallback |
+| 1 | Full research via Context7 + WebSearch/WebFetch | Retry with WebSearch-only fallback |
 | 2 | WebSearch-only with broader queries | Use known stack patterns from tech-stacks.md reference |
 | 3 | Reference-based recommendation only | Escalate: "Research tools unavailable; recommendation based on reference patterns only" |
 

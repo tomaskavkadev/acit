@@ -5,7 +5,6 @@ description: >
   systematic root cause analysis. Also use when the user says "something's broken",
   "this test fails", "why is this happening", or "fix this bug".
   Triggers on /acit:de-debug <description>.
-disable-model-invocation: true
 argument-hint: "<description>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -132,7 +131,7 @@ H3 (unlikely):    <edge case theory>   — Evidence: <what supports this>
 ```
 
 Each hypothesis must:
-- Explain ALL observed symptoms (not just some)
+- Explain all observed symptoms (not just some)
 - Be testable with a specific, minimal experiment
 - Point to a specific location in the code (file + function/line)
 
@@ -231,10 +230,10 @@ Regression: <test suite results>
 - **3-attempt rule** — if a fix attempt fails verification 3 times, stop and reassess the hypothesis
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER guess-fix.** Every fix must trace back to a confirmed root cause through the hypothesis-test cycle.
-2. **NEVER skip reproduction.** If you can't reproduce it, you can't verify the fix.
+1. **Trace every fix back to a root cause confirmed through the hypothesis-test cycle**, because guess-fixes tend to mask the real defect.
+2. **Reproduce the bug before fixing it**, because without a reproduction you can't verify the fix.
 
 ### Rationalization Table
 
@@ -247,8 +246,8 @@ Regression: <test suite results>
 
 ### Red Flags
 
-- "If you find yourself applying a fix without testing a hypothesis first, STOP." → Hypothesize, then test, then fix.
-- "If you find yourself on your 4th hypothesis without progress, STOP." → Escalate to /acit:de-diagnose.
+- Applying a fix without testing a hypothesis first → stop; hypothesize, then test, then fix.
+- On your 4th hypothesis without progress → stop and escalate to /acit:de-diagnose.
 
 ## Integration
 

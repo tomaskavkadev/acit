@@ -118,7 +118,7 @@ Rank hypotheses by:
 ### Hypothesis Quality Checklist
 
 A good hypothesis:
-- Explains ALL observed symptoms, not just some
+- Explains all observed symptoms, not just some
 - Is testable with a specific, small experiment
 - Points to a specific code location
 - Predicts what the experiment result will be if the hypothesis is correct
@@ -149,7 +149,7 @@ When you need more information than the existing logs provide:
 1. Use a distinctive prefix (e.g., `[DEBUG-ISSUE]`) so logs are easy to find and remove
 2. Log actual values, not just "reached here" messages
 3. Include context: function name, key variable values, timestamps
-4. Remove ALL debug logging before committing the fix
+4. Remove all debug logging before committing the fix
 5. If the logging reveals a permanent observability gap, create a separate task for proper instrumentation
 
 ### Log Analysis

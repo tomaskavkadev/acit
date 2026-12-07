@@ -264,7 +264,7 @@ Feature: User Authentication (orchestrator-state.md)
 
 ## Brain Sync Protocol
 
-`.acit/` files are the project's persistent brain. They MUST always reflect current reality. This section defines when and how to keep them synchronized.
+`.acit/` files are the project's persistent brain. They reflect current reality, because resume, status, and the Stop hook read them instead of the conversation. This section defines when and how to keep them synchronized.
 
 ### What Constitutes "Brain"
 
@@ -531,7 +531,7 @@ If a session hits context limits mid-skill:
 
 ### Scope Drift on Retry
 
-When a skill or task is retried after failure, the retry MUST maintain the original scope unless
+When a skill or task is retried after failure, the retry keeps the original scope unless
 the AC explicitly approves a change. Before starting the retry, compare its deliverables against
 the original. If any items are missing, surface this to the AC: "Original scope included [X].
 Proposed retry does not include [X]. Approve reduced scope or retry with full scope?"
@@ -554,7 +554,7 @@ If the AC requests jumping ahead (e.g., "skip to build"):
 6. **Mark** all skipped skills and gates in the state file
 7. **Proceed** to the requested stage
 
-Do NOT tell the AC that "skipped stages can be revisited later" as a false safety net. Skipping a stage has real consequences — present them honestly.
+Don't tell the AC that "skipped stages can be revisited later" as a false safety net. Skipping a stage has real consequences — present them honestly.
 
 ### Minimum Requirements Per Stage
 

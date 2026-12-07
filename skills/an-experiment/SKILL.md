@@ -5,7 +5,6 @@ description: >
   or wants to validate a product hypothesis with statistical rigor. Also use when
   the user says "let's test this", "set up an A/B test", or "validate this hypothesis".
   Triggers on /acit:an-experiment <hypothesis>.
-disable-model-invocation: true
 argument-hint: "<hypothesis>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -197,10 +196,10 @@ The skill produces a structured experiment plan document containing:
 - **Framework commitment** — choose Bayesian or frequentist before data collection; do not switch post-hoc
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip sample size calculation — underpowered experiments waste resources.**
-2. **NEVER define success metrics after seeing results.**
+1. Calculate the sample size before launch, because underpowered experiments waste traffic and time without producing a reliable result.
+2. Define success metrics before seeing results, because metrics chosen afterwards turn the experiment into post-hoc rationalization.
 
 ### Rationalization Table
 
@@ -212,8 +211,8 @@ The skill produces a structured experiment plan document containing:
 
 ### Red Flags
 
-- "If you find yourself defining guardrails after the experiment runs, STOP." → Guardrails are set before.
-- "If you find yourself skipping the duration estimation, STOP." → Experiments need time bounds.
+- "If you find yourself defining guardrails after the experiment runs, stop." → Guardrails are set before.
+- "If you find yourself skipping the duration estimation, stop." → Experiments need time bounds.
 
 
 ## Integration

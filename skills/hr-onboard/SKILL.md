@@ -5,7 +5,6 @@ description: >
   assignments, or new hire knowledge mapping. Also use when the user says
   "onboard a new hire", "create a 30/60/90 plan", or "set up onboarding".
   Triggers on /acit:hr-onboard <new-hire-or-role>.
-disable-model-invocation: true
 argument-hint: "<new-hire-or-role>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -124,10 +123,10 @@ Offer three options: **Approve**, **Edit** (specific changes), or **Regenerate**
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip the 30/60/90 plan — onboarding without milestones is just "figure it out".**
-2. **NEVER assume the new hire knows the tools — map every tool with setup instructions.**
+1. Include a 30/60/90 plan, because onboarding without milestones leaves the new hire to "figure it out".
+2. Map every tool with setup instructions, because the new hire may not know the team's tools or how access works.
 
 ### Rationalization Table
 
@@ -139,8 +138,8 @@ Offer three options: **Approve**, **Edit** (specific changes), or **Regenerate**
 
 ### Red Flags
 
-- "If you find yourself writing milestones without measurable criteria, STOP." -> Add observable "done" criteria.
-- "If you find yourself listing tool names without setup steps, STOP." -> Every tool needs instructions.
+- "If you find yourself writing milestones without measurable criteria, stop." -> Add observable "done" criteria.
+- "If you find yourself listing tool names without setup steps, stop." -> Every tool needs instructions.
 
 ## Integration
 

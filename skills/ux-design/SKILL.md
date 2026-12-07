@@ -5,7 +5,6 @@ description: >
   wireframes, or interaction guidance. Also use when the user says "design the UX",
   "wireframe this", or "how should this feature work".
   Triggers on /acit:ux-design <feature>.
-disable-model-invocation: true
 argument-hint: "<feature>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -217,10 +216,10 @@ For output file details, see [references/output-file.md](references/output-file.
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER design without loading the spec or requirements first.**
-2. **NEVER skip the heuristic review phase.**
+1. **Load the spec or requirements before designing**, because the design has to serve the requirements, not a generic layout.
+2. **Run the heuristic review phase on every design**, because it catches usability issues before they reach implementation.
 
 ### Rationalization Table
 
@@ -231,8 +230,8 @@ For output file details, see [references/output-file.md](references/output-file.
 
 ### Red Flags
 
-- "If you find yourself designing without a spec, STOP." → Requirements first.
-- "If you find yourself skipping the heuristic review, STOP." → Review is mandatory.
+- "If you find yourself designing without a spec, stop." → Requirements first.
+- "If you find yourself skipping the heuristic review, stop." → Run the review before handoff.
 
 
 ## Integration

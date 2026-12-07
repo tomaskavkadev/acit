@@ -136,15 +136,15 @@ Offer three options: **Approve**, **Edit** (specific changes), or **Regenerate**
 2. **Consistent messaging** — core message must be preserved across all channel adaptations
 3. **AC-gated schedule** — distribution schedule requires AC approval before execution
 4. **Respect platform limits** — character limits, hashtag counts, and formatting rules per platform
-5. **No direct publishing** — this skill produces distribution-ready content, not API-connected posting
+5. **No direct publishing** — this skill produces distribution-ready content, not API-connected posting. Sending is also gated by the plugin's PreToolUse guard (`hooks/guard-side-effects.sh`), which asks the user before a send goes out.
 6. **No identical cross-posting** — every platform gets unique formatting and hooks
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER cross-post identical content to all channels — every platform gets native formatting.**
-2. **NEVER distribute without a schedule — ad-hoc distribution loses coordination.**
+1. **Adapt content to each channel instead of cross-posting identical text**, because every platform has its own format limits, norms and audience.
+2. **Distribute against a schedule**, because ad-hoc posting loses coordination across channels.
 
 ### Rationalization Table
 
@@ -156,8 +156,8 @@ Offer three options: **Approve**, **Edit** (specific changes), or **Regenerate**
 
 ### Red Flags
 
-- "If you find yourself copying the same text to every platform, STOP." -> Adapt for each channel.
-- "If you find yourself distributing without a timing plan, STOP." -> Create the schedule first.
+- Copying the same text to every platform -> adapt it for each channel.
+- Distributing without a timing plan -> create the schedule first.
 
 ## Integration
 

@@ -2,10 +2,10 @@
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER report metrics without checking data quality first.**
-2. **NEVER present correlation as causation.**
+1. Check data quality before reporting metrics, because bad data produces confident but wrong conclusions.
+2. Present correlations as relationships, not causes, because analytics data alone can't establish causation.
 
 ### Rationalization Table
 
@@ -17,8 +17,8 @@
 
 ### Red Flags
 
-- "If you find yourself reporting metrics without source verification, STOP." → Verify every data point.
-- "If you find yourself recommending changes based on one data point, STOP." → Look for patterns.
+- "If you find yourself reporting metrics without source verification, stop." → Verify every data point.
+- "If you find yourself recommending changes based on one data point, stop." → Look for patterns.
 
 
 ## Integration

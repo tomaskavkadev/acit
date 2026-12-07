@@ -17,7 +17,7 @@ Input Artifacts:
 | Acceptance Criteria | — | {{acceptance_criteria}} |
 
 Constraints:
-- Execute EVERY scenario — no skipping
+- Execute every scenario; report a scenario as blocked rather than skipping it
 - Every result needs evidence (screenshot, log output, assertion result)
 - Follow the 5-step evidence gate
 

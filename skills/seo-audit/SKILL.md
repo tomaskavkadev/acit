@@ -5,7 +5,6 @@ description: >
   page speed, mobile optimization, or structured data. Also use when the user says
   "audit my site's SEO", "check technical SEO", or "SEO issues".
   Triggers on /acit:seo-audit <url>.
-disable-model-invocation: true
 argument-hint: "<url>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -189,14 +188,15 @@ Present the report to the user with the overall grade and top 3 priorities highl
 - **Scope management** — default to a representative sample (up to 10 pages). Only crawl more if the user explicitly requests it.
 - **No authentication** — audits the publicly accessible version of the site. If the user needs authenticated crawling, they should set up agent-browser state beforehand.
 - **Output directory** — all files go to `.seo-audit/<domain>-<timestamp>/`. Do not write outside this directory.
+- **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ---
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER report scores without actually crawling the site.**
-2. **NEVER skip any of the 10 audit categories.**
+1. **Base every score on an actual crawl of the site**, because scores without crawl data are guesses.
+2. **Assess all 10 audit categories** (mark N/A where one doesn't apply), because a skipped category hides its issues from the report.
 
 ### Rationalization Table
 
@@ -207,8 +207,8 @@ Present the report to the user with the overall grade and top 3 priorities highl
 
 ### Red Flags
 
-- "If you find yourself scoring without crawling, STOP." → Crawl first.
-- "If you find yourself skipping categories, STOP." → All 10 categories assessed.
+- Scoring without crawling → crawl first.
+- Skipping categories → assess all 10, marking N/A where needed.
 
 
 ## Integration

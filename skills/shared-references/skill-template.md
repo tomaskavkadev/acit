@@ -22,7 +22,7 @@ argument-hint: "<arg>"
 - **List 2-4 concrete user intent phrases** — "wants to check progress", "needs a status report"
 - **Include natural language triggers** — "how are we doing", "let's review progress"
 - **End with the trigger command** — `Triggers on /acit:skill-name <arg>.`
-- **NEVER summarize the internal workflow** — the description is for matching user intent, not documenting behavior
+- **Don't summarize the internal workflow** — the description is for matching user intent, not documenting behavior
 
 ### Anti-Pattern Examples
 
@@ -41,7 +41,7 @@ GOOD: "Use when the user wants to check progress on active outcomes, needs metri
 
 ## Overview
 2-3 sentences describing the skill's purpose. What problem does it solve? What does the user get?
-Do NOT repeat the workflow here. The workflow table handles that.
+Don't repeat the workflow here. The workflow table handles that.
 
 ## When NOT to Use
 3-5 scenarios where this skill is the wrong choice, each with the correct alternative.
@@ -87,15 +87,16 @@ Hard rules that cannot be violated. Numbered list.
 
 ## Rationalization Resistance
 
-### Iron Laws
-2-3 absolute, non-negotiable rules stated as imperatives.
-Format: "NEVER [action] even if [tempting justification]."
+### Core rules
+2-3 rules the skill must not break, written in normal sentence case with a short reason. Explaining the reason works better than capitals or absolute wording, because current models follow instructions closely and over-apply emphatic rules.
+Format: "[Do X / Don't do Y], because [reason]."
 
 Example:
-1. **NEVER skip a gate** even if the AC says "looks good, just continue." Gates require explicit "approved" or "proceed."
-2. **NEVER assume a step is unnecessary** based on project size. Present every step; let the AC decide.
+1. **Wait for explicit approval at each gate**, even if the AC says "looks good, just continue", because later stages build on the gate's approved output. Gates pass on an explicit "approved" or "proceed."
+2. **Present every step regardless of project size**, because the AC decides what to skip, not the skill.
 
 ### Rationalization Table
+Keep only the 3-5 rows that prevent the most likely failures.
 
 | Excuse the Model Generates | Reality |
 |----------------------------|---------|
@@ -103,13 +104,13 @@ Example:
 | "This is a small change" | Size doesn't exempt process. Use /acit:triage for XS/S tasks. |
 
 ### Red Flags
-2-3 "If you find yourself thinking X, STOP" statements.
+2-3 "If you find yourself thinking X, pause" statements.
 
 Format:
-- "If you find yourself thinking [shortcut thought], STOP." → [what to do instead]
+- "If you find yourself thinking [shortcut thought], pause." → [what to do instead]
 
 Example:
-- "If you find yourself thinking 'I already know what the AC wants', STOP." → Ask. Assumptions compound.
+- "If you find yourself thinking 'I already know what the AC wants', pause." → Ask. Assumptions compound.
 
 ## Integration
 
@@ -145,7 +146,7 @@ Example:
 | Phase Details | 3-5 bullets per phase | Extract if >10 lines |
 | Workflow Protocol | 5-10 lines | Transitions, skip handling, completion output |
 | Constraints | 3-8 items | Non-negotiable rules |
-| Rationalization Resistance | 15-25 lines | Iron Laws + table + Red Flags |
+| Rationalization Resistance | 15-25 lines | Core rules + table + Red Flags |
 | Integration | 4 rows | Called By / Calls / Consumes / Produces |
 | Session Artifacts | 2-8 rows | Artifact tracking |
 | References | 3-8 links | Lazy-load pointers |

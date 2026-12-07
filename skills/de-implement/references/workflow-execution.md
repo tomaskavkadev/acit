@@ -40,8 +40,8 @@ This prevents parallel agents from building on wrong config, incomplete schema, 
    - `TaskUpdate` -> set status to `in_progress` before starting work
    - Update `20-task-plan.md` -> change task status to `in-progress`
    - Create/modify the target files
-   - Write tests for the task's scope (if applicable)
-   - **Asset existence check** (if task writes CSS/HTML with external references) — verify every file path referenced in `@font-face src`, `<img src>`, `<link href>`, `background-image: url()`, `<script src>` exists on disk. Use `ls` or `stat` on each path. If any file is missing: this is a BLOCKING defect. Either download/create the missing file or remove the reference. Do NOT proceed to verification with missing assets.
+   - Write or update tests for every behaviour the task adds or changes. Tests are part of the task's deliverable, not a follow-up; leave them out only when the AC opted out of tests for this work, and record that in `20-task-plan.md`
+   - **Asset existence check** (if task writes CSS/HTML with external references) — verify every file path referenced in `@font-face src`, `<img src>`, `<link href>`, `background-image: url()`, `<script src>` exists on disk. Use `ls` or `stat` on each path. If any file is missing, treat it as a blocking defect: download/create the missing file or remove the reference before moving on to verification.
    - **Verify** the task's acceptance criteria using the 6-step evidence gate (see 9e)
    - If verification fails -> invoke `de-debug` for systematic investigation (see 9f)
    - **Review** the task's code using `de-review` (spec compliance + code quality) (see 9g)
@@ -95,9 +95,9 @@ Every verification claim during task execution must follow the **6-step evidence
 3. **Read** -- read the full output, including exit codes
 4. **Verify** -- confirm the output supports the claim
 5. **Claim** -- only then state the result
-6. **Blind spots — REQUIRE action, not just flagging.** State what this verification does NOT cover AND execute the appropriate supplementary verification:
-   - **Visual rendering (UI tasks):** Browser verification with `agent-browser` is REQUIRED. Open the page, take screenshots on desktop and mobile, confirm the visual output matches intent. This is not optional — "Automated verification covers build success. NOT covered: visual rendering" followed by no browser check is a violation of Iron Law #12.
-   - **Asset references (fonts, images, icons):** Verify every referenced file exists. Run a file existence check for every URL in `@font-face`, `<img src>`, `<link href>`, `background-image: url()`, etc. Missing files are BLOCKING — not "recommended for manual verification."
+6. **Blind spots — act on them, not just flag them.** State what this verification does not cover and run the appropriate supplementary verification:
+   - **Visual rendering (UI tasks):** Run browser verification with `agent-browser`. Open the page, take screenshots on desktop and mobile, confirm the visual output matches intent. Writing "Automated verification covers build success. NOT covered: visual rendering" and then skipping the browser check counts as skipping verification.
+   - **Asset references (fonts, images, icons):** Verify every referenced file exists. Run a file existence check for every URL in `@font-face`, `<img src>`, `<link href>`, `background-image: url()`, etc. Missing files are blocking defects, not "recommended for manual verification."
    - **Data accuracy:** Read back written data files and confirm values match the source.
    - **Performance under load:** Flag as "NOT covered" with explicit AC acknowledgment.
 
@@ -108,9 +108,9 @@ Apply this gate for:
 - Layer integration verification (Step 9d)
 - UAT deliverable verification (Step 10)
 
-### Browser Verification (REQUIRED for web UI tasks)
+### Browser Verification (required for web UI tasks)
 
-When a task produces user-facing web UI (detected by: task creates/modifies HTML, JSX, TSX, Vue, Svelte, Astro, CSS, or SCSS files), browser-based verification using `agent-browser` is MANDATORY, not supplementary:
+When a task produces user-facing web UI (detected by: task creates/modifies HTML, JSX, TSX, Vue, Svelte, Astro, CSS, or SCSS files), browser-based verification using `agent-browser` is required, not supplementary:
 
 1. Start the dev server (or confirm it is running)
 2. Open the affected page(s) in `agent-browser`
@@ -122,11 +122,11 @@ When a task produces user-facing web UI (detected by: task creates/modifies HTML
    - Colors match design system tokens (spot-check with computed style evaluation if needed)
 5. Record screenshot evidence as part of the task's verification output
 
-**Skip conditions (ALL must be true to skip):**
+**Skip conditions (all must be true to skip):**
 - The task modifies zero UI files (pure backend, pure config, pure data)
 - AND no dev server exists for this project
 
-The previous "skip if no dev server is configured" loophole is closed: if the project has a dev server (detected by `package.json` scripts containing `dev`, `start`, `serve`, or a `Makefile`/`docker-compose` with equivalent), browser verification is required. If the dev server cannot start, that is a BLOCKING defect to fix, not a reason to skip verification.
+The previous "skip if no dev server is configured" loophole is closed: if the project has a dev server (detected by `package.json` scripts containing `dev`, `start`, `serve`, or a `Makefile`/`docker-compose` with equivalent), browser verification is required. If the dev server cannot start, that is a blocking defect to fix, not a reason to skip verification.
 
 The AC can still say "skip browser checks" but this will be logged as a MEDIUM risk skip per the workflow-checklist skip protocol.
 

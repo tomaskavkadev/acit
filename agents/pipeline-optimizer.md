@@ -22,7 +22,6 @@ Efficiency-focused analyst that takes a draft pipeline and squeezes out unnecess
 ## Tools
 
 - Read (draft pipeline, domain map)
-- Sequential Thinking (graph analysis, trade-off reasoning)
 
 ## Input Contract
 
@@ -146,7 +145,7 @@ Bottleneck:
 | 2 | Simplified analysis without float computation | Produce basic ordering with critical path identified but no float values |
 | 3 | Basic sequential ordering | Escalate: "Optimization incomplete; returning unoptimized stage sequence" |
 
-**Cycle detected:** If DAG has a cycle, do NOT attempt to resolve — return immediately with the cycle description for pipeline designer to fix.
+**Cycle detected:** If DAG has a cycle, don't attempt to resolve it — return immediately with the cycle description for pipeline designer to fix.
 **Missing duration estimates:** If no estimates provided, use default heuristics (1 day per skill invocation) and flag as "estimated."
 
 </failure_protocol>

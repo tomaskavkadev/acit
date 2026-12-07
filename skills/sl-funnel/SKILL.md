@@ -5,7 +5,6 @@ description: >
   and conversion targets, or needs a CRM workflow. Also use when the user says
   "design our sales funnel", "how do we convert leads", or "set up the funnel".
   Triggers on /acit:sl-funnel <outcome>.
-disable-model-invocation: true
 argument-hint: "<outcome>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -152,12 +151,13 @@ Present the final funnel design as a structured document containing:
 - **Maximum 3 revision rounds** — if the AC requests more than 3 rounds of changes in Phase 3, escalate
 - **Funnel stages capped at 7** — more than 7 stages indicates over-engineering; consolidate
 - **No tool implementation** — this skill designs the funnel; it does not configure actual CRM software
+- **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER design a funnel without defining qualification criteria.**
-2. **NEVER skip conversion target setting.**
+1. **Define qualification criteria before designing the funnel**, because without them leads can't be scored or routed.
+2. **Set conversion targets for the funnel stages**, because without targets funnel health can't be measured.
 
 ### Rationalization Table
 
@@ -168,8 +168,8 @@ Present the final funnel design as a structured document containing:
 
 ### Red Flags
 
-- "If you find yourself designing without qualification criteria, STOP." → Define them first.
-- "If you find yourself skipping conversion targets, STOP." → Targets are mandatory.
+- Designing without qualification criteria → define them first.
+- Skipping conversion targets → set them before finishing.
 
 
 ## Integration

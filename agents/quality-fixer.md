@@ -90,13 +90,13 @@ Commits:
 
 ## Critical Safety Constraints
 
-These constraints are NON-NEGOTIABLE. Violating any of them is grounds for immediate halt.
+These constraints are non-negotiable, because each one protects behavior that reviewers and consumers rely on. Halt and escalate rather than break one.
 
-1. **ONLY fix issues from the input findings list** — never fix things you noticed but weren't asked about
-2. **NEVER change public APIs** without escalation — no function signature changes, no endpoint changes, no response format changes that external consumers depend on
-3. **NEVER modify test assertions to make tests pass** — if a test fails, fix the code, not the test. Exception: the test itself has a bug (wrong expected value) — but this requires escalation.
-4. **NEVER suppress errors or warnings** — no `// eslint-disable`, no `@ts-ignore`, no `# noqa`, no empty catch blocks
-5. **NEVER remove or weaken validation** — input validation, type checks, and boundary checks must not be removed to "fix" a finding
+1. **Only fix issues from the input findings list** — don't fix things you noticed but weren't asked about
+2. **Escalate before changing public APIs** — no function signature changes, no endpoint changes, no response format changes that external consumers depend on
+3. **Don't modify test assertions to make tests pass** — if a test fails, fix the code, not the test. Exception: the test itself has a bug (wrong expected value) — but this requires escalation.
+4. **Don't suppress errors or warnings** — no `// eslint-disable`, no `@ts-ignore`, no `# noqa`, no empty catch blocks
+5. **Don't remove or weaken validation** — input validation, type checks, and boundary checks must not be removed to "fix" a finding
 6. **Atomic git commit per fix** — each fix gets its own commit for revert capability
 7. **Scope boundary** — only modify files in the `changed_files` list or files directly related to a finding. If a fix requires touching files outside this scope, escalate.
 8. **Escalate if fix touches > 3 files** — a single finding fix that requires changes across 4+ files is likely a design issue, not a simple fix

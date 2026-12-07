@@ -5,7 +5,6 @@ description: >
   and platform selection, or wants a thought leadership roadmap. Also use when the
   user says "build my personal brand" or "how should I position myself".
   Triggers on /acit:pb-strategy <topic-or-niche>.
-disable-model-invocation: true
 argument-hint: "<topic-or-niche>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -215,12 +214,13 @@ Present the final strategy as a structured document with the sections listed abo
 - **Realistic cadence** -- never propose a publishing schedule exceeding the AC's stated time budget
 - **No generic advice** -- every recommendation must tie back to interview answers
 - **Max 3 revision rounds** per section before asking AC to prioritize
+- **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip the interview phase. Brand strategy requires understanding the person.**
-2. **NEVER propose positioning without competitive differentiation analysis.**
+1. **Run the interview phase before anything else**, because brand strategy depends on understanding the person.
+2. **Base positioning on competitive differentiation analysis**, because positioning that isn't differentiated doesn't stand out.
 
 ### Rationalization Table
 
@@ -231,8 +231,8 @@ Present the final strategy as a structured document with the sections listed abo
 
 ### Red Flags
 
-- "If you find yourself skipping the interview, STOP." → Interview first, always.
-- "If you find yourself proposing generic positioning, STOP." → Differentiate.
+- Skipping the interview → interview first.
+- Proposing generic positioning → differentiate.
 
 
 ## Integration

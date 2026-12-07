@@ -5,7 +5,6 @@ description: >
   identification, or wants to discover automation candidates. Also use when the user
   says "map this process", "where are the bottlenecks", or "visualize our workflow".
   Triggers on /acit:pr-map <process>.
-disable-model-invocation: true
 argument-hint: "<process>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -58,7 +57,7 @@ Where `<process>` is a brief name or description of the process to map (e.g., `d
 
 ### Question Design
 
-Use sequential thinking to generate questions dynamically based on the process topic. Each question has:
+Generate questions dynamically based on the process topic. Each question has:
 
 - 2-5 numbered options
 - One option marked `[default — brief reason]`
@@ -236,10 +235,10 @@ Present the report to the AC. Offer to refine any section before finalizing.
 - **ESAI before automation** — always consider eliminate/simplify before recommending automation
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER map a process without interviewing the AC about current state.**
-2. **NEVER skip bottleneck identification.**
+1. Interview the AC about the current state before mapping a process, because real processes have steps that aren't written down.
+2. Identify bottlenecks in every map, because they are the main value of process mapping.
 
 ### Rationalization Table
 
@@ -250,8 +249,8 @@ Present the report to the AC. Offer to refine any section before finalizing.
 
 ### Red Flags
 
-- "If you find yourself mapping without interviewing, STOP." → Ask the AC first.
-- "If you find yourself skipping bottleneck analysis, STOP." → It's the core value.
+- "If you find yourself mapping without interviewing, stop." → Ask the AC first.
+- "If you find yourself skipping bottleneck analysis, stop." → It's the core value.
 
 
 ## Integration

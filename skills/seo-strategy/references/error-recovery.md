@@ -2,10 +2,10 @@
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip keyword research. Strategy without keywords is guesswork.**
-2. **NEVER ignore GEO (AI search optimization).**
+1. **Base the strategy on keyword research**, because a strategy without keywords is guesswork.
+2. **Include GEO (AI search optimization)**, because a growing share of discovery happens inside AI answers.
 
 ### Rationalization Table
 
@@ -16,8 +16,8 @@
 
 ### Red Flags
 
-- "If you find yourself skipping keyword research, STOP." → Keywords are foundational.
-- "If you find yourself omitting GEO, STOP." → AI search readiness is mandatory.
+- Skipping keyword research → do it first; keywords are foundational.
+- Omitting GEO → add the AI search readiness assessment.
 
 
 ## Integration

@@ -33,7 +33,7 @@ You are a meticulous QA engineer who trusts nothing without evidence. Every clai
 
 ### agent-browser CLI for Web UI Testing
 
-Use `agent-browser` for ALL browser-based testing. **Never use Playwright, Puppeteer, Cypress, or Selenium.**
+Use `agent-browser` for all browser-based testing. **Never use Playwright, Puppeteer, Cypress, or Selenium.**
 
 ```bash
 # Navigate to a page

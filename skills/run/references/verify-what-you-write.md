@@ -29,7 +29,7 @@ All of these failures would have been caught by verifying the output before clai
    - Colors match design system tokens
 5. If a design reference exists (comp, wireframe, existing production site), compare side-by-side
 
-**NOT acceptable:** "The build passes" as sole evidence of UI correctness. Build success verifies syntax, not visual output.
+**Not sufficient:** "The build passes" as sole evidence of UI correctness. Build success verifies syntax, not visual output.
 
 ### Config Files (build config, deploy config, env)
 
@@ -41,11 +41,10 @@ All of these failures would have been caught by verifying the output before clai
 
 ### Content Files (copy, documentation, markdown)
 
-**Method:** Read-back verification
+**Method:** Placeholder scan and source match
 
-1. After writing the file, read it back
-2. Confirm the content matches the approved copy (from mk-content or AC-provided text)
-3. Check for: no placeholder text, no Lorem ipsum, no TODO markers, no developer-written filler
+1. Write the content from the approved copy (from mk-content or AC-provided text), not from memory
+2. Scan the written file for placeholder text, Lorem ipsum, and TODO markers (for example `grep -nE 'Lorem ipsum|TODO|TBD|\[placeholder' <file>`)
 
 ### Asset References (fonts, images, icons)
 
@@ -64,11 +63,11 @@ background-image: url('/images/hero.jpg')
 → ls public/images/hero.jpg  (must exist)
 ```
 
-**If a referenced file does not exist:** This is a BLOCKING defect. Either:
+**If a referenced file does not exist:** This is a blocking defect. Either:
 - Download or create the missing file before proceeding
 - Remove the reference until the file is available
 
-**NOT acceptable:** Writing @font-face rules and hoping the font files will be added later. They won't.
+**Not acceptable:** Writing @font-face rules and hoping the font files will be added later. They won't.
 
 ### API Endpoints (routes, handlers)
 
@@ -96,8 +95,8 @@ NOT verified (blind spots):
 - Print stylesheet
 ```
 
-## Iron Law Reference
+## Core Rule Reference
 
-This protocol enforces **Iron Law #12:** "NEVER claim completion without verification evidence."
+This protocol enforces **core rule #12** in [rationalization-resistance.md](rationalization-resistance.md): claim completion only with verification evidence.
 
 A skill that writes files and reports completion without verification evidence is in violation. The verification does not need to be exhaustive — it needs to exist and be honest about what it covers and what it doesn't.

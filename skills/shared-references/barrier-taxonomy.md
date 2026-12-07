@@ -21,7 +21,7 @@ Not all blockers are equal. This taxonomy forces explicit classification of ever
 
 ## The Three-Question Test
 
-For EVERY blocker surfaced in any skill:
+For every blocker surfaced in any skill:
 
 1. **"Says who?"** — Who declared this a blocker? Is it the AC, a team member, a document, or an assumption?
 2. **"Based on what evidence?"** — Is there a link, document, test result, or contract? Or is it hearsay?

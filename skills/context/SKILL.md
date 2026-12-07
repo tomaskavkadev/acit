@@ -6,7 +6,6 @@ description: >
   Brain is empty and AI validation returns "Alignment: UNKNOWN". Also use when
   the user says "set up my company context", "update my strategy", or before
   a first /acit:run. Triggers on /acit:context.
-disable-model-invocation: true
 argument-hint: ""
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -234,10 +233,10 @@ Continue filling them now?
 - **Examples are mandatory** — every section prompt must include a concrete example. Blank templates produce blank answers.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER pre-fill Company Brain sections with guesses.** Every field comes from the AC's explicit input.
-2. **NEVER mark the Company Brain as complete** without validating all required sections are present and non-empty.
+1. **Fill Company Brain sections only from the AC's explicit input,** not from guesses, because every downstream skill treats these files as the AC's strategy.
+2. **Mark the Company Brain complete only after checking** that all required sections are present and non-empty.
 
 ### Rationalization Table
 
@@ -249,26 +248,17 @@ Continue filling them now?
 
 ### Red Flags
 
-- "If you find yourself writing values into company-brain files without AC confirmation, STOP." → Present and get approval for every section.
-- "If you find yourself skipping the validation phase, STOP." → Incomplete brains silently degrade all downstream skills.
+- Writing values into company-brain files without AC confirmation → present and get approval for every section.
+- Skipping the validation phase → run it; incomplete brains silently degrade all downstream skills.
 
 ## Error Recovery
 
-| Situation | Detection | Response | Escalation |
-|-----------|-----------|----------|------------|
-| AC gives very brief answers | 1-3 word responses to section prompts | Ask ONE targeted follow-up to make it concrete. Accept the answer even if brief. | If 3+ sections are single-word, note: "Brief answers are fine — you can expand later with /acit:context." |
-| AC wants to skip everything | Skips 3+ sections | Present completeness impact: "With only [N] sections, AI validation will be [limited/non-functional]." Accept if AC confirms. | Don't block — a partial Company Brain is better than none. |
-| `.acit/` directory doesn't exist | No `.acit/` in project root | Create `.acit/company-brain/` (and `.acit/` if needed) | N/A |
-| Conflicting answers | AC's priorities contradict their red lines or vision | Surface the conflict: "You listed X as a priority but also said you won't do Y, which seems related. Which takes precedence?" | Accept AC's resolution; note the tension in the relevant file. |
-| Session interrupted mid-creation | Session ends before all sections are saved | On resume: read `.acit/company-brain/`, identify saved vs. missing sections, continue from the next missing section | Announce: "Resuming Company Brain setup. [N] sections saved, [M] remaining." |
+See [references/error-recovery.md](references/error-recovery.md).
+
 ## Edge Cases
 
-| Scenario | Handling |
-|----------|----------|
-| Company Brain already complete | Show current state, offer to review/update specific sections |
-| AC runs `/acit:context` mid-project | Update existing files; the change takes effect for future AI validation in the current project |
-| Multiple projects share the same Company Brain | Company Brain is project-wide (`.acit/company-brain/`), not outcome-specific. This is by design — all outcomes share the same strategic context. |
-| AC provides conflicting persona descriptions | Note the tension, ask which persona is the primary target. Keep both but mark the primary. |
+See [references/edge-cases.md](references/edge-cases.md).
+
 ## Integration
 
 | Direction | Skills |

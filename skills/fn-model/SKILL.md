@@ -5,7 +5,6 @@ description: >
   or needs revenue projections and runway analysis. Also use when the user says
   "will this make money", "build a financial model", or "what's our runway".
   Triggers on /acit:fn-model <business-type>.
-disable-model-invocation: true
 argument-hint: "<business-type>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -203,10 +202,10 @@ All outputs use markdown tables and clearly labeled sections. Each phase produce
 **Months:** Whole numbers unless fractional precision matters (e.g., runway).
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER present projections without stating assumptions.**
-2. **NEVER skip the AC's approval of assumptions before calculating.**
+1. State the assumptions behind every projection, because readers can't judge a projection without knowing its inputs.
+2. Get the AC's approval of assumptions before calculating, because a model built on unapproved assumptions has to be redone.
 
 ### Rationalization Table
 
@@ -217,8 +216,8 @@ All outputs use markdown tables and clearly labeled sections. Each phase produce
 
 ### Red Flags
 
-- "If you find yourself calculating without AC-approved assumptions, STOP." → Assumptions first.
-- "If you find yourself presenting a single scenario, STOP." → Always include base/optimistic/pessimistic.
+- "If you find yourself calculating without AC-approved assumptions, stop." → Assumptions first.
+- "If you find yourself presenting a single scenario, stop." → Always include base/optimistic/pessimistic.
 
 
 ## Integration

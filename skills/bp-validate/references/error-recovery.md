@@ -2,10 +2,10 @@
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER issue a Go recommendation without evidence from all three research agents.**
-2. **NEVER skip the pre-mortem exercise.**
+1. **Issue a Go recommendation only with evidence from all three research agents**, because a Go missing market, competitor or ICP evidence rests on assumptions.
+2. **Run the pre-mortem exercise**, because it surfaces failure modes before the AC commits.
 
 ### Rationalization Table
 
@@ -17,8 +17,8 @@
 
 ### Red Flags
 
-- "If you find yourself writing Go without agent evidence, STOP." → All three agents must report.
-- "If you find yourself skipping the pre-mortem, STOP." → Pre-mortems catch blind spots.
+- Writing Go without agent evidence → wait for all three agents to report.
+- Skipping the pre-mortem → run it; pre-mortems catch blind spots.
 
 
 ## Integration

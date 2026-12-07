@@ -1,6 +1,6 @@
 # Workflow Checklist — Canonical Step Reference
 
-The single source of truth for every step in the AC workflow. Every step listed here MUST be presented to the AC during orchestration. No step is silently skipped. The AC can skip any step, but the skip must be an explicit decision — not a default.
+The single source of truth for every step in the AC workflow. Every step listed here is presented to the AC during orchestration, because the AC decides what to skip. No step is silently skipped. The AC can skip any step, but the skip must be an explicit decision — not a default.
 
 ## How to Use This Checklist
 
@@ -89,7 +89,7 @@ The single source of truth for every step in the AC workflow. Every step listed 
 | Step | Skill | What It Does | Default | Skip Condition |
 |------|-------|-------------|---------|----------------|
 | 3.13 | `ops-deploy` | Deploy to staging | REQUIRED | No staging environment (deploy directly to production with extra caution) |
-| 3.14 | — | Experience Review: EVERY page screenshotted on staging (desktop 1440px + mobile 375px), asset loading verified, color/font accuracy confirmed, defect report produced. BLOCKING gate — critical/high defects loop back to build step. | REQUIRED (user-facing) | Pure backend/API with no visual interface |
+| 3.14 | — | Experience Review: every page screenshotted on staging (desktop 1440px + mobile 375px), asset loading verified, color/font accuracy confirmed, defect report produced. BLOCKING gate — critical/high defects loop back to build step. | REQUIRED (user-facing) | Pure backend/API with no visual interface |
 | 3.15 | — | AC Decision: staging approval, proceed to production? | REQUIRED | Never |
 | 3.16 | `ops-deploy` | Deploy to production | REQUIRED | Never |
 | 3.17 | — | Completion Checklist: project-type checklist against production | REQUIRED | Never |

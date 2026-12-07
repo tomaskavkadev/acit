@@ -18,17 +18,17 @@
    - Browser/device support requirements from NFRs
    - Existing navigation patterns in the codebase
 
-4. **Design Inspiration — MANDATORY**
+4. **Design Inspiration (required)**
 
-   **Do NOT proceed to design criteria without understanding the AC's visual and UX preferences.**
+   **Understand the AC's visual and UX preferences before moving on to design criteria**, because they set the direction every later design decision follows.
 
    - **Ask for reference URLs** — "Can you share 2-3 websites or apps whose UX patterns you admire for this type of feature? (layout, navigation, flow style)"
    - **Ask for repo references** — "Are there existing pages, components, or layouts in this repo that should inform this design?"
    - **Check the codebase** — scan for existing UI components, page layouts, navigation patterns, and design system tokens. Present findings to the AC.
    - **If a design system exists** (from `ds-system`) — load it and use its tokens/components as the design vocabulary
-   - **If NO design system and NO inspiration provided** — present 2-3 reference approaches (e.g., "sidebar navigation like Stripe Docs", "top-nav with content focus like Tailwind Docs", "card-based like Notion") and ask the AC to choose before proceeding
+   - **If no design system and no inspiration are provided** — present 2-3 reference approaches (e.g., "sidebar navigation like Stripe Docs", "top-nav with content focus like Tailwind Docs", "card-based like Notion") and ask the AC to choose before proceeding
 
-   **Never design in a vacuum.** Uninspired UX design leads to generic, forgettable experiences that fail to serve the outcome's primary metric.
+   **Ground the design in references.** Uninspired UX design leads to generic, forgettable experiences that fail to serve the outcome's primary metric.
 
 </design_phase>
 

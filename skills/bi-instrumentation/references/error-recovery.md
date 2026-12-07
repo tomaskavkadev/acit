@@ -2,10 +2,10 @@
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER define events without linking them to KPIs. Unlinked events are noise.**
-2. **NEVER skip privacy review of tracked data.**
+1. Link every event to a KPI, because unlinked events add noise and cost without informing decisions.
+2. Run a privacy review of tracked data before shipping instrumentation, because tracking personal data without one creates legal and trust risk.
 
 ### Rationalization Table
 
@@ -17,8 +17,8 @@
 
 ### Red Flags
 
-- "If you find yourself defining events without KPI mapping, STOP." → Every event serves a metric.
-- "If you find yourself tracking PII without privacy review, STOP." → Review first.
+- "If you find yourself defining events without KPI mapping, stop." → Every event serves a metric.
+- "If you find yourself tracking PII without privacy review, stop." → Review first.
 
 
 ## Integration

@@ -5,7 +5,6 @@ description: >
   needs to create SMART goals with acceptance criteria, or when /acit:run needs
   an outcome definition. Also use when the user says "what are we building",
   "define the goal", or "what does success look like". Triggers on /acit:outcome <description>.
-disable-model-invocation: true
 argument-hint: "<outcome-description>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -90,7 +89,7 @@ For outcome definition frameworks, read [references/outcome-definition.md](refer
 
 ### Question Design
 
-Use sequential thinking to generate questions covering:
+Generate questions covering:
 
 | Dimension | Focus |
 |-----------|-------|
@@ -147,35 +146,8 @@ For metrics frameworks, read [references/metrics-frameworks.md](references/metri
 
 ### Proposal Format
 
-Present to the AC:
+Present the proposal to the AC using the template in [references/proposal-format.md](references/proposal-format.md).
 
-```
-OUTCOME: <one-sentence outcome statement>
-
-Metric: <primary metric>
-Baseline: <current value>
-Target: <target value by deadline>
-Stretch: <aspirational value>
-Deadline: <date>
-
-ACCEPTANCE CRITERIA:
-1. <specific, verifiable condition>
-2. <specific, verifiable condition>
-...
-
-KILL CRITERIA:
-1. <condition> — Metric: <metric> <threshold> by <date> → <action>
-2. ...
-
-ASSUMPTIONS:
-| # | Assumption | Validate By | Impact If Wrong |
-|---|-----------|-------------|-----------------|
-| A1 | ... | ... | ... |
-
-TOP RISKS:
-1. <risk> (probability: X, impact: Y) — mitigation: <action>
-2. ...
-```
 ---
 
 ## Phase 4: Acceptance Criteria Gate
@@ -250,7 +222,7 @@ Recommended next:
 
 ## Constraints
 
-- **NEVER assume** — every clarification question must be asked, not inferred. If the AC's description is vague, ask for specifics. If there are multiple reasonable interpretations, present them and let the AC choose. Do NOT fill in gaps with assumptions.
+- **Ask rather than assume** — ask every clarification question instead of inferring the answer, because the outcome is the AC's commitment. If the AC's description is vague, ask for specifics. If there are multiple reasonable interpretations, present them and let the AC choose.
 - **Reads Company Brain** before asking questions — never defines outcomes in a strategic vacuum
 - **Interactive** — Phases 2 and 4 require AC participation; Phases 1, 3, and 5 are autonomous
 - **Acceptance Criteria Gate** — AC must explicitly approve before files are written
@@ -261,10 +233,10 @@ Recommended next:
 - **Workflow close-out required** — after every terminal state (approved, rejected, abandoned), tell the AC what the next action is
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER define an outcome without AC confirmation.** The outcome is the AC's commitment, not the model's suggestion.
-2. **NEVER write outcome files before the AC approves** the proposal at the acceptance criteria gate.
+1. **Define an outcome only with AC confirmation,** because the outcome is the AC's commitment, not the model's suggestion.
+2. **Write outcome files only after the AC approves** the proposal at the acceptance criteria gate, because downstream skills treat those files as approved.
 
 ### Rationalization Table
 
@@ -277,8 +249,8 @@ Recommended next:
 
 ### Red Flags
 
-- "If you find yourself writing to .acit/outcomes/ before the AC says 'approved', STOP." → Gate first, write second.
-- "If you find yourself defining vague outcomes like 'improve the product', STOP." → Push for measurable, time-bound outcomes.
+- Writing to `.acit/outcomes/` before the AC says "approved" → gate first, write second.
+- Defining vague outcomes like "improve the product" → push for measurable, time-bound outcomes.
 
 ## Error Recovery
 

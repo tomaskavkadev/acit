@@ -17,7 +17,7 @@ Input Artifacts:
 | Data Sources | {{data_sources}} | Where to find current metric values |
 
 Constraints:
-- NEVER fabricate values — report UNKNOWN if data is unavailable
+- Report UNKNOWN when data is unavailable rather than estimating a value
 - Every metric must cite its source
 - Compare against both target and stretch goals
 - Compute trends if prior data exists

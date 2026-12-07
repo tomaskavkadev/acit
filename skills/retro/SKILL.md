@@ -5,7 +5,6 @@ description: >
   needs to extract lessons learned into reusable playbooks, or wants to capture
   anti-patterns for future projects. Also use when the user says "what did we learn",
   "let's do a retro", or "wrap up this project". Triggers on /acit:retro <outcome-name>.
-disable-model-invocation: true
 argument-hint: "<outcome-name>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -185,10 +184,10 @@ Before writing a new playbook or pattern file:
 - **No empty knowledge files** — only create playbook/pattern files if there is genuine, transferable insight
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip pattern extraction.** The retro's value is the playbooks and anti-patterns it produces for future projects.
-2. **NEVER write playbooks without AC validation.** The AC confirms whether patterns are genuine and transferable.
+1. **Run pattern extraction on every retro,** because the retro's value is the playbooks and anti-patterns it produces for future projects.
+2. **Write playbooks only after AC validation,** because the AC confirms whether patterns are genuine and transferable.
 
 ### Rationalization Table
 
@@ -200,8 +199,8 @@ Before writing a new playbook or pattern file:
 
 ### Red Flags
 
-- "If you find yourself skipping the interactive analysis phase, STOP." → The AC's perspective is essential for honest evaluation.
-- "If you find yourself writing generic lessons like 'communicate better', STOP." → Playbooks must be specific and actionable.
+- Skipping the interactive analysis phase → run it; the AC's perspective is essential for honest evaluation.
+- Writing generic lessons like "communicate better" → make each playbook specific and actionable.
 
 ## Integration
 

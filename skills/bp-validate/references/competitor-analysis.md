@@ -8,7 +8,7 @@
 |--------|-----|-------|
 | **Direct search** | Google the problem statement, not the solution | WebSearch |
 | **Alternative-to sites** | AlternativeTo, G2, Capterra, Product Hunt | WebSearch |
-| **Funding databases** | Search Crunchbase by category | WebSearch, Perplexity |
+| **Funding databases** | Search Crunchbase by category | WebSearch, WebFetch |
 | **App stores** | Search iOS/Android/Chrome stores | agent-browser |
 | **Social listening** | Reddit threads asking "what do you use for X?" | WebSearch |
 | **Job boards** | Companies hiring for the problem domain | WebSearch |

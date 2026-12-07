@@ -2,10 +2,10 @@
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER modify financial data files. This skill is read-only tracking.**
-2. **NEVER report runway without scenarios (base, optimistic, pessimistic).**
+1. Leave financial data files unchanged, because this skill is read-only tracking; model updates belong to `/acit:fn-model`.
+2. Report runway as three scenarios (base, optimistic, pessimistic), because a single number hides how sensitive runway is to the assumptions.
 
 ### Rationalization Table
 
@@ -16,8 +16,8 @@
 
 ### Red Flags
 
-- "If you find yourself about to modify financial files, STOP." → Read-only. No exceptions.
-- "If you find yourself reporting a single runway number, STOP." → Three scenarios minimum.
+- "If you find yourself about to modify financial files, stop." → This skill is read-only.
+- "If you find yourself reporting a single runway number, stop." → Three scenarios minimum.
 
 
 ## Integration

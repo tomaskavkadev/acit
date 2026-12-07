@@ -4,7 +4,7 @@ Reference for the hypothesis-verifier agent. ACH is a structured analytical tech
 
 ## Core Principle
 
-Instead of picking one hypothesis and looking for confirming evidence (confirmation bias), ACH evaluates ALL hypotheses against ALL evidence simultaneously. The key insight: **evidence that is inconsistent with a hypothesis is far more diagnostic than evidence that is consistent.**
+Instead of picking one hypothesis and looking for confirming evidence (confirmation bias), ACH evaluates all hypotheses against all evidence simultaneously. The key insight: **evidence that is inconsistent with a hypothesis is far more diagnostic than evidence that is consistent.**
 
 ## The ACH Matrix
 

@@ -7,7 +7,6 @@ description: >
   "what patterns does this code use", "help me understand this project", "analyze this code",
   "what's the architecture", or "how is this project structured".
   Triggers on /acit:de-map-codebase [path].
-disable-model-invocation: true
 argument-hint: "[path]"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -124,11 +123,11 @@ Recommended next:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER report a pattern from a single example.** One occurrence is coincidence — confirm with 3+.
-2. **NEVER read full files when symbolic tools suffice.** Use `get_symbols_overview` and `find_symbol` first.
-3. **NEVER skip the Concerns phase** even if the codebase looks clean. Surface what's there; let the AC decide.
+1. **Report a pattern only after confirming it with 3+ examples**, because a single occurrence may be coincidence.
+2. **Prefer symbolic tools over reading full files.** Use `get_symbols_overview` and `find_symbol` first, because full reads burn context the map needs.
+3. **Run the Concerns phase even if the codebase looks clean**, because the AC decides what matters; surface what's there.
 
 ### Rationalization Table
 
@@ -140,8 +139,8 @@ Recommended next:
 
 ### Red Flags
 
-- "If you find yourself reading entire files instead of using symbolic tools, STOP." → Use `get_symbols_overview` first, then targeted reads.
-- "If you find yourself merging Phase 7 output into a chat message instead of saving a file, STOP." → The deliverable is a saved codebase map file.
+- Reading entire files instead of using symbolic tools → stop; use `get_symbols_overview` first, then targeted reads.
+- Merging Phase 7 output into a chat message instead of saving a file → stop; the deliverable is a saved codebase map file.
 
 ## Integration
 

@@ -118,6 +118,8 @@ Execute the deployment using the confirmed strategy. This phase runs the actual 
 3. Execute the deployment command for the selected strategy
 4. Capture deployment output and artifact identifiers
 
+Production deploy commands (for example `vercel --prod`, `fly deploy`, `kubectl apply`, `terraform apply`) are also gated by the plugin's PreToolUse guard (`hooks/guard-side-effects.sh`), which asks the user before running them.
+
 Log every command and its output. If any step fails, halt immediately — do not attempt to continue a partially failed deployment. Report the failure and suggest remediation steps.
 
 ## Phase 4: Health Verification
@@ -225,10 +227,10 @@ Tag the deployment in git and record the deployment metadata for future referenc
 - **Partial rollout interrupted:** If the user abandons a canary at 25%, document the current state (traffic split, running versions) so the next operator can resume or complete the rollback.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER deploy without passing pre-deploy checks.**
-2. **NEVER skip health verification after deployment.**
+1. **Deploy only after the pre-deploy checks pass**, because a failure caught before deployment costs nothing to fix, while one caught after it needs a rollback.
+2. **Run health verification after every deployment**, because a successful deploy command doesn't prove the service works.
 
 ### Rationalization Table
 
@@ -239,8 +241,8 @@ Tag the deployment in git and record the deployment metadata for future referenc
 
 ### Red Flags
 
-- "If you find yourself deploying without pre-deploy checks, STOP." → Checks first.
-- "If you find yourself skipping health verification, STOP." → Verify after every deploy.
+- "If you find yourself deploying without pre-deploy checks, stop." → Checks first.
+- "If you find yourself skipping health verification, stop." → Verify after every deploy.
 
 
 ## Integration

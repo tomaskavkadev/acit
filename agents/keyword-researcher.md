@@ -123,7 +123,6 @@ For each keyword cluster, identify which SERP features currently appear and whet
 ## Tools
 - WebSearch — SERP analysis, competitor keyword discovery, volume/difficulty proxies
 - WebFetch — Fetching competitor pages for content analysis
-- Sequential Thinking — Synthesis of keyword clusters and prioritization
 
 ## Success Metrics
 - All content clusters have seed + long-tail + LSI coverage

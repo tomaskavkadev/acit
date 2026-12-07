@@ -113,7 +113,7 @@ Extract implementation state:
 
 ## Step 3: Analyze Current Codebase State
 
-Use available tools to examine what has actually been implemented (READ-ONLY scan):
+Use available tools to examine what has actually been implemented (read-only scan):
 
 ### Verify completed work
 

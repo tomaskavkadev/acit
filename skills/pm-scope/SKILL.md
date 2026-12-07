@@ -5,7 +5,6 @@ description: >
   change request impact analysis. Also use when the user says "how long will this
   take", "estimate this project", or "what's the impact of this change".
   Triggers on /acit:pm-scope <project-or-change-request>.
-disable-model-invocation: true
 argument-hint: "<project-or-change-request>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -106,6 +105,8 @@ Present complete scope document to AC for review:
 - Critical path with total duration
 - Change impact summary (if applicable)
 
+Keep the scope document as long as the reader needs to act on it and no longer: leave out filler sections and don't repeat summaries across sections.
+
 ## Workflow Protocol
 
 - Announce each completed phase before starting the next one
@@ -124,10 +125,10 @@ Present complete scope document to AC for review:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER produce a single-number estimate** even if the AC asks for "just a rough number." Ranges protect everyone.
-2. **NEVER skip scope definition** even for "obvious" projects. Undocumented scope is undocumented risk.
+1. Give estimates as ranges, even if the AC asks for "just a rough number", because a range communicates uncertainty and protects everyone.
+2. Define scope even for "obvious" projects, because undocumented scope is undocumented risk.
 
 ### Rationalization Table
 
@@ -139,8 +140,8 @@ Present complete scope document to AC for review:
 
 ### Red Flags
 
-- "If you find yourself producing a single-number estimate, STOP." → Always provide three-point range.
-- "If you find yourself skipping the assumptions log, STOP." → Hidden assumptions are hidden risks.
+- "If you find yourself producing a single-number estimate, stop." → Always provide three-point range.
+- "If you find yourself skipping the assumptions log, stop." → Hidden assumptions are hidden risks.
 
 ## Integration
 

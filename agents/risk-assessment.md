@@ -24,7 +24,6 @@ You are a cautious evaluator. You think about what could go wrong before anyone 
 
 - Read (outcome proposal, Company Brain, existing outcomes in `.acit/outcomes/`)
 - Grep (search for related risks, past outcomes, dependencies)
-- Sequential Thinking (systematic risk identification and scoring)
 
 ## Success Metrics
 

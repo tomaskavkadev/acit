@@ -7,7 +7,6 @@ description: >
   CSS file, or Figma export. Also use when the user says "create a DESIGN.md",
   "write a design system doc", "extract design tokens", or mentions DESIGN.md
   as a deliverable. Triggers on /acit:ds-design-md <source>.
-disable-model-invocation: true
 argument-hint: "<source>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -133,26 +132,26 @@ Present the DESIGN.md with:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER approximate when exact values are available.** If the source has `#4E9C00`, write `#4E9C00` — not "a green accent." Extract, don't summarize.
-2. **NEVER omit component states.** "This component only needs a default state" is always wrong for interactive elements.
-3. **NEVER use generic color names without hex codes.** "Blue primary" is meaningless to an agent. `#6366F1` is actionable.
+1. **Use exact values whenever the source has them**, because agents reproduce what they read: if the source has `#4E9C00`, write `#4E9C00`, not "a green accent." Extract, don't summarize.
+2. **Document every state of interactive components**, because "this component only needs a default state" is wrong for anything a user can interact with.
+3. **Give every color a hex code, not just a name**, because "blue primary" is meaningless to an agent while `#6366F1` is actionable.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
 | "I can approximate the colors from the screenshot" | Use CSS extraction or ask the AC for exact values. Approximation is a last resort, and must be marked as "inferred." |
-| "The typography details aren't important" | Font family, size, weight, line-height, and letter-spacing are ALL required. Partial type specs produce inconsistent UI. |
+| "The typography details aren't important" | Font family, size, weight, line-height, and letter-spacing are all required. Partial type specs produce inconsistent UI. |
 | "The Do's and Don'ts are obvious" | If they were obvious, AI agents wouldn't violate them. Be specific: "Don't use corners > 12px" prevents drift. |
 | "Agent prompts are just nice-to-have" | They're usage examples that demonstrate how to apply the system. They're the most-referenced section. |
 
 ### Red Flags
 
-- "If you find yourself writing 'clean' or 'modern' without specific values, STOP." → Add the exact value.
-- "If you find yourself skipping component states, STOP." → Every interactive element needs all states.
-- "If you find yourself guessing hex codes, STOP." → Extract from the source or ask the AC.
+- "If you find yourself writing 'clean' or 'modern' without specific values, stop." → Add the exact value.
+- "If you find yourself skipping component states, stop." → Every interactive element needs all states.
+- "If you find yourself guessing hex codes, stop." → Extract from the source or ask the AC.
 
 ## Integration
 

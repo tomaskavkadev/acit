@@ -5,7 +5,6 @@ description: >
   and content planning, or needs a growth plan. Also use when the user says "how do
   we reach customers", "marketing plan", or "GTM strategy".
   Triggers on /acit:mk-strategy <outcome>.
-disable-model-invocation: true
 argument-hint: "<outcome>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -207,12 +206,13 @@ Verify every acceptance criterion from Phase 2 is satisfied. Present the final d
 - **Max 3 attempts** per subtask before escalating to the user
 - **No implementation** — this skill produces strategy, not execution (no ad accounts, no publishing)
 - **Budget-agnostic by default** — work with whatever budget the user provides; if none given, ask
+- **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip ICP alignment. Marketing without audience definition is waste.**
-2. **NEVER present a strategy without a measurement plan.**
+1. **Align the strategy with the ICP before choosing channels**, because marketing without a defined audience wastes budget.
+2. **Include a measurement plan in every strategy**, because without metrics the AC can't tell what to keep or cut.
 
 ### Rationalization Table
 
@@ -223,8 +223,8 @@ Verify every acceptance criterion from Phase 2 is satisfied. Present the final d
 
 ### Red Flags
 
-- "If you find yourself picking channels without analysis, STOP." → Analyze first.
-- "If you find yourself skipping the measurement plan, STOP." → Every strategy needs metrics.
+- Picking channels without analysis → analyze first.
+- Skipping the measurement plan → add it; every strategy needs metrics.
 
 
 ## Integration

@@ -5,7 +5,6 @@ description: >
   SLI/SLO compliance. Also use when the user says "is production healthy",
   "check the status", or "what's the uptime".
   Triggers on /acit:ops-monitor <target>.
-disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash, WebFetch
 argument-hint: "<url-or-service>"
 license: MIT
@@ -154,22 +153,22 @@ Overall Status: <Healthy|Degraded|Unhealthy|Unknown>
 - **Large response body:** If the health endpoint returns >1MB, truncate the response in the report. Note the response size as a potential issue.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER modify infrastructure. This skill is read-only observation.**
-2. **NEVER report health without actually checking endpoints.**
+1. **Observe only; leave infrastructure unchanged**, because this skill is read-only and changes belong to `ops-deploy` or `ops-incident` with AC approval.
+2. **Report health only from endpoints checked in this run**, because health changes by the minute and remembered status is not evidence.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
-| "I checked earlier, it's fine" | Always check live. Health changes by the minute. |
+| "I checked earlier, it's fine" | Check live. Health changes by the minute. |
 | "The service should be up" | 'Should' isn't evidence. Check the endpoint. |
 
 ### Red Flags
 
-- "If you find yourself about to modify infrastructure, STOP." → Read-only. Report only.
-- "If you find yourself reporting health from memory, STOP." → Check live endpoints.
+- "If you find yourself about to modify infrastructure, stop." → Read-only. Report only.
+- "If you find yourself reporting health from memory, stop." → Check live endpoints.
 
 
 ## Integration

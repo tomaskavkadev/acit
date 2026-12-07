@@ -26,9 +26,9 @@ Manages the full billing lifecycle from pricing model design through invoice gen
 
 > **FINANCIAL DISCLAIMER — READ BEFORE USE**
 >
-> This skill provides **informational guidance only** and does **NOT** constitute financial advice.
+> This skill provides **informational guidance only** and does **not** constitute financial advice.
 > All outputs — invoices, pricing models, cash flow forecasts — are preliminary drafts and
-> **MUST be reviewed by a qualified accountant or financial professional** before any use.
+> **must be reviewed by a qualified accountant or financial professional** before any use.
 > Tax obligations, payment regulations, and accounting standards vary by jurisdiction.
 > The authors and contributors accept **no liability** for financial decisions made based on
 > this skill's output.
@@ -233,13 +233,14 @@ Flag overdue accounts and suggest collection actions:
 - **Accountant review required** — all outputs include a disclaimer that professional financial review is needed
 - **No tax advice** — tax rates are placeholders; actual tax obligations require professional guidance
 - **Read-only** — never modifies external systems or sends communications
+- **Hook-gated payments** — payment-changing actions (Stripe/Paddle/Fakturoid create, refund, cancel or send) are also gated by the plugin's PreToolUse guard (`hooks/guard-side-effects.sh`), which asks the user before they run
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER finalize pricing without AC approval — pricing decisions have revenue impact.**
-2. **NEVER produce forecasts without stating assumptions — every projection must list its inputs.**
+1. Finalize pricing only after AC approval, because pricing decisions have direct revenue impact.
+2. State the assumptions behind every forecast, because a projection is only as reliable as its listed inputs.
 
 ### Rationalization Table
 
@@ -251,9 +252,9 @@ Flag overdue accounts and suggest collection actions:
 
 ### Red Flags
 
-- "If you find yourself setting prices without AC input, STOP." -> AC gates all pricing decisions.
-- "If you find yourself presenting forecasts without listing assumptions, STOP." -> Every number needs its source.
-- "If you find yourself calculating final tax amounts, STOP." -> Taxes are placeholders requiring professional review.
+- "If you find yourself setting prices without AC input, stop." -> AC gates all pricing decisions.
+- "If you find yourself presenting forecasts without listing assumptions, stop." -> Every number needs its source.
+- "If you find yourself calculating final tax amounts, stop." -> Taxes are placeholders requiring professional review.
 
 
 ## Integration
@@ -267,14 +268,7 @@ Flag overdue accounts and suggest collection actions:
 
 ## Error Recovery
 
-| Situation | Detection | Response | Escalation |
-|-----------|-----------|----------|------------|
-| No fn-model data available | Financial model files not found | Proceed with AC-provided inputs; note that projections lack model backing | Ask AC to run fn-model first for better results |
-| Missing client information | Party details not in company brain | Use placeholder brackets `[CLIENT NAME]` | Ask AC to provide client details |
-| No contract terms found | lc-contract outputs not available | Ask AC for payment terms and deliverables | Proceed with standard Net 30 terms, flagged as assumed |
-| Pricing conflicts with fn-model | Proposed pricing contradicts unit economics | Flag the conflict; show LTV:CAC impact of proposed pricing | AC resolves; present both options with tradeoffs |
-| Cash flow data insufficient | Too few data points for meaningful forecast | Produce forecast with wide confidence ranges; note data limitations | Recommend tracking actuals for 3+ months before forecasting |
-| Task type ambiguous | Cannot determine which phases to run | Ask AC to clarify: invoice, pricing, cashflow, collections, or full | Default to full workflow if AC says "everything" |
+See [references/error-recovery.md](references/error-recovery.md) for the full table of situations, detection, response and escalation.
 
 ## Edge Cases
 

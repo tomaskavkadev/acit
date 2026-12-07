@@ -2,10 +2,10 @@
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER design without loading the spec or requirements first.**
-2. **NEVER skip the heuristic review phase.**
+1. **Load the spec or requirements before designing**, because the design has to serve the requirements, not a generic layout.
+2. **Run the heuristic review phase on every design**, because it catches usability issues before they reach implementation.
 
 ### Rationalization Table
 
@@ -16,8 +16,8 @@
 
 ### Red Flags
 
-- "If you find yourself designing without a spec, STOP." → Requirements first.
-- "If you find yourself skipping the heuristic review, STOP." → Review is mandatory.
+- "If you find yourself designing without a spec, stop." → Requirements first.
+- "If you find yourself skipping the heuristic review, stop." → Run the review before handoff.
 
 
 ## Integration

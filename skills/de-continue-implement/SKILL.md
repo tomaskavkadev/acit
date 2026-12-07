@@ -6,7 +6,6 @@ description: >
   interrupted. Also use when the user says "continue coding", "where was I",
   "resume implementation", or "pick up where I left off".
   Triggers on /acit:de-continue-implement [name].
-disable-model-invocation: true
 argument-hint: "[name]"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -96,10 +95,10 @@ Next step: <what will be done first>
 - On completion, sets `metadata.json` status to `"done"`
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER trust claimed progress without verifying actual code state.** Code is truth; metadata can be stale.
-2. **NEVER resume without presenting the status summary to the AC.** The AC confirms the resume point.
+1. **Check claimed progress against the actual code state before resuming**, because code is the source of truth and metadata can be stale.
+2. **Present the status summary to the AC before resuming**, because the AC confirms the resume point.
 
 ### Rationalization Table
 
@@ -111,8 +110,8 @@ Next step: <what will be done first>
 
 ### Red Flags
 
-- "If you find yourself resuming from metadata without checking actual code state, STOP." → Verify code matches claimed progress.
-- "If you find yourself skipping the status presentation, STOP." → Always show the AC where things stand.
+- Resuming from metadata without checking actual code state → stop and confirm the code matches the claimed progress.
+- Skipping the status presentation → stop and show the AC where things stand.
 
 ## Integration
 

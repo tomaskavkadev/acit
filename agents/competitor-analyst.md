@@ -67,7 +67,7 @@ Delivers a structured markdown report containing:
 7. **Assess moats.** For each top 3 competitor, identify moat types and rate their strength. Find at least one vulnerability per competitor.
 8. **Test pre-mortem hypotheses.** For each provided failure hypothesis related to competition, actively search for confirming or refuting evidence.
 
-For the full competitor matrix template, positioning map methodology, moat types, and vulnerability checklist, read [../references/competitor-analysis.md](../references/competitor-analysis.md).
+For the full competitor matrix template, positioning map methodology, moat types, and vulnerability checklist, read [../references/competitor-analysis.md](../skills/bp-validate/references/competitor-analysis.md).
 
 ## Success Metrics
 

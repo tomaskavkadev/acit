@@ -1,6 +1,6 @@
 # Browser-Based Testing with agent-browser
 
-When the feature under test has a web UI (detected by presence of HTML/JSX/TSX/Vue/Svelte files in the changeset or UX spec referencing screens/pages), use `agent-browser` CLI for ALL browser-based testing. **Never use Playwright, Puppeteer, Cypress, or Selenium.**
+When the feature under test has a web UI (detected by presence of HTML/JSX/TSX/Vue/Svelte files in the changeset or UX spec referencing screens/pages), use the `agent-browser` CLI for all browser-based testing rather than Playwright, Puppeteer, Cypress, or Selenium, so screenshots and snapshots are captured the same way in every run.
 
 ## Navigation and Interaction
 

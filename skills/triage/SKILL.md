@@ -6,7 +6,6 @@ description: >
   bug fix or minor feature. Also use when the user says "quick fix", "small change",
   "just do this", or describes something that sounds like a 1-2 hour task.
   Triggers on /acit:triage <task>.
-disable-model-invocation: true
 argument-hint: "<task description>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -155,7 +154,7 @@ Apply the 5-step evidence gate for all verification claims: (1) Identify the ver
    - Update `tasks.md` with the triage task and its status
    - Update `orchestrator-state.md` if this task relates to an active feature
 2. If no workspace exists:
-   - Do NOT create a full outcome workspace for XS/S tasks
+   - Don't create a full outcome workspace for XS/S tasks
    - Log the completion in the git commit message
 
 3. Show completion summary:
@@ -185,10 +184,10 @@ Recommended next:
 - **Route must be explicit** — always tell the AC whether triage is continuing or redirecting, and what command comes next
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip scale assessment.** Every task gets classified before routing — no exceptions.
-2. **NEVER execute M/L/XL tasks through triage.** Redirect to the full pipeline immediately.
+1. **Classify every task before routing it,** because the scale assessment decides which path the task takes.
+2. **Redirect M/L/XL tasks to the full pipeline** (`/acit:run`), because triage skips the planning and gates those sizes need.
 
 ### Rationalization Table
 
@@ -201,8 +200,8 @@ Recommended next:
 
 ### Red Flags
 
-- "If you find yourself executing without scale assessment, STOP." → Classify first, always.
-- "If you find yourself thinking 'this M-sized task can squeeze through triage', STOP." → Redirect to /acit:run.
+- Executing without a scale assessment → stop and classify first.
+- Thinking "this M-sized task can squeeze through triage" → redirect to `/acit:run`.
 
 ## Integration
 

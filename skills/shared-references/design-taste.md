@@ -12,7 +12,43 @@ Every interface needs an aesthetic point of view. Before implementation, commit 
 - **Tone** — minimal, editorial, playful, industrial, luxury, brutalist, or something else entirely
 - **Differentiation** — what single quality makes this memorable?
 
-Generic is the enemy. Default is the enemy. "It works" is not enough — it must work *beautifully*.
+Defaults are what make an interface look generated, so each visual choice below should be made on purpose for this product rather than inherited from a template.
+
+### Design Decisions (required before building)
+
+Record this block in the design spec or the implementation plan before writing any frontend code. Reviewers check the built UI against it, so a missing or vague block means the review has nothing to hold the output to.
+
+```markdown
+## Design Decisions
+- Display typeface: <family> — weights used: <e.g. 600, 700>
+- Text typeface: <family> — weights used: <e.g. 400, 500>
+- Type scale: <ratio or explicit sizes, e.g. 14 / 16 / 20 / 28 / 40 / 64 px>, body line-height <e.g. 1.6>, heading line-height <e.g. 1.05>
+- Image/illustration style: <e.g. documentary product photography, flat two-tone line illustrations, 3D renders, abstract generative shapes, none (type-only)> — source: <stock set / custom / generated / client assets>
+- Background base and accent: <exact token values>
+- Banned patterns checked: yes (see "Banned Default Patterns")
+```
+
+If the project already has a design system, copy its values into the block instead of choosing new ones.
+
+---
+
+## Banned Default Patterns
+
+Models reproduce named patterns far more reliably than they avoid a vague "AI look", so these are listed concretely. Don't use any of them unless the design spec or brand explicitly asks for it:
+
+- Cream, beige, or off-white "paper" backgrounds as the default page base
+- An italic or differently colored accent word inside a heading (e.g. "Build *faster* products")
+- 01 / 02 / 03 numbering on sections, features, or steps
+- Pill-shaped (`rounded-full`) buttons used for every button
+- Purple-to-blue (or violet-to-pink) gradients, gradient text, and glowing purple buttons
+- Glassmorphism cards (`backdrop-blur` panels with translucent white borders) as the main card style
+- Emoji used as bullets, icons, or section markers
+- A centered hero with headline, subline, and two side-by-side CTA buttons as the default hero
+- Three equal feature cards in a row with an icon on top of each
+- A small uppercase "eyebrow" label with wide letter-spacing above every section heading
+- Sparkle / magic-wand icons to signal "AI"
+
+When the reviewer finds one of these without a spec reference, it is a finding, not a style preference.
 
 ---
 
@@ -49,7 +85,7 @@ Generic is the enemy. Default is the enemy. "It works" is not enough — it must
 - **Tinted shadows** — shadows should carry the background hue, not be generic gray. Use `shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)]` or similar
 - **No "AI purple"** — the purple/blue gradient AI aesthetic is banned. No purple button glows, no neon gradients.
 - **Neutral bases** — Zinc, Slate, or Stone for backgrounds, with a singular high-contrast accent (Emerald, Electric Blue, Deep Rose)
-- **Glassmorphism done right** — if using glass effects, go beyond `backdrop-blur`. Add `border-white/10` inner border and `shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]`
+- **Glass effects only when the spec asks for them** — glassmorphism cards are on the banned list as a default. If the brand calls for glass, go beyond `backdrop-blur`: add a `border-white/10` inner border and `shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]`
 - **No flat sections** — add subtle texture: noise, grain, micro-patterns, or ambient gradients to break up large flat areas
 
 ### Anti-Patterns
@@ -71,7 +107,7 @@ Generic is the enemy. Default is the enemy. "It works" is not enough — it must
 - **CSS Grid over Flexbox math** — use Grid instead of complex flex percentage calculations
 - **Layout variety** — avoid centering everything. Mix left-aligned, right-aligned, split-screen, and asymmetric layouts
 - **Generous padding** — use `p-8` or `p-10` for card content, not `p-4`
-- **Mobile collapse** — any asymmetric layout above `md:` MUST fall back to strict single-column on mobile (`w-full px-4 py-8`)
+- **Mobile collapse** — any asymmetric layout above `md:` falls back to strict single-column on mobile (`w-full px-4 py-8`), because asymmetric columns become unreadable at 375px
 - **Variable border-radius** — vary by element hierarchy. Major containers: `rounded-2xl` or `rounded-[2.5rem]`. Inputs: `rounded-lg`. Badges: `rounded-full`.
 - **Optical alignment** — mathematical centering can look off. Apply 1-2px adjustments for visual balance.
 - **Content containers handle overflow** — use `truncate`, `line-clamp-*`, or `break-words`. Add `min-w-0` to flex children for truncation.
@@ -91,7 +127,7 @@ Generic is the enemy. Default is the enemy. "It works" is not enough — it must
 
 ### Rules
 
-Every interactive element MUST implement:
+Every interactive element implements these states, because users rely on them to know what the UI is doing:
 
 - **Hover** — background shift, subtle scale, or translate (`hover:bg-gray-50`, `hover:scale-[1.02]`)
 - **Active/pressed** — physical feedback: `active:scale-[0.98]` or `active:translate-y-[1px]`
@@ -197,6 +233,7 @@ Every interactive element MUST implement:
 
 Before writing frontend code, verify:
 
+- [ ] Design Decisions block recorded (typeface pair with scale, image/illustration style, base and accent colors)
 - [ ] Font choice is intentional (not a generic default)
 - [ ] Color palette defined with one accent, neutral base, no pure black
 - [ ] Layout plan avoids generic 3-card grids and centered-everything
@@ -217,7 +254,8 @@ Before submitting for review, verify:
 - [ ] Keyboard navigation works (tab, enter, escape, arrow keys where relevant)
 - [ ] Focus rings visible on all interactive elements
 - [ ] Mobile layout tested at 375px width
-- [ ] No AI-slop patterns (check against anti-patterns above)
+- [ ] None of the Banned Default Patterns present unless the spec asks for them
+- [ ] Rendered typefaces, sizes, and image style match the Design Decisions block
 - [ ] Semantic HTML used throughout (not div soup)
 - [ ] Images have `width`, `height`, and `alt`
 - [ ] No `transition: all`, no `h-screen`, no `outline-none` without replacement

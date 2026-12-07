@@ -5,7 +5,6 @@ description: >
   activation events and success milestones, or needs an onboarding content plan.
   Also use when the user says "how do we onboard users" or "improve activation".
   Triggers on /acit:cs-onboard <product>.
-disable-model-invocation: true
 argument-hint: "<product>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -177,12 +176,13 @@ Compile all approved elements into a single onboarding design document containin
 - **No implementation** — produces the onboarding design document, not the actual product changes
 - **Progressive disclosure** — never overwhelm users; introduce complexity only after core value is delivered
 - **Evidence-based targets** — activation and completion rates must reference industry benchmarks, not guesses
+- **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER design onboarding without defining the activation event first.**
-2. **NEVER skip measurement setup.**
+1. **Define the activation event before designing onboarding**, because every step exists to move users toward it.
+2. **Include measurement setup in the design**, because without it the flow can't be optimized.
 
 ### Rationalization Table
 
@@ -193,8 +193,8 @@ Compile all approved elements into a single onboarding design document containin
 
 ### Red Flags
 
-- "If you find yourself designing flows without understanding the product, STOP." → Understand first.
-- "If you find yourself skipping the activation event definition, STOP." → Activation drives everything.
+- Designing flows without understanding the product → understand the product first.
+- Skipping the activation event definition → define it; activation drives everything.
 
 
 ## Integration

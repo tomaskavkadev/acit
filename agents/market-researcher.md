@@ -63,7 +63,7 @@ Delivers a structured markdown report containing:
 5. **Assess timing risk.** Is it too early, too late, or right on time?
 6. **Test pre-mortem hypotheses.** For each provided failure hypothesis, actively search for confirming or refuting evidence.
 
-For the full market sizing framework, TAM/SAM/SOM methods, data source lists, and trend scoring criteria, read [../references/market-research.md](../references/market-research.md).
+For the full market sizing framework, TAM/SAM/SOM methods, data source lists, and trend scoring criteria, read [../references/market-research.md](../skills/bp-validate/references/market-research.md).
 
 ## Success Metrics
 

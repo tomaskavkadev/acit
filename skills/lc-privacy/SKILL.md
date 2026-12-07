@@ -5,7 +5,6 @@ description: >
   for GDPR/CCPA compliance, or needs to assess privacy risks. Also use when the
   user says "privacy assessment", "DPIA needed", or "do we handle data properly".
   Triggers on /acit:lc-privacy <project>.
-disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Write
 argument-hint: "<project>"
 license: MIT
@@ -21,7 +20,7 @@ effort: medium
 
 ## Legal Disclaimer
 
-**The output of this skill is informational only and does NOT constitute legal advice.** All generated assessments, risk ratings, and mitigation recommendations MUST be reviewed by a qualified privacy professional or legal counsel before being relied upon for compliance decisions. Privacy regulations vary by jurisdiction and change frequently. This tool cannot substitute for professional legal judgment.
+**The output of this skill is informational only and does not constitute legal advice.** All generated assessments, risk ratings, and mitigation recommendations must be reviewed by a qualified privacy professional or legal counsel before being relied upon for compliance decisions. Privacy regulations vary by jurisdiction and change frequently. This tool cannot substitute for professional legal judgment.
 
 ---
 
@@ -178,10 +177,10 @@ Apply the 7 Privacy by Design principles and privacy engineering patterns (data 
 - **Single report** — produces one consolidated report per invocation
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip the legal disclaimer — outputs require professional legal review.**
-2. **NEVER approve data processing without mapping the full data flow first.**
+1. Include the legal disclaimer in every output, because the assessment needs professional legal review before anyone relies on it.
+2. Map the full data flow before assessing data processing, because privacy risks hide in flows nobody has mapped.
 
 ### Rationalization Table
 
@@ -192,8 +191,8 @@ Apply the 7 Privacy by Design principles and privacy engineering patterns (data 
 
 ### Red Flags
 
-- "If you find yourself skipping the data flow mapping, STOP." → Map flows first.
-- "If you find yourself omitting the legal disclaimer, STOP." → Always include it.
+- "If you find yourself skipping the data flow mapping, stop." → Map flows first.
+- "If you find yourself omitting the legal disclaimer, stop." → Always include it.
 
 
 ## Integration

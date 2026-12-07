@@ -20,7 +20,7 @@ Use these techniques in order of increasing cost. Stop when you have enough evid
 #### 2c. Log and Output Analysis
 
 - If logging exists, read the logs around the failure timestamp
-- If no logging exists, note where strategic log statements would help (but do NOT add them yet)
+- If no logging exists, note where strategic log statements would help (but don't add them yet)
 - Compare successful vs. failed execution paths
 
 #### 2d. Git Bisect (when applicable)

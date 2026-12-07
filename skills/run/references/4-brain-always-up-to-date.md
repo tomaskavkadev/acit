@@ -31,7 +31,7 @@ The Company Brain (`.acit/company-brain/`) is a living document that evolves as 
 | `cs-feedback` | `personas.md`, `brand/value-proposition.md` — customer feedback validates or challenges |
 
 **Rules:**
-- NEVER write to Company Brain without AC approval
+- Write to Company Brain only with AC approval, because the AC controls their strategic context
 - Propose at skill completion boundaries, not mid-skill
 - Show current vs. proposed content
 - AC can approve, revise, or dismiss

@@ -20,7 +20,7 @@ Input Artifacts:
 
 Constraints:
 - Read-only — do not modify any files
-- Map ALL paths, not just happy paths — error and edge paths are the primary value
+- Map all paths, not just happy paths — error and edge paths are the primary value
 - Every error path must include a recovery action — no "TBD" or "handle later"
 - Flag open questions explicitly — do not guess at missing information
 - Minimum 2x error/edge paths compared to happy paths

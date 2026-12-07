@@ -5,7 +5,6 @@ description: >
   sourcing strategy, or offer letter templates. Also use when the user says
   "hire a developer", "write a JD", or "design interview process".
   Triggers on /acit:hr-hire <role>.
-disable-model-invocation: true
 argument-hint: "<role>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -143,10 +142,10 @@ Offer three options: **Approve**, **Edit** (specific changes), or **Regenerate**
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER publish a JD without inclusive language review.**
-2. **NEVER design interviews without scoring rubrics — gut-feel interviews produce biased results.**
+1. Run an inclusive language review before publishing a JD, because biased wording narrows the candidate pool.
+2. Give every interview stage a scoring rubric, because gut-feel interviews produce biased and inconsistent results.
 
 ### Rationalization Table
 
@@ -158,8 +157,8 @@ Offer three options: **Approve**, **Edit** (specific changes), or **Regenerate**
 
 ### Red Flags
 
-- "If you find yourself writing requirements lists longer than 8 items, STOP." -> Trim to essentials; long lists deter qualified candidates.
-- "If you find yourself designing interviews without rubrics, STOP." -> Every stage needs scoring criteria.
+- "If you find yourself writing requirements lists longer than 8 items, stop." -> Trim to essentials; long lists deter qualified candidates.
+- "If you find yourself designing interviews without rubrics, stop." -> Every stage needs scoring criteria.
 
 ## Integration
 

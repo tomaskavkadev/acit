@@ -67,7 +67,7 @@ Delivers a structured markdown report containing:
 6. **Map the buyer journey.** For the primary persona, identify where they are at each awareness stage and what channels reach them.
 7. **Test pre-mortem hypotheses.** For each provided failure hypothesis related to customer fit, actively search for confirming or refuting evidence.
 
-For the full JTBD framework, pain/gain scoring criteria, persona template, buyer journey stages, and willingness-to-pay methods, read [../references/icp-framework.md](../references/icp-framework.md).
+For the full JTBD framework, pain/gain scoring criteria, persona template, buyer journey stages, and willingness-to-pay methods, read [../references/icp-framework.md](../skills/bp-validate/references/icp-framework.md).
 
 ## Success Metrics
 

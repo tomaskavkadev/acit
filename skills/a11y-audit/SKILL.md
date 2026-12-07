@@ -5,7 +5,6 @@ description: >
   testing, or screen reader compatibility review. Also use when the user says "check
   accessibility", "run an a11y audit", or "are we WCAG compliant".
   Triggers on /acit:a11y-audit <target>.
-disable-model-invocation: true
 argument-hint: "<target>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -117,23 +116,23 @@ Present to AC:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip manual testing** even if automated scans show zero violations. Automated tools miss keyboard traps, focus order issues, and ARIA misuse.
-2. **NEVER mark PASS without evidence.** "No violations found" requires citing the tool run and its output.
+1. **Run manual testing even when automated scans show zero violations**, because automated tools miss keyboard traps, focus order issues, and ARIA misuse.
+2. **Mark PASS only with evidence**, because "no violations found" means nothing without the tool run and its output cited.
 
 ### Rationalization Table
 
 | Excuse the Model Generates | Reality |
 |---|---|
-| "Automated scan found no issues, we're compliant" | Automated tools catch <40% of WCAG issues. Manual testing is mandatory. |
+| "Automated scan found no issues, we're compliant" | Automated tools catch <40% of WCAG issues. Manual testing is still required. |
 | "Accessibility can be added later" | Retrofitting accessibility is 10x harder than building it in. |
 | "This is an internal tool, a11y doesn't apply" | Internal tools are used by people with disabilities too. |
 
 ### Red Flags
 
-- "If you find yourself fixing code instead of auditing, STOP." → This skill reports; `de-implement` fixes.
-- "If you find yourself skipping keyboard testing, STOP." → Keyboard access is the foundation of all assistive tech.
+- "If you find yourself fixing code instead of auditing, stop." → This skill reports; `de-implement` fixes.
+- "If you find yourself skipping keyboard testing, stop." → Keyboard access is the foundation of all assistive tech.
 
 ## Integration
 

@@ -34,7 +34,7 @@ Stop work and report to the Autonomous Contributor (human operator).
 
 ## Mandatory Escalation Triggers
 
-An agent MUST escalate (skip Tier 1 retries) when any of these conditions are met:
+An agent escalates directly (skipping Tier 1 retries) when any of these conditions are met, because retrying will not fix them:
 
 | Trigger | Tier | Rationale |
 |---------|------|-----------|
@@ -79,7 +79,7 @@ Recommended Next Step:
 
 ## Anti-Guessing Rules
 
-These rules apply to ALL agents in ALL situations:
+These rules apply to all agents in all situations:
 
 1. **No silent assumptions** — If the agent fills in missing information from its own reasoning rather than from evidence, it must flag the assumption explicitly. Undisclosed assumptions are escalation violations.
 

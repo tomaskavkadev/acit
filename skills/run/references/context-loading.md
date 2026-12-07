@@ -7,7 +7,7 @@ for relevant entries from prior projects. If a playbook or anti-pattern applies 
 stage, summarize it for the AC and incorporate its lessons.
 
 **Agent-level knowledge flow:** When any skill invokes agents (parallel task executors, reviewers,
-researchers), relevant knowledge MUST be included in each agent's context document via the
+researchers), include relevant knowledge in each agent's context document via the
 Relevant Knowledge field (see context-protocol.md). Stage-level consultation alone is insufficient —
 agents doing the actual work must receive applicable knowledge directly.
 
@@ -52,11 +52,11 @@ For the full protocol — when to trigger, proposal format, approval flow, and r
 - `retro` may update `priorities.md`, `red-lines.md`, `strategy.md`
 - Any pivot decision may update `priorities.md`, `strategy.md`
 
-**Rules:** NEVER auto-update. Always propose and wait for AC approval. See Iron Law #10.
+**Rules:** Propose each update and wait for AC approval rather than updating automatically, because the AC controls their strategic context. See core rule #10 in [rationalization-resistance.md](rationalization-resistance.md).
 
 ## Context-Aware Step Presentation
 
-When presenting steps for AC approval, do NOT use generic "Proceed or skip?" prompts. Instead, use context-aware prompts that explain why the step matters for this specific request and what the domain-specific risk of skipping is.
+When presenting steps for AC approval, use context-aware prompts that explain why the step matters for this specific request and what the domain-specific risk of skipping is.
 
 **Format:**
 

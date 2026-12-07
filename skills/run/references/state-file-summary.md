@@ -1,9 +1,9 @@
 # State File Summary
 
 
-- "If you find yourself about to invoke a Stage N+1 skill without a gate approval, STOP." → Present the gate. Wait for explicit approval.
-- "If you find yourself thinking 'the AC already knows this', STOP." → Present the information anyway. The AC confirms, not you.
-- "If you find yourself combining multiple skip decisions into one question, STOP." → Each step gets its own confirmation.
+- About to invoke a Stage N+1 skill without a gate approval → present the gate and wait for explicit approval.
+- Thinking "the AC already knows this" → present the information anyway; the AC confirms, not you.
+- Combining multiple skip decisions into one question → give each step its own confirmation.
 
 ## Error Recovery
 

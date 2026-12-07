@@ -5,7 +5,6 @@ description: >
   or component design beyond wireframes. Also use when the user says "make it look
   good", "design the UI", or "create high-fi mockups".
   Triggers on /acit:ui-design <feature>.
-disable-model-invocation: true
 argument-hint: "<feature>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -135,10 +134,10 @@ Present complete design specification to AC:
 
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER skip component states** even for "simple" components. Missing states cause implementation gaps.
-2. **NEVER use raw color/spacing values.** Everything references design tokens. No exceptions.
+1. **Specify component states even for "simple" components**, because missing states become implementation gaps that developers fill by guessing.
+2. **Reference design tokens for every color and spacing value**, because raw values drift from the system and can't be themed or updated in one place.
 
 ### Rationalization Table
 
@@ -150,9 +149,9 @@ Present complete design specification to AC:
 
 ### Red Flags
 
-- "If you find yourself writing CSS or HTML, STOP." → That's `de-implement`.
-- "If you find yourself designing user flows, STOP." → That's `ux-design`.
-- "If you find yourself writing button labels, STOP." → That's `con-copy`.
+- "If you find yourself writing CSS or HTML, stop." → That's `de-implement`.
+- "If you find yourself designing user flows, stop." → That's `ux-design`.
+- "If you find yourself writing button labels, stop." → That's `con-copy`.
 
 ## Integration
 

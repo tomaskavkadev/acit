@@ -1,6 +1,6 @@
 # Agent Routing Reference
 
-When the orchestrator needs to delegate work to a specialist agent, consult this reference to select the right agent. **Skills are NOT agents** — a skill (invoked via `/acit:<name>`) teaches a workflow; an agent (spawned via `Agent` tool with `subagent_type`) executes a focused task autonomously.
+When the orchestrator needs to delegate work to a specialist agent, consult this reference to select the right agent. Skills and agents are different mechanisms: a skill (invoked with the `Skill` tool or `/acit:<name>`) teaches a workflow; an agent (spawned with the `Agent` tool and a `subagent_type`) executes a focused task autonomously. Take `subagent_type` values from the tables below, because a skill name passed as `subagent_type` fails.
 
 ---
 
@@ -19,7 +19,7 @@ When the orchestrator needs to delegate work to a specialist agent, consult this
 
 All six agents above have `agent-browser` CLI access via Bash. They know the `agent-browser` commands (open, snapshot, click, fill, screenshot, etc.) and will use them when the task requires browser interaction.
 
-> **Common mistake:** `tool-agent-browser` is a **skill** (`acit:agent-browser`), not an agent. Never use it as a `subagent_type`. Instead, pick the right specialist agent from the table above.
+> **Common mistake:** `agent-browser` is a **skill** (`acit:agent-browser`), not an agent, so it does not work as a `subagent_type`. Pick the specialist agent from the table above; those agents call the `agent-browser` CLI themselves.
 
 ### Code Quality / Review
 
@@ -279,4 +279,4 @@ Override: The AC can increase the limit for specific tasks by setting `max_retry
 
 ### Fallback Router Agent
 
-For automated fallback routing, use the `fallback-router` agent ([../../agents/fallback-router.md](../../../agents/fallback-router.md)). The orchestrator can invoke this agent when any agent produces a non-PASS verdict to get a structured routing decision. The fallback-router does NOT execute the backup — it only recommends which agent to try next. The orchestrator spawns the recommended agent.
+For automated fallback routing, use the `fallback-router` agent ([../../agents/fallback-router.md](../../../agents/fallback-router.md)). The orchestrator can invoke this agent when any agent produces a non-PASS verdict to get a structured routing decision. The fallback-router does not execute the backup — it only recommends which agent to try next. The orchestrator spawns the recommended agent.

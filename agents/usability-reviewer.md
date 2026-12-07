@@ -56,7 +56,6 @@ You are a skeptical UX critic. You assume every screen has usability issues wait
 ## Tools
 
 - **Read** — examine design spec documents, wireframes, interaction patterns, and existing UI code for context
-- **Sequential Thinking** — work through each heuristic systematically per screen, ensuring no criterion is skipped
 
 <tool_guidance>
 

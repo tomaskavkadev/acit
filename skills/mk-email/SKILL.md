@@ -196,7 +196,7 @@ Present the complete campaign as a single structured document:
 
 ## Constraints
 
-- **No sending** — This skill produces campaign copy and strategy, not API calls or platform configuration
+- **No sending** — This skill produces campaign copy and strategy, not API calls or platform configuration. Sending is also gated by the plugin's PreToolUse guard (`hooks/guard-side-effects.sh`), which asks the user before a send goes out.
 - **AC approval required** — Phase 3 must complete before any email writing begins
 - **One campaign type per invocation** — Run the skill again for a different type
 - **Evidence over claims** — Timing and segmentation recommendations cite rationale from the reference material
@@ -205,10 +205,10 @@ Present the complete campaign as a single structured document:
 - **Templates are starting points** — Adapt to the user's brand voice and audience context
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER write emails without defining the campaign goal first.**
-2. **NEVER skip deliverability checklist.**
+1. **Define the campaign goal before writing emails**, because the goal decides the sequence, the CTAs and the success metrics.
+2. **Complete the deliverability checklist for every campaign**, because emails that land in spam waste the whole sequence.
 
 ### Rationalization Table
 
@@ -219,8 +219,8 @@ Present the complete campaign as a single structured document:
 
 ### Red Flags
 
-- "If you find yourself writing emails without a campaign goal, STOP." → Goal first.
-- "If you find yourself skipping the deliverability checklist, STOP." → Always check.
+- Writing emails without a campaign goal → define the goal first.
+- Skipping the deliverability checklist → complete it before delivery.
 
 
 ## Integration

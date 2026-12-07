@@ -9,7 +9,7 @@ All ACIT skills behave as workflows, not one-shot answers. The skill must make p
 3. If a phase or step can be skipped, present skip as an explicit decision with impact. Never silently skip.
 4. If the next phase needs AC input, say exactly what input is needed.
 5. When the skill finishes, always recommend the next command or next workflow branch.
-6. After every skill completion, check whether findings should update the Company Brain or Product Context. If yes, propose the change to the AC using the [brain-update-protocol](brain-update-protocol.md) before proceeding to the next skill. NEVER auto-update — always propose and wait for approval.
+6. After every skill completion, check whether findings should update the Company Brain or Product Context. If yes, propose the change to the AC using the [brain-update-protocol](brain-update-protocol.md) before proceeding to the next skill. Don't auto-update; propose and wait for approval, because the brain is the AC's source of strategy.
 
 ## Phase Transition Format
 
@@ -79,6 +79,6 @@ Recommended next:
 **Rules:**
 - If the skill is read-only, explicitly state that no source code was modified.
 - If the skill wrote files, name the key artifact paths AND state what verification was performed on them.
-- The "Verified" section is REQUIRED, not optional. A completion output without verification evidence is incomplete.
+- The "Verified" section is required. A completion output without verification evidence is incomplete.
 - The "NOT verified" section prevents false confidence — it makes blind spots explicit so downstream skills (review, QA) know what to check.
-- **NEVER state "matches design" or "visually correct" in the Produced section without corresponding screenshot evidence in the Verified section.** Unsubstantiated visual accuracy claims violate Iron Law #12.
+- **Claim "matches design" or "visually correct" in the Produced section only when the Verified section has the screenshot evidence for it**, because downstream review and QA rely on that claim and skip their own visual checks when it is present.

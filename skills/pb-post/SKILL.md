@@ -5,7 +5,6 @@ description: >
   Twitter/X, or other platforms. Also use when the user says "write a LinkedIn
   post", "draft a tweet", or "create a social post about".
   Triggers on /acit:pb-post <platform> <topic>.
-disable-model-invocation: true
 argument-hint: "<platform> <topic>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -126,10 +125,10 @@ Offer three options:
 - **Under character limits** — the final draft must always fit within the platform's published character limit.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER draft without loading brand strategy context.**
-2. **NEVER exceed platform character/format constraints.**
+1. **Load brand strategy context before drafting**, because every post represents the brand.
+2. **Stay within platform character and format limits**, because over-limit posts get truncated or rejected.
 
 ### Rationalization Table
 
@@ -140,8 +139,8 @@ Offer three options:
 
 ### Red Flags
 
-- "If you find yourself posting without brand context, STOP." → Load brand strategy first.
-- "If you find yourself ignoring platform constraints, STOP." → Each platform has rules.
+- Drafting without brand context → load brand strategy first.
+- Ignoring platform constraints → check the platform format rules.
 
 
 ## Integration

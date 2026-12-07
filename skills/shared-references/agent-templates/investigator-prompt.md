@@ -17,10 +17,10 @@ Input Artifacts:
 | Prior Evidence | — | {{prior_evidence}} |
 
 Constraints:
-- COLLECT evidence only — do NOT form hypotheses or propose fixes
+- Collect evidence only; leave hypotheses and fixes to the downstream agents
 - Every piece of evidence must cite file:line
 - Map affected code paths completely
-- Do NOT share findings directly with solution-designer
+- Return findings to the orchestrator rather than sharing them directly with solution-designer
 
 Expected Output:
 Evidence catalog: code paths, state snapshots, timeline of events, reproduction conditions. No hypotheses.

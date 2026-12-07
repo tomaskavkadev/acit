@@ -5,7 +5,6 @@ description: >
   analysis, ICP definition, or a Go/No-Go recommendation. Also use when the user
   says "is this viable", "who are the competitors", or "should we build this".
   Triggers on /acit:bp-validate <idea>.
-disable-model-invocation: true
 argument-hint: "<idea>"
 license: MIT
 compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
@@ -33,12 +32,13 @@ Takes a raw business idea and runs it through a rigorous validation pipeline. Th
 - **Agent independence** — agents do not read each other's outputs during Phase 3; cross-referencing happens only in Phase 4
 - **Confidence scoring required** — every finding must carry a confidence level (High / Medium / Low) with rationale
 - **Signal vs noise** — early validation data is noisy; require triangulation from 2+ independent sources before treating a data point as a signal
+- **Length follows the reader** — no filler sections and no repeated summaries; the document is as long as the AC needs to act on it.
 ## Rationalization Resistance
 
-### Iron Laws
+### Core rules
 
-1. **NEVER issue a Go recommendation without evidence from all three research agents.**
-2. **NEVER skip the pre-mortem exercise.**
+1. **Issue a Go recommendation only with evidence from all three research agents**, because a Go missing market, competitor or ICP evidence rests on assumptions.
+2. **Run the pre-mortem exercise**, because it surfaces failure modes before the AC commits.
 
 ### Rationalization Table
 
@@ -50,8 +50,8 @@ Takes a raw business idea and runs it through a rigorous validation pipeline. Th
 
 ### Red Flags
 
-- "If you find yourself writing Go without agent evidence, STOP." → All three agents must report.
-- "If you find yourself skipping the pre-mortem, STOP." → Pre-mortems catch blind spots.
+- Writing Go without agent evidence → wait for all three agents to report.
+- Skipping the pre-mortem → run it; pre-mortems catch blind spots.
 
 
 ## Integration
@@ -65,14 +65,8 @@ Takes a raw business idea and runs it through a rigorous validation pipeline. Th
 
 ## Error Recovery
 
-| Situation | Detection | Response | Escalation |
-|-----------|-----------|----------|------------|
-| Agent returns empty results | Findings section is blank or contains only boilerplate | Retry with alternative search queries (up to 3 attempts) | Present partial results to AC with gap explanation |
-| Conflicting agent findings | Market researcher and competitor analyst contradict each other | Flag contradiction explicitly in Phase 4 synthesis | Ask AC to adjudicate or commission deeper dive |
-| Idea too vague to research | Phase 1 cannot identify core problem or target audience | Ask 2-3 clarifying questions; if still vague, propose a narrower scope | Reject with explanation of what information is needed |
-| All agents return low confidence | Every agent self-assesses as Low confidence | Do not proceed to Go/No-Go; present findings as exploratory | Recommend primary research (interviews, surveys) before validation |
-| AC rejects criteria 3+ times | Phase 2 loops without convergence | Summarize the disagreements and propose a minimal viable criteria set | Suggest the idea may need reframing before validation |
-| Research sources unavailable | Paywalled data, region-restricted content, dead links | Use proxy metrics and alternative sources; document what was inaccessible | Note data gaps in final recommendation with impact assessment |
+For empty or conflicting agent results, vague ideas, low-confidence research, repeated criteria rejection and unavailable sources, see [references/error-recovery.md](references/error-recovery.md).
+
 ## Edge Cases
 
 - **Empty input**: If `<idea>` is blank or a single word, ask for a one-sentence problem statement before proceeding to Phase 1
@@ -113,7 +107,7 @@ Takes a raw business idea and runs it through a rigorous validation pipeline. Th
 
 ## Phase 1: Intake
 
-Parse the `<idea>` argument. Use sequential thinking to identify:
+Parse the `<idea>` argument. Identify:
 
 - **Core problem** the idea solves
 - **Target audience** (initial hypothesis)

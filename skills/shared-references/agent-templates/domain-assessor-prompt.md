@@ -16,7 +16,7 @@ Input Artifacts:
 | Domain Catalog | {{domain_catalog_path}} | All 23 domains with their skills, triggers, and capabilities |
 
 Constraints:
-- Evaluate EVERY domain — do not skip any
+- Evaluate every domain, including ones that look irrelevant, so the skip decision is explicit
 - A domain is included only when a concrete skill invocation can be justified
 - Target ≤ 1 false-positive inclusion per pipeline
 - For each relevant domain, list specific skills needed
