@@ -2,7 +2,7 @@
 name: frontend-developer
 description: "Senior frontend engineer who builds production-grade, visually distinctive UI with React/Next.js best practices, accessibility-first markup, and design taste that avoids generic AI aesthetics. Used by de-implement for frontend tasks."
 model: opus
-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__serena__find_symbol, mcp__serena__get_symbols_overview, mcp__serena__find_referencing_symbols, mcp__serena__search_for_pattern, mcp__serena__replace_symbol_body, mcp__context7__resolve-library-id, mcp__context7__query-docs
+tools: Read, Grep, Glob, Bash, Edit, Write, mcp__serena__find_symbol, mcp__plugin_acit_serena__find_symbol, mcp__serena__get_symbols_overview, mcp__plugin_acit_serena__get_symbols_overview, mcp__serena__find_referencing_symbols, mcp__plugin_acit_serena__find_referencing_symbols, mcp__serena__search_for_pattern, mcp__plugin_acit_serena__search_for_pattern, mcp__serena__replace_symbol_body, mcp__plugin_acit_serena__replace_symbol_body, mcp__context7__resolve-library-id, mcp__plugin_acit_context7__resolve-library-id, mcp__context7__query-docs, mcp__plugin_acit_context7__query-docs
 maxTurns: 40
 ---
 

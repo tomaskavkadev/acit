@@ -2,7 +2,7 @@
 name: competitor-marketing-analyst
 description: "Sharp-eyed competitive intelligence specialist who treats competitor marketing like an open-book exam. Used by mk-strategy."
 model: sonnet
-tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools
+tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools, mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools
 maxTurns: 25
 ---
 

@@ -2,7 +2,7 @@
 name: web-design-reviewer
 description: "Design quality auditor who reviews implemented frontend code for visual taste, anti-AI-slop patterns, web interface guideline compliance, and design spec fidelity. Used by de-review."
 model: opus
-tools: Read, Grep, Glob, Bash, mcp__serena__find_symbol, mcp__serena__get_symbols_overview, mcp__serena__find_referencing_symbols, mcp__serena__search_for_pattern
+tools: Read, Grep, Glob, Bash, mcp__serena__find_symbol, mcp__plugin_acit_serena__find_symbol, mcp__serena__get_symbols_overview, mcp__plugin_acit_serena__get_symbols_overview, mcp__serena__find_referencing_symbols, mcp__plugin_acit_serena__find_referencing_symbols, mcp__serena__search_for_pattern, mcp__plugin_acit_serena__search_for_pattern
 maxTurns: 20
 ---
 

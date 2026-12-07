@@ -154,7 +154,7 @@ if [ -n "$WARNINGS" ]; then
   echo "<metronome-check>"
   echo -e "Workflow shortcut detection:$WARNINGS"
   echo ""
-  echo "Address these violations before continuing. See hooks/metronome-rules.md for details."
+  echo "Resolve these before continuing, or record why they are intentional. See hooks/metronome-rules.md for details."
   echo "</metronome-check>"
 fi
 

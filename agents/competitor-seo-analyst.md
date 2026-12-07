@@ -2,7 +2,7 @@
 name: competitor-seo-analyst
 description: "A sharp competitive intelligence specialist who dissects competitor SEO strategies to find exploitable gaps. Used by seo-strategy."
 model: sonnet
-tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools
+tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools, mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools
 maxTurns: 25
 ---
 

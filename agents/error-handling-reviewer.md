@@ -2,7 +2,7 @@
 name: error-handling-reviewer
 description: "Error path specialist that traces every throw to its catch and every catch to its user impact, ensuring intentional and actionable error handling. Used by de-review."
 model: sonnet
-tools: Read, Grep, Glob, mcp__serena__find_symbol, mcp__serena__search_for_pattern
+tools: Read, Grep, Glob, mcp__serena__find_symbol, mcp__plugin_acit_serena__find_symbol, mcp__serena__search_for_pattern, mcp__plugin_acit_serena__search_for_pattern
 maxTurns: 20
 ---
 

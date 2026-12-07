@@ -35,11 +35,11 @@ if [ -n "$ACTIVE_OUTCOMES" ]; then
   echo "<brain-sync-context>"
   echo "Active .ac outcomes detected:$ACTIVE_OUTCOMES"
   echo ""
-  echo "REMINDER: Keep .acit/ brain files up-to-date. After any task completion, decision, or meaningful change, update:"
+  echo "Keep the .acit/ brain files current so the next session can resume: after a task completes, a decision is made, or something meaningful changes, update"
   echo "- tasks.md (task status)"
   echo "- orchestrator-state.md (stage progress, decisions log)"
-  echo "- metadata.json (if status/metrics change)"
-  echo "NEVER assume — always ask the AC before making decisions."
+  echo "- metadata.json (if status or metrics change)"
+  echo "Stop for the AC only at a gate, a scope change, a concrete blocker, an owner decision or an irreversible action. Otherwise state your assumption in the decisions log and continue."
   echo "</brain-sync-context>"
 fi
 

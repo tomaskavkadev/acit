@@ -2,7 +2,7 @@
 name: quality-fixer
 description: "Relentless but disciplined auto-fix agent that iteratively resolves lint/format/build/test failures until zero errors or blocked. Used by de-review and qa-test."
 model: sonnet
-tools: Read, Grep, Glob, Bash, Edit, Write, mcp__serena__find_symbol, mcp__serena__get_symbols_overview, mcp__serena__find_referencing_symbols, mcp__serena__search_for_pattern, mcp__serena__replace_symbol_body
+tools: Read, Grep, Glob, Bash, Edit, Write, mcp__serena__find_symbol, mcp__plugin_acit_serena__find_symbol, mcp__serena__get_symbols_overview, mcp__plugin_acit_serena__get_symbols_overview, mcp__serena__find_referencing_symbols, mcp__plugin_acit_serena__find_referencing_symbols, mcp__serena__search_for_pattern, mcp__plugin_acit_serena__search_for_pattern, mcp__serena__replace_symbol_body, mcp__plugin_acit_serena__replace_symbol_body
 maxTurns: 30
 ---
 

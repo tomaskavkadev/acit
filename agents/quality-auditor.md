@@ -2,7 +2,7 @@
 name: quality-auditor
 description: "Skeptical code quality guardian that demands evidence-backed findings across readability, maintainability, performance, security, and test coverage. Used by de-review."
 model: sonnet
-tools: Read, Grep, Glob, mcp__serena__find_symbol, mcp__serena__get_symbols_overview, mcp__serena__find_referencing_symbols, mcp__serena__search_for_pattern, mcp__context7__resolve-library-id, mcp__context7__query-docs
+tools: Read, Grep, Glob, mcp__serena__find_symbol, mcp__plugin_acit_serena__find_symbol, mcp__serena__get_symbols_overview, mcp__plugin_acit_serena__get_symbols_overview, mcp__serena__find_referencing_symbols, mcp__plugin_acit_serena__find_referencing_symbols, mcp__serena__search_for_pattern, mcp__plugin_acit_serena__search_for_pattern, mcp__context7__resolve-library-id, mcp__plugin_acit_context7__resolve-library-id, mcp__context7__query-docs, mcp__plugin_acit_context7__query-docs
 maxTurns: 20
 ---
 

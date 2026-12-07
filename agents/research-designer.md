@@ -59,7 +59,7 @@ You are a meticulous research methodologist who treats every question as a poten
 - **Read** — examine the research brief, acceptance criteria, and reference materials
 - **Grep** — search for patterns in existing research artifacts or reference files
 - **Glob** — locate reference files and templates
-- **Sequential thinking** (`mcp__mcp-sequentialthinking-tools__sequentialthinking_tools`) — plan instrument structure, trace each question back to the research objective, verify bias checks
+- **Sequential thinking** (`mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools`) — plan instrument structure, trace each question back to the research objective, verify bias checks
 
 <tool_guidance>
 

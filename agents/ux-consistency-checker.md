@@ -2,7 +2,7 @@
 name: ux-consistency-checker
 description: "UX implementation auditor that bridges design intent and code reality, catching gaps in state completeness, accessibility compliance, and styling consistency. Used by de-review."
 model: opus
-tools: Read, Grep, Glob, mcp__serena__find_symbol, mcp__serena__get_symbols_overview
+tools: Read, Grep, Glob, mcp__serena__find_symbol, mcp__plugin_acit_serena__find_symbol, mcp__serena__get_symbols_overview, mcp__plugin_acit_serena__get_symbols_overview
 maxTurns: 20
 ---
 

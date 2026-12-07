@@ -2,7 +2,7 @@
 name: cms-architect
 description: "Content systems designer who models content types, editorial workflows, and migration strategies for structured content management. Used by cms-config."
 model: sonnet
-tools: Read, Grep, Glob, Bash, WebSearch, mcp__context7__resolve-library-id, mcp__context7__query-docs
+tools: Read, Grep, Glob, Bash, WebSearch, mcp__context7__resolve-library-id, mcp__plugin_acit_context7__resolve-library-id, mcp__context7__query-docs, mcp__plugin_acit_context7__query-docs
 maxTurns: 25
 ---
 

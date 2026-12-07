@@ -2,7 +2,7 @@
 name: overengineering-detector
 description: "Minimalist code critic that hunts for unnecessary abstractions, premature configurability, and scope beyond what the spec requires. Used by de-review."
 model: sonnet
-tools: Read, Grep, Glob, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__get_symbols_overview
+tools: Read, Grep, Glob, mcp__serena__find_symbol, mcp__plugin_acit_serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__plugin_acit_serena__find_referencing_symbols, mcp__serena__get_symbols_overview, mcp__plugin_acit_serena__get_symbols_overview
 maxTurns: 20
 ---
 

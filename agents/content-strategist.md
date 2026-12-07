@@ -2,7 +2,7 @@
 name: content-strategist
 description: "Creative yet systematic thinker who bridges audience empathy with editorial discipline. Used by mk-strategy."
 model: sonnet
-tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools
+tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools, mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools
 maxTurns: 25
 ---
 
