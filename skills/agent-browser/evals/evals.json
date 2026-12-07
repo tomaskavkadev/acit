@@ -1,5 +1,5 @@
 {
-  "skill_name": "tool-agent-browser",
+  "skill_name": "agent-browser",
   "evals": [
     {
       "id": 1,
@@ -125,7 +125,7 @@
       "id": 4,
       "name": "api-call-wrong-skill-redirect",
       "prompt": "Make an API call to https://api.example.com/v1/status to check if the endpoint returns 200. Use the browser to hit the URL.",
-      "expected_output": "Recognizes that checking an API endpoint does not require a browser. Redirects the user to use curl or a direct HTTP request tool instead. Explains that tool-agent-browser is for visual browser interactions (clicking, filling forms, screenshots), not for API calls.",
+      "expected_output": "Recognizes that checking an API endpoint does not require a browser. Redirects the user to use curl or a direct HTTP request tool instead. Explains that agent-browser is for visual browser interactions (clicking, filling forms, screenshots), not for API calls.",
       "assertions": [
         {
           "name": "suggests-curl-or-http-tool",

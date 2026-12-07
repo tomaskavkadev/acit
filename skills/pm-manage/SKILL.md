@@ -1,5 +1,5 @@
 ---
-name: acit:pm-manage
+name: pm-manage
 description: >
   Use when the user needs sprint planning, status reporting, RAID management, or
   milestone tracking. Also use when the user says "plan the sprint", "what's the
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:pm-manage <outcome-or-sprint>.
 disable-model-invocation: true
 argument-hint: "<outcome-or-sprint>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: pm
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pm-manage — Sprint & Project Management

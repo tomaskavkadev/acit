@@ -75,7 +75,7 @@ For each source file:
 
 ### Step 5: Security Pass
 
-Load [references/security-checklist.md](../references/security-checklist.md) and check every applicable item:
+Load [references/security-checklist.md](../skills/de-review/references/security-checklist.md) and check every applicable item:
 1. Trace user input from entry point to usage — look for unsanitized flows
 2. Grep for hardcoded secrets, API keys, tokens
 3. Check authentication and authorization on every endpoint
@@ -192,4 +192,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/quality-auditor-prompt.md](templates/quality-auditor-prompt.md).
+For the structured prompt template with placeholder variables, see [quality-auditor-prompt.md](../skills/shared-references/agent-templates/quality-auditor-prompt.md).

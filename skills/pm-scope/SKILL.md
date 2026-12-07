@@ -1,5 +1,5 @@
 ---
-name: acit:pm-scope
+name: pm-scope
 description: >
   Use when the user needs project scoping, effort estimation, work breakdown, or
   change request impact analysis. Also use when the user says "how long will this
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:pm-scope <project-or-change-request>.
 disable-model-invocation: true
 argument-hint: "<project-or-change-request>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: pm
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pm-scope — Project Scoping & Estimation

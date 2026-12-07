@@ -1,5 +1,5 @@
 ---
-name: acit:acc-report
+name: acc-report
 description: >
   Use when the user needs client SLA reporting, relationship health scoring,
   QBR preparation, or account performance analysis. Also use when the user says
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:acc-report <client-or-period>.
 disable-model-invocation: true
 argument-hint: "<client-or-period>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: acc
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # acc-report — Account Management & Client Reporting

@@ -1,5 +1,5 @@
 ---
-name: acit:ops-monitor
+name: ops-monitor
 description: >
   Use when the user needs to check production health, verify uptime, or review
   SLI/SLO compliance. Also use when the user says "is production healthy",
@@ -8,6 +8,13 @@ description: >
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash, WebFetch
 argument-hint: "<url-or-service>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ops
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # ops-monitor — Production Health Monitoring

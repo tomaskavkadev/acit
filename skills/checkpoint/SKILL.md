@@ -1,5 +1,5 @@
 ---
-name: acit:checkpoint
+name: checkpoint
 description: >
   Use when the user wants to check progress on active outcomes, needs metrics
   compared against acceptance-criteria targets, or needs a status report for
@@ -7,6 +7,13 @@ description: >
   stand", or "show me a progress report". Triggers on /acit:checkpoint [outcome-name].
 disable-model-invocation: true
 argument-hint: "[outcome-name]"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: fast
+  acit-side-effects: none
+effort: low
 ---
 
 # checkpoint — Progress Checkpoint Report
@@ -159,9 +166,9 @@ Use this format ONLY when evidence supports divergent valid paths. If one clear 
 
 ## References
 
-- **[metric-evaluator Prompt Template](../../agents/templates/metric-evaluator-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[metric-evaluator Prompt Template](../shared-references/agent-templates/metric-evaluator-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
-- **[progress-aggregator Prompt Template](../../agents/templates/progress-aggregator-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[progress-aggregator Prompt Template](../shared-references/agent-templates/progress-aggregator-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
 - **[Checkpoint Format](references/checkpoint-format.md)** -- Report template, field definitions, and status color rules
 - **[Progress Aggregator](../../agents/progress-aggregator.md)** -- Agent that collects domain states

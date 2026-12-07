@@ -1,5 +1,5 @@
 ---
-name: acit:ops-incident
+name: ops-incident
 description: >
   Use when there's a production incident, service outage, or the user needs postmortem
   facilitation and runbook updates. Also use when the user says "the site is down",
@@ -8,6 +8,13 @@ description: >
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash, WebFetch
 argument-hint: "<incident-description>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ops
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # ops-incident — Incident Response & Postmortem

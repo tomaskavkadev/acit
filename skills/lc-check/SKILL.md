@@ -1,5 +1,5 @@
 ---
-name: acit:lc-check
+name: lc-check
 description: >
   Use when the user needs a legal compliance assessment, wants to check GDPR/SOC2
   compliance, or needs a compliance gap analysis. Also use when the user says "are
@@ -8,6 +8,13 @@ description: >
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob
 argument-hint: "<scope>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: lc
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # lc-check — Legal Compliance Checker

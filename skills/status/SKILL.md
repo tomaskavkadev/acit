@@ -1,5 +1,5 @@
 ---
-name: acit:status
+name: status
 description: >
   Use when the user wants a quick overview of all active outcomes, needs to see
   project status at a glance, or wants to check blockers and progress percentages.
@@ -7,6 +7,14 @@ description: >
   "list my projects". Triggers on /acit:status.
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: fast
+  acit-side-effects: none
+effort: low
+context: fork
 ---
 
 # status — Outcome Dashboard

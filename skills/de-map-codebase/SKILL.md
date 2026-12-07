@@ -1,5 +1,5 @@
 ---
-name: acit:de-map-codebase
+name: de-map-codebase
 description: >
   Use when the user needs to understand an existing codebase before working in it,
   wants architecture and pattern analysis of brownfield code, or needs a structured
@@ -9,6 +9,13 @@ description: >
   Triggers on /acit:de-map-codebase [path].
 disable-model-invocation: true
 argument-hint: "[path]"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: de
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # de-map-codebase — Brownfield Codebase Mapping

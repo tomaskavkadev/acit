@@ -1,5 +1,5 @@
 ---
-name: acit:ds-system
+name: ds-system
 description: >
   Use when the user needs a design system with tokens, component specs, and
   generated CSS/token files, or wants consistent branding across a product. Also
@@ -7,6 +7,13 @@ description: >
   "standardize components". Triggers on /acit:ds-system <project>.
 disable-model-invocation: true
 argument-hint: "<project>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ds
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # ds-system — Design System

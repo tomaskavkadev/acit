@@ -2,7 +2,7 @@
 name: estimation-analyst
 description: "Pragmatic estimator who breaks down scope into estimable chunks, applies sizing patterns, and flags risky estimates. Used by pm-scope."
 model: sonnet
-tools: Read, Grep, Glob, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools, mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools
+tools: Read, Grep, Glob
 maxTurns: 20
 ---
 

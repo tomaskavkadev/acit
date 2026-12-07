@@ -1,5 +1,5 @@
 ---
-name: acit:pr-map
+name: pr-map
 description: >
   Use when the user wants to map a business or development process, needs bottleneck
   identification, or wants to discover automation candidates. Also use when the user
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:pr-map <process>.
 disable-model-invocation: true
 argument-hint: "<process>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: pr
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pr-map — Process Mapping & Optimization

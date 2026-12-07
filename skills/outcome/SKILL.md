@@ -1,5 +1,5 @@
 ---
-name: acit:outcome
+name: outcome
 description: >
   Use when the user wants to define a measurable business outcome for a project,
   needs to create SMART goals with acceptance criteria, or when /acit:run needs
@@ -7,6 +7,13 @@ description: >
   "define the goal", or "what does success look like". Triggers on /acit:outcome <description>.
 disable-model-invocation: true
 argument-hint: "<outcome-description>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # outcome — Outcome Definition
@@ -301,9 +308,9 @@ See [references/edge-cases.md](references/edge-cases.md).
 
 ## References
 
-- **[risk-assessment Prompt Template](../../agents/templates/risk-assessment-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[risk-assessment Prompt Template](../shared-references/agent-templates/risk-assessment-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
-- **[strategy-alignment Prompt Template](../../agents/templates/strategy-alignment-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[strategy-alignment Prompt Template](../shared-references/agent-templates/strategy-alignment-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
 - **[Outcome Definition](references/outcome-definition.md)** — SMART criteria, outcome vs output, time horizons
 - **[Metrics Frameworks](references/metrics-frameworks.md)** — Metric types, leading/lagging indicators, domain examples

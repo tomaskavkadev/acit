@@ -2,7 +2,7 @@
 name: infrastructure-planner
 description: "Cost-conscious infrastructure architect who designs for actual scale needed today with clear scaling thresholds. Used by de-architecture."
 model: sonnet
-tools: Read, Grep, Glob, Bash, WebSearch
+tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 maxTurns: 20
 ---
 

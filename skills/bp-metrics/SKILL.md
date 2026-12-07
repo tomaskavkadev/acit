@@ -1,5 +1,5 @@
 ---
-name: acit:bp-metrics
+name: bp-metrics
 description: >
   Use when the user needs to define KPIs and success metrics for a business outcome,
   wants benchmarks and tracking plans, or needs to establish how success will be
@@ -7,6 +7,13 @@ description: >
   or "define metrics". Triggers on /acit:bp-metrics <outcome>.
 disable-model-invocation: true
 argument-hint: "<outcome>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: bp
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # bp-metrics -- KPI Definition and Tracking Framework

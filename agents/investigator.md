@@ -143,4 +143,4 @@ Verbosity: evidence-rich, conclusion-sparse. Document everything you observe. St
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/investigator-prompt.md](templates/investigator-prompt.md).
+For the structured prompt template with placeholder variables, see [investigator-prompt.md](../skills/shared-references/agent-templates/investigator-prompt.md).

@@ -1,5 +1,5 @@
 ---
-name: acit:con-copy
+name: con-copy
 description: >
   Use when the user needs UX microcopy, CTA writing, meta descriptions, error messages,
   or content briefs for features. Also use when the user says "write the button text",
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:con-copy <feature-or-page>.
 disable-model-invocation: true
 argument-hint: "<feature-or-page>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: con
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # con-copy — UX Copy & Microcopy

@@ -1,5 +1,5 @@
 ---
-name: acit:context
+name: context
 description: >
   Use when the user wants to set up or update the Company Brain, needs to define
   company vision, mission, personas, or strategic priorities, or when the Company
@@ -8,6 +8,13 @@ description: >
   a first /acit:run. Triggers on /acit:context.
 disable-model-invocation: true
 argument-hint: ""
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # context — Company Brain Setup & Maintenance

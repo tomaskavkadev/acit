@@ -1,5 +1,5 @@
 ---
-name: acit:pb-strategy
+name: pb-strategy
 description: >
   Use when the user wants to build a personal brand strategy, needs positioning
   and platform selection, or wants a thought leadership roadmap. Also use when the
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:pb-strategy <topic-or-niche>.
 disable-model-invocation: true
 argument-hint: "<topic-or-niche>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: pb
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pb-strategy -- Personal Brand Strategy Builder

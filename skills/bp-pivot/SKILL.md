@@ -1,5 +1,5 @@
 ---
-name: acit:bp-pivot
+name: bp-pivot
 description: >
   Use when the user's metrics are underperforming, an experiment failed, or a
   strategic change is needed. Also use when the user says "should we pivot",
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:bp-pivot <outcome>.
 disable-model-invocation: true
 argument-hint: "<outcome>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: bp
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # bp-pivot -- Strategic Pivot Analysis

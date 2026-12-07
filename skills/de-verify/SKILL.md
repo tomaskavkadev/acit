@@ -1,5 +1,5 @@
 ---
-name: acit:de-verify
+name: de-verify
 description: >
   Mandatory completion verification gate. MUST run BEFORE reporting any implementation
   as complete. Checks every planned task against actual deliverables on disk, runs
@@ -9,6 +9,13 @@ description: >
   "verify the implementation", "check if everything is done", "run the browser",
   "does it actually work", or "test it visually".
 argument-hint: "<session-name or outcome-name>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: de
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # de-verify — Completion Verification Gate

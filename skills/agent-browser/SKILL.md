@@ -1,5 +1,5 @@
 ---
-name: acit:agent-browser
+name: agent-browser
 description: >
   Use when the user needs browser automation — web testing, form filling,
   screenshots, data extraction, or web page interaction. Also use when the user
@@ -7,6 +7,13 @@ description: >
   to this page". Do NOT use for API testing or backend HTTP requests.
   Triggers on /acit:agent-browser.
 allowed-tools: Bash(agent-browser:*)
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # Browser Automation with agent-browser

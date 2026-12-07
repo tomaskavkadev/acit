@@ -123,4 +123,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/risk-assessment-prompt.md](templates/risk-assessment-prompt.md).
+For the structured prompt template with placeholder variables, see [risk-assessment-prompt.md](../skills/shared-references/agent-templates/risk-assessment-prompt.md).

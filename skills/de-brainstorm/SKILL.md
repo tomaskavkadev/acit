@@ -1,5 +1,5 @@
 ---
-name: acit:de-brainstorm
+name: de-brainstorm
 description: >
   Use when the user wants to gather requirements for a feature, needs interactive
   discovery with codebase analysis, or wants to brainstorm what to build before
@@ -8,6 +8,13 @@ description: >
   Triggers on /acit:de-brainstorm <topic>.
 disable-model-invocation: true
 argument-hint: "<topic>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: de
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # de-brainstorm — Interactive Requirements Gathering

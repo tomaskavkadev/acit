@@ -1,5 +1,5 @@
 ---
-name: acit:bp-validate
+name: bp-validate
 description: >
   Use when the user has a business idea and needs market validation, competitor
   analysis, ICP definition, or a Go/No-Go recommendation. Also use when the user
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:bp-validate <idea>.
 disable-model-invocation: true
 argument-hint: "<idea>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: bp
+  acit-tier: frontier
+  acit-side-effects: none
+effort: high
 ---
 
 # bp-validate — Business Idea Validation

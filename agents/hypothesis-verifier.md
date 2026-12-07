@@ -146,4 +146,4 @@ Verbosity: matrix-driven. Show the ACH matrix, the experiments, and the verdicts
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/hypothesis-verifier-prompt.md](templates/hypothesis-verifier-prompt.md).
+For the structured prompt template with placeholder variables, see [hypothesis-verifier-prompt.md](../skills/shared-references/agent-templates/hypothesis-verifier-prompt.md).

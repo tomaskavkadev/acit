@@ -1,5 +1,5 @@
 ---
-name: acit:ux-design
+name: ux-design
 description: >
   Use when the user needs UX design — information architecture, user flows,
   wireframes, or interaction guidance. Also use when the user says "design the UX",
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:ux-design <feature>.
 disable-model-invocation: true
 argument-hint: "<feature>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ux
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # ux-design — UX/UI Design

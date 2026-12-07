@@ -1,5 +1,5 @@
 ---
-name: acit:ds-design-md
+name: ds-design-md
 description: >
   Use when the user wants to create a DESIGN.md file, document a visual design
   system in markdown, extract design tokens from a website or screenshot, make
@@ -9,6 +9,13 @@ description: >
   as a deliverable. Triggers on /acit:ds-design-md <source>.
 disable-model-invocation: true
 argument-hint: "<source>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ds
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # ds-design-md — DESIGN.md Creator

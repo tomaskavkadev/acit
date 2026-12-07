@@ -1,5 +1,5 @@
 ---
-name: acit:mk-strategy
+name: mk-strategy
 description: >
   Use when the user needs a go-to-market marketing strategy, wants channel analysis
   and content planning, or needs a growth plan. Also use when the user says "how do
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:mk-strategy <outcome>.
 disable-model-invocation: true
 argument-hint: "<outcome>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: mk
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # mk-strategy — Go-to-Market Strategy Builder

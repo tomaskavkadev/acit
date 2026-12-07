@@ -1,5 +1,5 @@
 ---
-name: acit:de-diagnose
+name: de-diagnose
 description: >
   Use when a bug involves multiple subsystems, has intermittent behavior, or when
   de-debug has exhausted 3+ hypotheses without finding root cause. Also use when
@@ -7,6 +7,13 @@ description: >
   systems are involved". Triggers on /acit:de-diagnose <description>.
 disable-model-invocation: true
 argument-hint: "<bug description>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: de
+  acit-tier: frontier
+  acit-side-effects: none
+effort: high
 ---
 
 # de-diagnose — Multi-Agent Diagnosis Pipeline
@@ -231,11 +238,11 @@ Based on AC decision:
 
 ## References
 
-- **[solution-designer Prompt Template](../../agents/templates/solution-designer-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[solution-designer Prompt Template](../shared-references/agent-templates/solution-designer-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
-- **[hypothesis-verifier Prompt Template](../../agents/templates/hypothesis-verifier-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[hypothesis-verifier Prompt Template](../shared-references/agent-templates/hypothesis-verifier-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
-- **[investigator Prompt Template](../../agents/templates/investigator-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[investigator Prompt Template](../shared-references/agent-templates/investigator-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
 - **[ACH Methodology](references/ach-methodology.md)** — Analysis of Competing Hypotheses methodology with worked examples
 - **[Investigator Agent](../../agents/investigator.md)** — Evidence collector: reproduction, evidence matrix, hypotheses

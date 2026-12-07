@@ -1,5 +1,5 @@
 ---
-name: acit:de-debug
+name: de-debug
 description: >
   Use when the user encounters a bug, test failure, or unexpected behavior and needs
   systematic root cause analysis. Also use when the user says "something's broken",
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:de-debug <description>.
 disable-model-invocation: true
 argument-hint: "<description>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: de
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # de-debug — Scientific Debugging

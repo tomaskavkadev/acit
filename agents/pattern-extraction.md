@@ -91,4 +91,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/pattern-extraction-prompt.md](templates/pattern-extraction-prompt.md).
+For the structured prompt template with placeholder variables, see [pattern-extraction-prompt.md](../skills/shared-references/agent-templates/pattern-extraction-prompt.md).

@@ -1,5 +1,5 @@
 ---
-name: acit:pb-post
+name: pb-post
 description: >
   Use when the user needs a platform-optimized social media post for LinkedIn,
   Twitter/X, or other platforms. Also use when the user says "write a LinkedIn
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:pb-post <platform> <topic>.
 disable-model-invocation: true
 argument-hint: "<platform> <topic>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: pb
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pb-post — Platform-Optimized Social Post Drafting

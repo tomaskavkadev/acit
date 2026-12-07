@@ -1,5 +1,5 @@
 ---
-name: acit:retro
+name: retro
 description: >
   Use when the user wants to run a retrospective on a completed or paused outcome,
   needs to extract lessons learned into reusable playbooks, or wants to capture
@@ -7,6 +7,13 @@ description: >
   "let's do a retro", or "wrap up this project". Triggers on /acit:retro <outcome-name>.
 disable-model-invocation: true
 argument-hint: "<outcome-name>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # retro — Outcome Retrospective
@@ -234,7 +241,7 @@ Before writing a new playbook or pattern file:
 
 ## References
 
-- **[pattern-extraction Prompt Template](../../agents/templates/pattern-extraction-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[pattern-extraction Prompt Template](../shared-references/agent-templates/pattern-extraction-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
 - **[Retrospective Framework](references/retrospective-framework.md)** — Evaluation structure, root cause analysis, playbook and anti-pattern templates
 - **[Pattern Extraction Agent](../../agents/pattern-extraction.md)** — Agent definition for Phase 4 pattern extraction

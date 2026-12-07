@@ -1,5 +1,5 @@
 ---
-name: acit:con-strategy
+name: con-strategy
 description: >
   Use when the user needs a content governance framework, content audit, tone-of-voice
   definition, editorial workflow, or content model design. Also use when the user says
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:con-strategy <brand-or-product>.
 disable-model-invocation: true
 argument-hint: "<brand-or-product>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: con
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # con-strategy — Content Strategy & Governance

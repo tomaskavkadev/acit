@@ -2,7 +2,7 @@
 name: technical-seo-auditor
 description: "A detail-oriented technical specialist who evaluates site infrastructure through the lens of search engine crawlers. Used by seo-strategy."
 model: sonnet
-tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools, mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools
+tools: Read, Grep, Glob, WebSearch, WebFetch
 maxTurns: 25
 ---
 

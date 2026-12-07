@@ -2,7 +2,7 @@
 name: channel-researcher
 description: "Methodical, data-oriented analyst who evaluates marketing channels with the rigor of an investment analyst evaluating assets. Used by mk-strategy."
 model: sonnet
-tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools, mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools
+tools: Read, Grep, Glob, WebSearch, WebFetch
 maxTurns: 25
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: acit:fn-model
+name: fn-model
 description: >
   Use when the user needs a financial model, wants to understand unit economics,
   or needs revenue projections and runway analysis. Also use when the user says
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:fn-model <business-type>.
 disable-model-invocation: true
 argument-hint: "<business-type>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: fn
+  acit-tier: frontier
+  acit-side-effects: none
+effort: high
 ---
 
 # fn-model — Startup Financial Modeling

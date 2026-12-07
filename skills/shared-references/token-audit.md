@@ -65,6 +65,6 @@
 | pipeline | 185 | orchestrator | 300 | G GREEN |
 | ops-monitor | 183 | standard | 200 | G GREEN |
 | de-brainstorm | 178 | standard | 200 | G GREEN |
-| tool-agent-browser | 171 | standard | 200 | G GREEN |
+| agent-browser | 171 | standard | 200 | G GREEN |
 | checkpoint | 152 | orchestrator | 300 | G GREEN |
 | de-continue-implement | 147 | standard | 200 | G GREEN |

@@ -91,4 +91,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/progress-aggregator-prompt.md](templates/progress-aggregator-prompt.md).
+For the structured prompt template with placeholder variables, see [progress-aggregator-prompt.md](../skills/shared-references/agent-templates/progress-aggregator-prompt.md).

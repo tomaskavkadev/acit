@@ -1,5 +1,5 @@
 ---
-name: acit:cms-config
+name: cms-config
 description: >
   Use when the user needs CMS content modeling, editorial workflow configuration,
   content migration planning, or structured content governance setup. Also use when
@@ -7,6 +7,13 @@ description: >
   migration". Triggers on /acit:cms-config <cms-or-project>.
 disable-model-invocation: true
 argument-hint: "<cms-or-project>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: cms
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # cms-config — CMS Configuration & Content Modeling

@@ -1,5 +1,5 @@
 ---
-name: acit:hr-onboard
+name: hr-onboard
 description: >
   Use when the user needs onboarding checklists, 30/60/90 day plans, buddy
   assignments, or new hire knowledge mapping. Also use when the user says
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:hr-onboard <new-hire-or-role>.
 disable-model-invocation: true
 argument-hint: "<new-hire-or-role>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: hr
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # hr-onboard — Employee Onboarding

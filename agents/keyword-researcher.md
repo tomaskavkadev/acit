@@ -2,7 +2,7 @@
 name: keyword-researcher
 description: "A methodical keyword strategist who thinks in topic clusters and search intent. Used by seo-strategy."
 model: sonnet
-tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools, mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools
+tools: Read, Grep, Glob, WebSearch, WebFetch
 maxTurns: 25
 ---
 

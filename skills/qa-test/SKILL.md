@@ -1,5 +1,5 @@
 ---
-name: acit:qa-test
+name: qa-test
 description: >
   Use when the user needs QA validation of implemented features, wants automated
   and manual testing, or needs a release recommendation. Also use when the user
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:qa-test <feature>.
 disable-model-invocation: true
 argument-hint: "<feature>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: qa
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # qa-test — QA Validation
@@ -276,9 +283,9 @@ All artifacts are saved in the active session directory (`.acit/requirements/<se
 
 ## References
 
-- **[non-functional-tester Prompt Template](../../agents/templates/non-functional-tester-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[non-functional-tester Prompt Template](../shared-references/agent-templates/non-functional-tester-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
-- **[functional-tester Prompt Template](../../agents/templates/functional-tester-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[functional-tester Prompt Template](../shared-references/agent-templates/functional-tester-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
 - **[Testing Strategy](references/testing-strategy.md)** — Test pyramid, test types, risk-based prioritization, coverage targets, test data management, environment strategy
 - **[Browser Testing](references/browser-testing.md)** — agent-browser CLI commands, navigation, device emulation, visual regression, standard workflow

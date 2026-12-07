@@ -1,5 +1,5 @@
 ---
-name: acit:lc-privacy
+name: lc-privacy
 description: >
   Use when the user needs a privacy impact assessment, wants to map data flows
   for GDPR/CCPA compliance, or needs to assess privacy risks. Also use when the
@@ -8,6 +8,13 @@ description: >
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Write
 argument-hint: "<project>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: lc
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # lc-privacy — Privacy Impact Assessment

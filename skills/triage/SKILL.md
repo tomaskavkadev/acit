@@ -1,5 +1,5 @@
 ---
-name: acit:triage
+name: triage
 description: >
   Use when the user has a small task (XS or S size) that doesn't need full pipeline
   orchestration, wants quick execution with minimal process overhead, or needs a fast
@@ -8,6 +8,13 @@ description: >
   Triggers on /acit:triage <task>.
 disable-model-invocation: true
 argument-hint: "<task description>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: fast
+  acit-side-effects: none
+effort: low
 ---
 
 # triage — Quick-Path Task Execution

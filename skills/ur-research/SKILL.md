@@ -1,5 +1,5 @@
 ---
-name: acit:ur-research
+name: ur-research
 description: >
   Use when the user needs user research — interview scripts, surveys, usability
   tests, or research synthesis. Also use when the user says "let's talk to users",
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:ur-research <objective>.
 disable-model-invocation: true
 argument-hint: "<objective>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ur
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # ur-research — User Research

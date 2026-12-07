@@ -153,4 +153,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/overengineering-detector-prompt.md](templates/overengineering-detector-prompt.md).
+For the structured prompt template with placeholder variables, see [overengineering-detector-prompt.md](../skills/shared-references/agent-templates/overengineering-detector-prompt.md).

@@ -1,5 +1,5 @@
 ---
-name: acit:mk-distribute
+name: mk-distribute
 description: >
   Use when the user needs social media scheduling, newsletter compilation, or
   cross-channel content distribution. Also use when the user says "distribute
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:mk-distribute <content-or-campaign>.
 disable-model-invocation: true
 argument-hint: "<content-or-campaign>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: mk
+  acit-tier: balanced
+  acit-side-effects: publishes
+effort: medium
 ---
 
 # mk-distribute — Content Distribution

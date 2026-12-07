@@ -270,4 +270,4 @@ Uses the Standard Handoff template from [../skills/shared-references/handoff-pro
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/workflow-architect-prompt.md](templates/workflow-architect-prompt.md).
+For the structured prompt template with placeholder variables, see [workflow-architect-prompt.md](../skills/shared-references/agent-templates/workflow-architect-prompt.md).

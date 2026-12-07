@@ -1,5 +1,5 @@
 ---
-name: acit:bi-analyze
+name: bi-analyze
 description: >
   Use when the user wants post-launch product analytics, needs to understand user
   behavior patterns, or wants to investigate a product question with data. Also use
@@ -7,6 +7,13 @@ description: >
   "analyze product metrics". Triggers on /acit:bi-analyze <question>.
 disable-model-invocation: true
 argument-hint: "<question>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: bi
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # bi-analyze — Product Analytics & Post-Launch Learning

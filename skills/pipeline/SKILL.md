@@ -1,5 +1,5 @@
 ---
-name: acit:pipeline
+name: pipeline
 description: >
   Use when the user needs a cross-domain execution plan for a business outcome,
   wants to map which skills and domains are needed and in what order, or when
@@ -8,6 +8,13 @@ description: >
   Triggers on /acit:pipeline <outcome-name>.
 disable-model-invocation: true
 argument-hint: "<outcome-name>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pipeline -- Cross-Domain Execution Planning
@@ -223,7 +230,7 @@ For starter pipeline templates (SaaS MVP, Content Website, API/Backend Service),
 
 ## References
 
-- **[domain-assessor Prompt Template](../../agents/templates/domain-assessor-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[domain-assessor Prompt Template](../shared-references/agent-templates/domain-assessor-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
 - **[Pipeline Design](references/pipeline-design.md)** -- Multi-stage execution plans, parallelization, decision gates, handoff protocols, NEXUS handoff template
 - **[Domain Catalog](references/domain-catalog.md)** -- All 23 domains and 65 skills with triggers, inputs, outputs, and dependency graph

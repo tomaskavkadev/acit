@@ -1,5 +1,5 @@
 ---
-name: acit:pm-spec
+name: pm-spec
 description: >
   Use when the user needs a feature specification with functional requirements,
   acceptance criteria, and release readiness inputs. Also use when the user says
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:pm-spec <feature>.
 disable-model-invocation: true
 argument-hint: "<feature>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: pm
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pm-spec — Feature Specification

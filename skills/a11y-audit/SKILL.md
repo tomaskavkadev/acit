@@ -1,5 +1,5 @@
 ---
-name: acit:a11y-audit
+name: a11y-audit
 description: >
   Use when the user needs a dedicated WCAG accessibility audit, keyboard navigation
   testing, or screen reader compatibility review. Also use when the user says "check
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:a11y-audit <target>.
 disable-model-invocation: true
 argument-hint: "<target>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: a11y
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # a11y-audit — Accessibility Audit

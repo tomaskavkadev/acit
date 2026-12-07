@@ -2,7 +2,7 @@
 name: geo-researcher
 description: "A forward-looking AI search optimization specialist who understands how generative AI engines discover, evaluate, and cite web content. Used by seo-strategy."
 model: sonnet
-tools: Read, Grep, Glob, WebSearch, WebFetch, mcp__mcp-sequentialthinking-tools__sequentialthinking_tools, mcp__plugin_acit_mcp-sequentialthinking-tools__sequentialthinking_tools
+tools: Read, Grep, Glob, WebSearch, WebFetch
 maxTurns: 25
 ---
 

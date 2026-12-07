@@ -122,7 +122,7 @@ See [references/error-recovery.md](references/error-recovery.md) for the full er
 | pipeline | 160 |
 | triage | 155 |
 | de-brainstorm | 154 |
-| tool-agent-browser | 134 |
+| agent-browser | 134 |
 | checkpoint | 134 |
 | de-continue-implement | 119 |
 

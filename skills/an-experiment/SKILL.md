@@ -1,5 +1,5 @@
 ---
-name: acit:an-experiment
+name: an-experiment
 description: >
   Use when the user wants to design a rigorous experiment, needs A/B test setup,
   or wants to validate a product hypothesis with statistical rigor. Also use when
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:an-experiment <hypothesis>.
 disable-model-invocation: true
 argument-hint: "<hypothesis>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: an
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # an-experiment — Experiment Design

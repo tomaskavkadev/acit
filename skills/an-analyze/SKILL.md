@@ -1,5 +1,5 @@
 ---
-name: acit:an-analyze
+name: an-analyze
 description: >
   Use when the user wants to analyze data, answer business questions through SQL
   or analytical workflows, build visualizations, or produce insight reports. Also use
@@ -7,6 +7,13 @@ description: >
   a dashboard". Triggers on /acit:an-analyze <question>.
 disable-model-invocation: true
 argument-hint: "<question>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: an
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # an-analyze — Structured Data Analysis

@@ -1,5 +1,5 @@
 ---
-name: acit:run
+name: run
 description: >
   Use when the user wants to start a new project from an idea, resume an in-progress
   project, or needs end-to-end orchestration from validation through build to launch.
@@ -7,6 +7,13 @@ description: >
   or "what's next". Triggers on /acit:run <idea> or /acit:run to resume.
 disable-model-invocation: true
 argument-hint: "<idea or outcome-name>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: core
+  acit-tier: frontier
+  acit-side-effects: none
+effort: high
 ---
 
 # run — End-to-End Project Orchestrator

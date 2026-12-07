@@ -1,5 +1,5 @@
 ---
-name: acit:de-review
+name: de-review
 description: >
   Use when the user wants a code review, needs quality assessment of changed files,
   or when a feature implementation needs review before merge. Also use when the user
@@ -7,6 +7,13 @@ description: >
   /acit:de-implement completes. Triggers on /acit:de-review [path-or-PR].
 disable-model-invocation: true
 argument-hint: "[path-or-PR]"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: de
+  acit-tier: frontier
+  acit-side-effects: none
+effort: high
 ---
 
 # de-review — Structured Code Review
@@ -289,11 +296,11 @@ After Phase 5 (Report), if the review found fixable issues:
 
 ## References
 
-- **[overengineering-detector Prompt Template](../../agents/templates/overengineering-detector-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[overengineering-detector Prompt Template](../shared-references/agent-templates/overengineering-detector-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
-- **[quality-auditor Prompt Template](../../agents/templates/quality-auditor-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[quality-auditor Prompt Template](../shared-references/agent-templates/quality-auditor-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
-- **[spec-compliance Prompt Template](../../agents/templates/spec-compliance-prompt.md)** — Structured prompt template with {{placeholder}} variables
+- **[spec-compliance Prompt Template](../shared-references/agent-templates/spec-compliance-prompt.md)** — Structured prompt template with {{placeholder}} variables
 
 - **[Code Quality](references/code-quality.md)** — Quality dimensions, SOLID principles, patterns, testing best practices
 - **[Security Checklist](references/security-checklist.md)** — OWASP Top 10 with code-level checks, input validation, auth, injection prevention

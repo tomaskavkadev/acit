@@ -1,5 +1,5 @@
 ---
-name: acit:fn-billing
+name: fn-billing
 description: >
   Use when the user needs invoicing, pricing model design, cash flow forecasting,
   or collections management. Also use when the user says "create an invoice",
@@ -8,6 +8,13 @@ description: >
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob
 argument-hint: "<task>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: fn
+  acit-tier: balanced
+  acit-side-effects: payments
+effort: medium
 ---
 
 # fn-billing — Invoicing & Billing Management

@@ -1,5 +1,5 @@
 ---
-name: acit:mk-email
+name: mk-email
 description: >
   Use when the user needs email campaign sequences — onboarding, nurture, launch,
   or winback campaigns. Also use when the user says "design an email sequence",
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:mk-email <campaign-type>.
 disable-model-invocation: true
 argument-hint: "<campaign-type>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: mk
+  acit-tier: balanced
+  acit-side-effects: sends-messages
+effort: medium
 ---
 
 # mk-email — Email Campaign Sequence Builder

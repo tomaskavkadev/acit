@@ -1,5 +1,5 @@
 ---
-name: acit:pr-automate
+name: pr-automate
 description: >
   Use when the user wants to automate a repetitive workflow, needs automation
   opportunities identified, or wants to design process automation. Also use when
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:pr-automate <workflow>.
 disable-model-invocation: true
 argument-hint: "<workflow>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: pr
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pr-automate — Workflow Automation Design & Implementation

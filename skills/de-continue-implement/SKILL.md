@@ -1,5 +1,5 @@
 ---
-name: acit:de-continue-implement
+name: de-continue-implement
 description: >
   Use when the user wants to resume an interrupted implementation session, needs to
   pick up where they left off on a feature, or when a de-implement session was
@@ -8,6 +8,13 @@ description: >
   Triggers on /acit:de-continue-implement [name].
 disable-model-invocation: true
 argument-hint: "[name]"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: de
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # de-continue-implement — Resume Implementation

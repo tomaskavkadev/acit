@@ -266,4 +266,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/functional-tester-prompt.md](templates/functional-tester-prompt.md).
+For the structured prompt template with placeholder variables, see [functional-tester-prompt.md](../skills/shared-references/agent-templates/functional-tester-prompt.md).

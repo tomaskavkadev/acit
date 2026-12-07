@@ -1,5 +1,5 @@
 ---
-name: acit:sl-outreach
+name: sl-outreach
 description: >
   Use when the user needs cold outreach campaigns with email and LinkedIn sequences,
   wants personalized messaging, or needs follow-up cadence planning. Also use when
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:sl-outreach <campaign>.
 disable-model-invocation: true
 argument-hint: "<campaign>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: sl
+  acit-tier: balanced
+  acit-side-effects: sends-messages
+effort: medium
 ---
 
 # sl-outreach — Cold Outreach Campaign Builder

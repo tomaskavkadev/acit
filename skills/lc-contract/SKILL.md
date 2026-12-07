@@ -1,5 +1,5 @@
 ---
-name: acit:lc-contract
+name: lc-contract
 description: >
   Use when the user needs contract drafting, SoW creation, NDA review, DPA templates,
   SLA definitions, or IP/licensing analysis. Also use when the user says "draft a
@@ -8,6 +8,13 @@ description: >
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob
 argument-hint: "<contract-type>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: lc
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # lc-contract — Contract & SoW Management

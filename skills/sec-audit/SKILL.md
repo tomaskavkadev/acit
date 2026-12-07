@@ -1,5 +1,5 @@
 ---
-name: acit:sec-audit
+name: sec-audit
 description: >
   Use when the user needs a security audit, OWASP review, dependency vulnerability
   scan, WAF/rate-limit configuration review, or pen-test coordination. Also use when
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:sec-audit <target>.
 disable-model-invocation: true
 argument-hint: "<target>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: sec
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # sec-audit — Security Audit & Hardening

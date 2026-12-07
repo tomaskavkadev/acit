@@ -1,5 +1,5 @@
 ---
-name: acit:cs-feedback
+name: cs-feedback
 description: >
   Use when the user has customer feedback to analyze from surveys, reviews, support
   tickets, or NPS data. Also use when the user says "what are customers saying",
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:cs-feedback <source>.
 disable-model-invocation: true
 argument-hint: "<source>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: cs
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # cs-feedback — Customer Feedback Analysis

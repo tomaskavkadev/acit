@@ -1,5 +1,5 @@
 ---
-name: acit:de-test
+name: de-test
 description: >
   Use when the user wants to add tests to existing code, improve test coverage,
   write integration tests, or test edge cases. Also use when the user says
@@ -8,6 +8,13 @@ description: >
   Triggers on /acit:de-test [scope].
 disable-model-invocation: true
 argument-hint: "[scope]"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: de
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # de-test — Test Generation & Coverage
@@ -31,7 +38,7 @@ Where `[scope]` can be:
 - **Feature-level QA validation** → use `/acit:qa-test` (validates acceptance criteria, not code paths)
 - **Debugging a failing test** → use `/acit:de-debug` (diagnose the root cause, not generate more tests)
 - **Code review** → use `/acit:de-review` (review checks test quality; this skill generates tests)
-- **E2E browser testing** → use `/acit:tool-agent-browser` (browser automation, not unit/integration tests)
+- **E2E browser testing** → use `/acit:agent-browser` (browser automation, not unit/integration tests)
 - **TDD during implementation** → use `/acit:de-implement` (writes per-task tests inline during build)
 
 ## Workflow

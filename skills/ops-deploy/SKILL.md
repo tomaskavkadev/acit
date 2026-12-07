@@ -1,5 +1,5 @@
 ---
-name: acit:ops-deploy
+name: ops-deploy
 description: >
   Use when the user needs to deploy code to any environment — staging, production,
   or canary. Also use when the user says "ship it", "deploy to production",
@@ -8,6 +8,13 @@ description: >
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash
 argument-hint: "<environment>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ops
+  acit-tier: balanced
+  acit-side-effects: deploys
+effort: medium
 ---
 
 # ops-deploy — Deployment Orchestration

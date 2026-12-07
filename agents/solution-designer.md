@@ -163,4 +163,4 @@ Verbosity: option-focused. Present the options clearly with tradeoffs. Let the A
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/solution-designer-prompt.md](templates/solution-designer-prompt.md).
+For the structured prompt template with placeholder variables, see [solution-designer-prompt.md](../skills/shared-references/agent-templates/solution-designer-prompt.md).

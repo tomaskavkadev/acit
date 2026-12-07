@@ -1,5 +1,5 @@
 ---
-name: acit:ops-setup
+name: ops-setup
 description: >
   Use when the user needs CI/CD pipelines, Dockerfiles, infrastructure-as-code,
   or monitoring configuration. Also use when the user says "set up deployment",
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:ops-setup <project>.
 disable-model-invocation: true
 argument-hint: "<project>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ops
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # ops-setup — Infrastructure & Deployment Setup

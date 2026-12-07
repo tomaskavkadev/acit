@@ -1,5 +1,5 @@
 ---
-name: acit:cs-onboard
+name: cs-onboard
 description: >
   Use when the user needs to design a customer onboarding flow, wants to define
   activation events and success milestones, or needs an onboarding content plan.
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:cs-onboard <product>.
 disable-model-invocation: true
 argument-hint: "<product>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: cs
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # cs-onboard — Customer Onboarding Designer

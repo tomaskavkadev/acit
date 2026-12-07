@@ -124,4 +124,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/spec-compliance-prompt.md](templates/spec-compliance-prompt.md).
+For the structured prompt template with placeholder variables, see [spec-compliance-prompt.md](../skills/shared-references/agent-templates/spec-compliance-prompt.md).

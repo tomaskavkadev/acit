@@ -1,5 +1,5 @@
 ---
-name: acit:bi-instrumentation
+name: bi-instrumentation
 description: >
   Use when the user needs to define analytics tracking before a release, wants an
   event taxonomy for a feature, or needs to map KPIs to trackable events. Also use
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:bi-instrumentation <feature>.
 disable-model-invocation: true
 argument-hint: "<feature>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: bi
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # bi-instrumentation — Event Taxonomy & Tracking

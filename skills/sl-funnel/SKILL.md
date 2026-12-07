@@ -1,5 +1,5 @@
 ---
-name: acit:sl-funnel
+name: sl-funnel
 description: >
   Use when the user needs to design a sales funnel, wants qualification criteria
   and conversion targets, or needs a CRM workflow. Also use when the user says
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:sl-funnel <outcome>.
 disable-model-invocation: true
 argument-hint: "<outcome>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: sl
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # sl-funnel — Sales Funnel Design

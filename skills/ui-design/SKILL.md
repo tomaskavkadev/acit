@@ -1,5 +1,5 @@
 ---
-name: acit:ui-design
+name: ui-design
 description: >
   Use when the user needs visual design, high-fidelity mockups, responsive layouts,
   or component design beyond wireframes. Also use when the user says "make it look
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:ui-design <feature>.
 disable-model-invocation: true
 argument-hint: "<feature>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: ui
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # ui-design — Visual & High-Fidelity Design

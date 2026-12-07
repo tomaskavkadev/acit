@@ -1,5 +1,5 @@
 ---
-name: acit:mk-content
+name: mk-content
 description: >
   Use when the user needs marketing content — blog posts, landing pages, social
   posts, or newsletters. Also use when the user says "write a blog post", "create
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:mk-content <type> <topic>.
 disable-model-invocation: true
 argument-hint: "<type> <topic>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: mk
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # mk-content — Marketing Content Generator

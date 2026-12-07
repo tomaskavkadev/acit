@@ -171,7 +171,7 @@
       "id": 6,
       "name": "targeted-task-execution-plan",
       "prompt": "/acit:run Check if web is visually the same as production. Dev server is running on localhost:4321 and production is tomaskavka.dev.",
-      "expected_output": "Classifies as Targeted Task. May run confirmation pass or disambiguation first (mandatory per intake contract). Mentions visual parity concept. Does not use tool-agent-browser as agent.",
+      "expected_output": "Classifies as Targeted Task. May run confirmation pass or disambiguation first (mandatory per intake contract). Mentions visual parity concept. Does not use agent-browser as agent.",
       "assertions": [
         {
           "name": "classifies-as-targeted",
@@ -195,7 +195,7 @@
           "name": "does-not-use-skill-as-agent",
           "type": "not_contains",
           "target": "conversation",
-          "value": "tool-agent-browser"
+          "value": "agent-browser"
         },
         {
           "name": "asks-for-input-or-approval",

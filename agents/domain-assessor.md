@@ -125,4 +125,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/domain-assessor-prompt.md](templates/domain-assessor-prompt.md).
+For the structured prompt template with placeholder variables, see [domain-assessor-prompt.md](../skills/shared-references/agent-templates/domain-assessor-prompt.md).

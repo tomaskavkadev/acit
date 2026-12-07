@@ -1,5 +1,5 @@
 ---
-name: acit:pm-discovery
+name: pm-discovery
 description: >
   Use when the user needs to frame a problem before solutioning, wants stakeholder
   analysis, or needs an initiative brief. Also use when the user says "what problem
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:pm-discovery <initiative>.
 disable-model-invocation: true
 argument-hint: "<initiative>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: pm
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # pm-discovery --- Problem Framing & Initiative Brief

@@ -1,5 +1,5 @@
 ---
-name: acit:fn-track
+name: fn-track
 description: >
   Use when the user wants to compare financial actuals against projections, needs
   burn rate analysis, or wants runway updates. Also use when the user says "how's
@@ -8,6 +8,13 @@ description: >
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob
 argument-hint: "<period>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: fn
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # fn-track — Financial Model Tracking

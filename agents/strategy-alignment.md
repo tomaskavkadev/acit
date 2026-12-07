@@ -113,4 +113,4 @@ Follow [../skills/shared-references/escalation-protocol.md](../skills/shared-ref
 
 ## Prompt Template
 
-For the structured prompt template with placeholder variables, see [templates/strategy-alignment-prompt.md](templates/strategy-alignment-prompt.md).
+For the structured prompt template with placeholder variables, see [strategy-alignment-prompt.md](../skills/shared-references/agent-templates/strategy-alignment-prompt.md).

@@ -1,5 +1,5 @@
 ---
-name: acit:seo-audit
+name: seo-audit
 description: >
   Use when the user needs a technical SEO audit of a website — crawlability,
   page speed, mobile optimization, or structured data. Also use when the user says
@@ -7,6 +7,13 @@ description: >
   Triggers on /acit:seo-audit <url>.
 disable-model-invocation: true
 argument-hint: "<url>"
+license: MIT
+compatibility: Claude Code, Codex CLI, Antigravity CLI. Optional tools are used when installed.
+metadata:
+  acit-domain: seo
+  acit-tier: balanced
+  acit-side-effects: none
+effort: medium
 ---
 
 # seo-audit — Technical SEO Site Audit
