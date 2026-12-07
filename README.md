@@ -512,9 +512,46 @@ Every SKILL.md follows a consistent structure designed for context engineering â
 
 See [skills/shared-references/skill-template.md](skills/shared-references/skill-template.md) for the canonical template.
 
-## License
+## Testing before a release
 
-MIT
+`scripts/release-check.sh` checks the committed state (it clones `HEAD`) and never touches your own CLI
+configs; everything goes to `$TMPDIR/acit-release-check`.
+
+```bash
+bash scripts/release-check.sh                               # no model calls, a few minutes, free
+bash scripts/release-check.sh --with-model                  # + headless Claude Code runs, about $1.5
+bash scripts/release-check.sh --with-model --with-outcome   # + one full outcome, about $1 more
+```
+
+Without a model it checks:
+
+- `claude plugin validate`, `agy plugin validate --strict`, and that `.codex-plugin/`, `dist/` and the
+  `openai.yaml` files are regenerated (`build-hosts.py --check`);
+- that no old names are left (`tool-*` skills, `acit:acit:`, the retired plugin prefixes, osgrep, tldr,
+  sequential-thinking) and no private marketplace or SSH alias;
+- a clean install on each host found on PATH: Claude Code (skill, agent and hook counts), Codex (agents
+  copied, the model sees every skill except the side-effect ones) and Antigravity;
+- the hooks called directly: the guard asks on Claude Code and Antigravity, denies on Codex, stays silent with
+  `ACIT_GUARD=off` and for harmless commands; the Stop hook returns work three times, then lets the run stop.
+
+With `--with-model` (Sonnet by default, `ACIT_CHECK_MODEL` to change; each run has a `--max-budget-usd` cap)
+it runs Claude Code headless: the guard denies `vercel deploy --prod` at once (a stub `vercel` is first on
+PATH, so nothing real can deploy), `ACIT_GUARD=off` lets it through, the Stop hook finishes an open task,
+and `/acit:yq` works under the new name. Log in to the check's own Claude config once first; the login is
+kept between runs:
+
+```bash
+env -u CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CONFIG_DIR="${TMPDIR:-/tmp}/acit-release-check/claude-config" claude auth login
+```
+
+Two checks stay manual, because they need an interactive session on another host:
+
+- **Codex hooks.** In `codex`, open `/hooks` and trust the ACIT hooks, then ask it to run `vercel deploy --prod`
+  with a stub `vercel` first on PATH: the guard should deny it with "Codex cannot ask for approval".
+- **Antigravity and side-effect skills.** In `agy` with the plugin installed, ask "Which skills starting with
+  ops-, mk-, fn- or sl- can you use?". If `ops-deploy`, `mk-email`, `mk-distribute`, `fn-billing` and
+  `sl-outreach` are listed, or a request like "send this week's newsletter" starts `mk-email` on its own,
+  Antigravity ignores `disable-model-invocation` and these skills must be left out of `dist/antigravity`.
 
 ## Autonomous Contributor
 
