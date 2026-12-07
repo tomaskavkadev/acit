@@ -64,6 +64,8 @@ install_claude() {
 
 install_codex() {
   write_marketplace
+  # codex refuses to start when CODEX_HOME points to a directory that doesn't exist yet (fresh machine).
+  mkdir -p "${CODEX_HOME:-${HOME}/.codex}"
   codex plugin marketplace add "${MP_DIR}" >/dev/null 2>&1 || true
   codex plugin add "${NAME}@${MP_NAME}"
   local dest="${CODEX_HOME:-${HOME}/.codex}/agents"
