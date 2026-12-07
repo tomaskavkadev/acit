@@ -143,7 +143,7 @@ if [ "$WITH_MODEL" = 1 ]; then
       (cd "$2" && env -u CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CONFIG_DIR="$CC" PATH="$W/bin:$PATH" claude -p "$4" \
         --model "$MODEL" --max-budget-usd "$3" --output-format stream-json --verbose --include-hook-events \
         --permission-mode acceptEdits --allowedTools Read Write Edit Glob Grep Skill Agent TodoWrite \
-        "Bash(node:*)" "Bash(npm test:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(vercel:*)" \
+        "Bash(node:*)" "Bash(npm test:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(vercel:*)" "Bash(yq:*)" \
         </dev/null >"$W/logs/$1.jsonl" 2>"$W/logs/$1.err")
       local c; c=$(jq -r 'select(.type=="result") | .total_cost_usd' "$W/logs/$1.jsonl" 2>/dev/null | tail -1)
       TOTAL=$(python3 -c "print(round($TOTAL + ${c:-0}, 4))"); echo "        $1: \$${c:-0}"
