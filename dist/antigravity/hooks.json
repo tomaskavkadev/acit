@@ -1,0 +1,42 @@
+{
+  "acit": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./hooks/codeintel-sync.sh",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/guard-side-effects.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/codeintel-sync.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./hooks/continue-open-tasks.sh",
+        "timeout": 10
+      }
+    ]
+  }
+}

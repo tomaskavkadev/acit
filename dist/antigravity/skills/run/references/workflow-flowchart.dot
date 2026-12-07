@@ -1,0 +1,112 @@
+// Run Skill — Full Workflow Flowchart
+digraph run_workflow {
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9];
+
+    // Start/End nodes
+    start [label="Start\n/acit:run <idea>", shape=oval, style=filled, fillcolor="#E8F5E9"];
+    resume [label="Resume\n/acit:run", shape=oval, style=filled, fillcolor="#FFF3E0"];
+    end [label="Outcome\nClosed", shape=oval, style=filled, fillcolor="#FFEBEE"];
+
+    // Workspace initialization
+    workspace [label="Step 0:\nWorkspace Init", shape=box, style=filled, fillcolor="#E3F2FD"];
+    company_brain [label="Company Brain\nCheck", shape=diamond, style=filled, fillcolor="#FFF9C4"];
+
+    // Execution Plan
+    exec_plan [label="Execution Plan\nClassify → Select agents\n→ Present → Approve", shape=box, style=filled, fillcolor="#F3E5F5"];
+    targeted [label="Targeted Task\n(skip pipeline)", shape=box, style=filled, fillcolor="#F3E5F5"];
+    targeted_end [label="Task\nComplete", shape=oval, style=filled, fillcolor="#FFEBEE"];
+
+    // Stages
+    subgraph cluster_s0 {
+        label="Stage 0: Research"; style=filled; color="#E3F2FD"; fontsize=11;
+        s0_validate [label="bp-validate\n(landscape)", shape=box];
+        s0_brief [label="AC Briefing", shape=box];
+    }
+
+    subgraph cluster_s1 {
+        label="Stage 1: Validate"; style=filled; color="#E3F2FD"; fontsize=11;
+        s1_outcome [label="outcome", shape=box];
+        s1_validate [label="bp-validate\n(full)", shape=box];
+        s1_metrics [label="bp-metrics", shape=box];
+        s1_fn [label="fn-model", shape=box];
+        s1_pipeline [label="pipeline", shape=box];
+    }
+    gate1 [label="GATE 1\nGo/No-Go", shape=diamond, style=filled, fillcolor="#C8E6C9"];
+
+    subgraph cluster_s2 {
+        label="Stage 2: Architect"; style=filled; color="#E3F2FD"; fontsize=11;
+        s2_discovery [label="pm-discovery", shape=box];
+        s2_research [label="ur-research", shape=box];
+        s2_arch [label="de-architecture", shape=box];
+        s2_brainstorm [label="de-brainstorm", shape=box];
+        s2_legal [label="lc-check", shape=box];
+        s2_ops [label="ops-setup", shape=box];
+    }
+    gate2 [label="GATE 2\nArch Review", shape=diamond, style=filled, fillcolor="#C8E6C9"];
+
+    // Stage 3: Build (per-feature loop)
+    subgraph cluster_s3 {
+        label="Stage 3: Build (per feature)"; style=filled; color="#E3F2FD"; fontsize=11;
+        s3_scale [label="Scale\nAssessment", shape=diamond, style=filled, fillcolor="#FFF9C4"];
+        s3_xs [label="XS/S Path\n→ de-implement", shape=box, style=filled, fillcolor="#E8F5E9"];
+        s3_full [label="M/L/XL Path\nbrainstorm→spec→\nux→implement→\nreview→qa", shape=box];
+        s3_deploy_stage [label="ops-deploy\n(staging)", shape=box];
+        s3_review [label="Experience\nReview", shape=box];
+        s3_deploy_prod [label="ops-deploy\n(production)", shape=box];
+    }
+    gate3 [label="GATE 3\nLaunch Ready", shape=diamond, style=filled, fillcolor="#C8E6C9"];
+
+    subgraph cluster_s4 {
+        label="Stage 4: Go to Market"; style=filled; color="#E3F2FD"; fontsize=11;
+        s4_gtm [label="GTM Skills Menu\nmk-strategy, seo,\ncontent, email,\nfunnel, outreach", shape=box];
+    }
+    gate4 [label="GATE 4\nGTM Ready", shape=diamond, style=filled, fillcolor="#C8E6C9"];
+
+    subgraph cluster_s5 {
+        label="Stage 5: Iterate"; style=filled; color="#E3F2FD"; fontsize=11;
+        s5_feedback [label="cs-feedback\nbi-analyze", shape=box];
+        s5_improve [label="New features\n→ Stage 3", shape=box];
+        s5_checkpoint [label="checkpoint\nfn-track", shape=box];
+        s5_retro [label="retro", shape=box];
+    }
+
+    // Edges
+    start -> workspace;
+    resume -> exec_plan [label="verify state"];
+    workspace -> company_brain;
+    company_brain -> exec_plan [label="proceed"];
+    company_brain -> exec_plan [label="skip brain", style=dashed, color=gray];
+    exec_plan -> s0_validate [label="Full Pipeline"];
+    exec_plan -> targeted [label="Targeted Task"];
+    targeted -> targeted_end;
+    s0_validate -> s0_brief;
+    s0_brief -> s1_outcome;
+    s1_outcome -> s1_validate -> s1_metrics -> s1_fn -> s1_pipeline;
+    s1_pipeline -> gate1;
+    gate1 -> s2_discovery [label="Go", color=green];
+    gate1 -> end [label="Stop", color=red];
+
+    s2_discovery -> s2_research -> s2_arch -> s2_brainstorm -> s2_legal -> s2_ops;
+    s2_ops -> gate2;
+    gate2 -> s3_scale [label="Approved", color=green];
+
+    s3_scale -> s3_xs [label="XS/S"];
+    s3_scale -> s3_full [label="M/L/XL"];
+    s3_xs -> s3_deploy_stage;
+    s3_full -> s3_deploy_stage;
+    s3_deploy_stage -> s3_review -> s3_deploy_prod;
+    s3_deploy_prod -> gate3;
+    gate3 -> s4_gtm [label="Approved", color=green];
+
+    s4_gtm -> gate4;
+    gate4 -> s5_feedback [label="Proceed", color=green];
+
+    s5_feedback -> s5_improve;
+    s5_improve -> s3_scale [label="loop", style=dashed];
+    s5_feedback -> s5_checkpoint;
+    s5_checkpoint -> s5_retro [label="when done"];
+    s5_retro -> end;
+}
