@@ -27,6 +27,30 @@ Model tiers: agents use the Claude aliases as tier names and are translated per 
 - Optional: codegraph and semble for the `code-search` subagent, enabled per user; see
   `skills/code-intel/references/optional-tools.md`. Nothing is indexed automatically.
 
+## Upgrading from 0.0.x
+
+0.1.0 changes names and defaults that existing installs rely on (full list in [CHANGELOG.md](CHANGELOG.md)).
+
+- **`.agents/` is gone.** The old `bash install.sh <project-dir>` copied `.agents/agents/`, `.agents/skills/`
+  and `.mcp.json` into a project for Codex, OpenCode and Kilo Code. Those copies are no longer updated:
+  delete the ACIT files from `<project>/.agents/` and the ACIT servers from that project's `.mcp.json`, then
+  install per host as below. `install.sh` now takes host names, not a directory.
+- **Skill names changed.** Skills dropped the `acit:` prefix, so `acit:acit:de-verify` is now
+  `acit:de-verify`; `tool-agent-browser` is now `agent-browser`. Update prompts, CLAUDE.md/AGENTS.md, `Skill(...)` permission rules and scripts that
+  use the old names.
+- **sequential-thinking is removed.** Drop permission rules and custom agents that reference
+  `mcp__plugin_acit_mcp-sequentialthinking-tools__*` or `mcp__mcp-sequentialthinking-tools__*`.
+- **osgrep and tldr are removed.** Nothing starts or refreshes them any more. Stop leftover `osgrep serve` and
+  tldr daemon processes, and delete `.osgrep/`, `.tldr/` and `.tldrignore` in projects where you no longer
+  use them.
+- **codegraph is off by default.** 0.0.x hooks installed the codegraph CLI globally and registered its MCP
+  server for your user, with telemetry on. 0.1.0 installs nothing and leaves that registration in place.
+  To keep it, re-add it with telemetry off as in `skills/code-intel/references/optional-tools.md`; to drop
+  it, run `claude mcp remove codegraph -s user` (and `codex mcp remove codegraph`, `agy mcp remove codegraph`).
+  Existing `.codegraph/` indexes are still synced after git operations.
+- **New hooks change behaviour.** An action guard asks before payments, outgoing messages and production
+  deploys (`ACIT_GUARD=off` disables it, e.g. in CI); a Stop hook continues a run while tasks are in progress.
+
 ## Quick install from a checkout
 
 ```bash
