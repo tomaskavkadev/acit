@@ -65,13 +65,13 @@ for Claude Code and Codex, copies the Codex subagents into `~/.codex/agents/`, a
 
 ## Claude Code CLI
 
-From the shared marketplace (private repo, needs GitHub access):
+From the public marketplace:
 
 ```bash
-claude plugin marketplace add git@github.com:tomaskavkadev/cc-marketplace-private.git
-claude plugin install acit@tomaskavkadev-private     # or acit / acit-dev
-claude plugin marketplace update tomaskavkadev-private        # later: pull a new version
-claude plugin update acit@tomaskavkadev-private
+claude plugin marketplace add tomaskavkadev/cc-marketplace
+claude plugin install acit@tomaskavkadev          # or acit-dev
+claude plugin marketplace update tomaskavkadev   # later: pull a new version
+claude plugin update acit@tomaskavkadev
 ```
 
 For one session without installing: `claude --plugin-dir /path/to/acit`.
@@ -80,17 +80,15 @@ Check: `claude plugin validate /path/to/acit` and `claude plugin details acit`.
 ## Codex CLI
 
 ```bash
-codex plugin marketplace add tomaskavkadev/cc-marketplace-private   # Codex reads .claude-plugin/marketplace.json
-codex plugin add acit@tomaskavkadev-private
+codex plugin marketplace add tomaskavkadev/cc-marketplace   # Codex reads .claude-plugin/marketplace.json
+codex plugin add acit@tomaskavkadev
 mkdir -p ~/.codex/agents && cp dist/codex/agents/*.toml ~/.codex/agents/   # from a checkout of the plugin
-codex plugin marketplace upgrade tomaskavkadev-private              # later: update, then `codex plugin add` again
+codex plugin marketplace upgrade tomaskavkadev   # later: update, then `codex plugin add` again
 ```
 
 - Codex plugins cannot ship subagents, hence the copy step (`install.sh codex` does it for you).
 - Hooks load untrusted. Open an interactive `codex` session and approve them once in `/hooks`.
 - Check what the model sees: `codex debug prompt-input "hi" | grep acit-` and `codex mcp list`.
-- The git source in the marketplace uses the SSH alias `github.com-tomaskavka-dev`; on a machine without
-  that alias in `~/.ssh/config`, change the URL to `git@github.com:tomaskavkadev/<repo>.git`.
 
 ## Antigravity CLI (`agy`)
 

@@ -19,12 +19,12 @@ ACIT is the execution layer for [Autonomous Contributors](https://autonomouscont
 ## Quick Start
 
 ```bash
-git clone git@github.com:tomaskavkadev/acit.git
+git clone https://github.com/tomaskavkadev/acit.git
 bash acit/install.sh            # Claude Code, Codex CLI and Antigravity CLI, whichever are installed
 ```
 
-Or per host: Claude Code `claude plugin marketplace add git@github.com:tomaskavkadev/cc-marketplace-private.git`
-then `claude plugin install acit@tomaskavkadev-private`; Codex `codex plugin add acit@tomaskavkadev-private`
+Or per host: Claude Code `claude plugin marketplace add tomaskavkadev/cc-marketplace`
+then `claude plugin install acit@tomaskavkadev`; Codex `codex plugin add acit@tomaskavkadev`
 plus the subagent copy step; Antigravity `agy plugin install ./acit/dist/antigravity`.
 Full instructions, host differences and the model-tier mapping: [INSTALL.md](INSTALL.md).
 
