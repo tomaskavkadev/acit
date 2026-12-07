@@ -31,9 +31,10 @@ Existing installs need the steps in [INSTALL.md, "Upgrading from 0.0.x"](INSTALL
 ### Changed
 
 - Code intelligence is Grep-first with frugal search rules; Serena (pinned to v2.1.0) is for symbol edits.
-- `disable-model-invocation` stays only on the five side-effect skills (`fn-billing`, `mk-distribute`,
-  `mk-email`, `ops-deploy`, `sl-outreach`). The other 62 skills can now be invoked by the model; the action
-  guard asks before the risky command itself.
+- `disable-model-invocation`: 67 of the 70 skills had it. It stays on the five side-effect skills
+  (`fn-billing`, `mk-distribute`, `mk-email`, `ops-deploy`, `sl-outreach`) and was removed from the other 62,
+  which the model can now invoke; the action guard asks before the risky command itself. `agent-browser`,
+  `code-intel` and `de-verify` never had it.
 - Instructions use plain rules with reasons instead of capitalised MUST/NEVER; the longest skills were split
   into references; every skill carries `license`, `compatibility`, `metadata` and `effort`.
 - Prompt templates moved from `agents/templates/` to `skills/shared-references/agent-templates/`, so they
