@@ -8,7 +8,7 @@
 #              (Codex plugins cannot ship subagents)
 # antigravity  installs the generated package from dist/antigravity
 #
-# Run `python3 scripts/build-hosts.py .` (in the plugins repo) after changing
+# Run `python3 scripts/build-hosts.py .` after changing
 # skills, agents, hooks or .mcp.json so dist/ is current.
 set -euo pipefail
 

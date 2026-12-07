@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-68-blue" alt="68 Skills" />
+  <img src="https://img.shields.io/badge/skills-72-blue" alt="72 Skills" />
   <img src="https://img.shields.io/badge/domains-23-green" alt="23 Domains" />
   <img src="https://img.shields.io/badge/agents-52-purple" alt="52 Agents" />
   <img src="https://img.shields.io/badge/pipeline_stages-6-orange" alt="6 Pipeline Stages" />
   <img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT License" />
 </p>
 
-# 68 skills. 23 domains. One person.
+# 72 skills. 23 domains. One person.
 
 ACIT is the execution layer for [Autonomous Contributors](https://autonomouscontributor.com). A [Claude Code](https://github.com/anthropics/claude-code) plugin that turns the AC philosophy into practice — orchestrating skills and agents from idea to production.
 
@@ -84,7 +84,7 @@ Every skill follows the same interaction model.
 
 ## Skill Catalog
 
-68 skills across 23 domains.
+72 skills across 23 domains.
 
 Each skill follows a consistent structure: trigger-based descriptions, "When NOT to Use" routing, Core rules (with reasons + Excuse|Reality tables + Red Flags), Integration maps, and behavioral evals. See [skills/shared-references/skill-template.md](skills/shared-references/skill-template.md) for the canonical template.
 
@@ -107,21 +107,23 @@ Core orchestration — outcomes, pipelines, checkpoints, context, retrospectives
 </details>
 
 <details>
-<summary><strong>Development (de)</strong> — 9 skills</summary>
+<summary><strong>Development (de)</strong> — 11 skills</summary>
 
-Architecture, codebase analysis, implementation, debugging, code review, test generation, and diagnostics.
+Architecture, codebase analysis, implementation, debugging, code review, test generation, verification, and diagnostics.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:de:architecture` | Interactive architecture design with ADRs and stack selection |
-| `/acit:de:brainstorm` | Requirements brainstorming with intelligent codebase analysis |
-| `/acit:de:map-codebase` | Brownfield codebase mapping — architecture, patterns, integration points, concerns |
-| `/acit:de:implement` | Implement features from brainstormed requirements |
-| `/acit:de:continue-implement` | Resume interrupted implementation sessions |
-| `/acit:de:review` | Six-stage structured code review pipeline |
-| `/acit:de:test` | Test generation and coverage improvement with plan-first workflow |
-| `/acit:de:debug` | Scientific debugging with hypothesis-driven root cause analysis |
-| `/acit:de:diagnose` | Three-agent diagnosis for complex bugs |
+| `/acit:de-architecture` | Interactive architecture design with ADRs and stack selection |
+| `/acit:de-brainstorm` | Requirements brainstorming with intelligent codebase analysis |
+| `/acit:de-map-codebase` | Brownfield codebase mapping — architecture, patterns, integration points, concerns |
+| `/acit:de-implement` | Implement features from brainstormed requirements |
+| `/acit:de-continue-implement` | Resume interrupted implementation sessions |
+| `/acit:de-review` | Six-stage structured code review pipeline |
+| `/acit:de-test` | Test generation and coverage improvement with plan-first workflow |
+| `/acit:de-verify` | Completion verification gate — checks every task against deliverables on disk with browser verification |
+| `/acit:de-debug` | Scientific debugging with hypothesis-driven root cause analysis |
+| `/acit:de-diagnose` | Three-agent diagnosis for complex bugs |
+| `/acit:code-intel` | Code navigation tool hierarchy for efficient symbol lookup |
 
 </details>
 
@@ -386,20 +388,22 @@ Client reporting and relationship health.
 </details>
 
 <details>
-<summary><strong>Tools</strong> — 1 skill</summary>
+<summary><strong>Tools</strong> — 3 skills</summary>
 
-Reference skill for CLI tools — auto-triggered when working with relevant file types.
+Reference skills for CLI tools — auto-triggered when working with relevant file types.
 
 | Skill | Description |
 |-------|-------------|
 | `/acit:agent-browser` | Browser automation — screenshots, form filling, data extraction, web testing |
+| `/acit:shellcheck` | Static analysis for shell scripts — quoting, word splitting, portability |
+| `/acit:yq` | YAML/JSON/XML/TOML/CSV processor with jq-like syntax |
 
 </details>
 
 ## Agents
 
 <details>
-<summary><strong>52 specialized agents</strong> — skills spawn them as needed; you do not invoke them directly</summary>
+<summary><strong>53 specialized agents</strong> — skills spawn them as needed; you do not invoke them directly</summary>
 
 Each agent is a specialized subprocess with its own tools, instructions, and domain expertise. Launched on demand by skills, they handle the work that requires focused attention.
 
@@ -468,7 +472,7 @@ Defined in `.mcp.json` (pinned versions; generated equivalents for Codex and Ant
 - **[context7](https://github.com/upstash/context7)** — current library documentation
 
 Optional, off by default and used only by the `code-search` subagent: **[codegraph](https://github.com/colbymchenry/codegraph)**
-(graph: change impact, exhaustive usages) and **[semble](https://github.com/MinishLab/semble)** (meaning: queries
+(graph: targets Grep could not find) and **[semble](https://github.com/MinishLab/semble)** (meaning: queries
 without identifiers). Enabling them: [skills/code-intel/references/optional-tools.md](skills/code-intel/references/optional-tools.md).
 Code search itself is Grep-first with frugal search rules; see [skills/code-intel/SKILL.md](skills/code-intel/SKILL.md).
 
@@ -503,10 +507,14 @@ Every SKILL.md follows a consistent structure designed for context engineering �
 - **When NOT to Use** — negative triggers that route to the correct alternative skill
 - **Core rules with reasons** — each rule says why it exists; short Excuse|Reality tables for the most common shortcuts; hard invariants are enforced by hooks rather than capital letters
 - **Integration maps** — Called By / Calls / Consumes / Produces for each skill
-- **Behavioral evals** — tests that verify guardrail behavior, not just happy-path functionality
+- **Evals** — outcome-graded `claude plugin eval` cases in `evals/` (with/without-plugin ablation), plus per-skill behavioural evals
 - **Token budget** — skills stay under 200 lines (standard) or 300 lines (orchestrators); heavy content is extracted to lazy-loaded references
 
 See [skills/shared-references/skill-template.md](skills/shared-references/skill-template.md) for the canonical template.
+
+## License
+
+MIT
 
 ## Autonomous Contributor
 

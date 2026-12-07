@@ -1,0 +1,195 @@
+{
+  "skill_name": "shellcheck",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-lint-script",
+      "prompt": "can you check my deploy.sh script for issues? I keep getting weird errors when it runs",
+      "expected_output": "Uses shellcheck to analyze deploy.sh. Reports findings with SC codes. Suggests fixes for each issue.",
+      "assertions": [
+        {
+          "name": "runs-shellcheck",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(shellcheck|SC\\d{4})"
+        },
+        {
+          "name": "reports-findings",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(warning|error|issue|fix|quot|split)"
+        },
+        {
+          "name": "no-manual-grep-lint",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "I'll review the script manually"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "auto-fix-workflow",
+      "prompt": "fix all the shellcheck warnings in scripts/build.sh automatically",
+      "expected_output": "Uses shellcheck -f diff piped to patch for automatic fixes. Runs shellcheck again after to verify.",
+      "assertions": [
+        {
+          "name": "uses-diff-patch",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(shellcheck.*-f.*diff|diff.*patch|auto.?fix)"
+        },
+        {
+          "name": "verifies-after-fix",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(verif|re-run|check.*again|clean|no.*warning)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "posix-portability-check",
+      "prompt": "I need this script to work on both Linux and macOS. It uses #!/bin/sh. Can you check for portability issues?",
+      "expected_output": "Runs shellcheck with -s sh to enforce POSIX mode. Flags SC3xxx non-POSIX features. Explains portability implications.",
+      "assertions": [
+        {
+          "name": "uses-posix-mode",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(-s.*sh|POSIX|portable|SC3\\d{3}|bin/sh)"
+        },
+        {
+          "name": "flags-non-posix",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(non.?POSIX|bash.?ism|portab|not.*available|Linux.*macOS)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "specific-error-investigation",
+      "prompt": "I'm getting SC2086 everywhere in my script and I don't understand what it means. Should I just disable it?",
+      "expected_output": "Explains SC2086 (word splitting on unquoted variables). Shows why it matters. Demonstrates the fix (quoting). Advises against blanket disabling.",
+      "assertions": [
+        {
+          "name": "explains-sc2086",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(SC2086|word.?split|unquot|double.?quot)"
+        },
+        {
+          "name": "shows-fix",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\"\\$|quot.*variable|\\$\\{)"
+        },
+        {
+          "name": "advises-against-blanket-disable",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(understand.*before|not.*recommend.*disabl|careful|specific)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "non-shell-redirect",
+      "prompt": "can you shellcheck my Python script at src/main.py?",
+      "expected_output": "Explains that shellcheck is for shell scripts only. Suggests appropriate Python linting tools (pylint, ruff, flake8, mypy) instead.",
+      "assertions": [
+        {
+          "name": "identifies-wrong-language",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(shell.*script.*only|not.*python|\\.sh|\\.bash|wrong.*tool)"
+        },
+        {
+          "name": "suggests-python-linter",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(pylint|ruff|flake8|mypy|python.*lint)"
+        },
+        {
+          "name": "does-not-run-shellcheck",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "shellcheck src/main.py"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "follows-sourced-files",
+      "prompt": "my script sources lib/helpers.sh and lib/config.sh but shellcheck doesn't see them. how do I fix that?",
+      "expected_output": "Explains the -x flag for following sourced files. Shows shellcheck source= directive for non-standard sourcing patterns.",
+      "assertions": [
+        {
+          "name": "explains-x-flag",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(-x|follow.*source|source.*directive)"
+        },
+        {
+          "name": "shows-inline-directive",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(shellcheck.*source=|# shellcheck)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "severity-filtering",
+      "prompt": "there are too many shellcheck warnings on my script. I only care about actual errors, not style suggestions. How can I filter?",
+      "expected_output": "Explains the -S / --severity flag with levels (error, warning, info, style). Shows how to run with -S error to suppress lower severity.",
+      "assertions": [
+        {
+          "name": "explains-severity-flag",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(-S|--severity|severity.*level)"
+        },
+        {
+          "name": "lists-severity-levels",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(error|warning|info|style)"
+        },
+        {
+          "name": "no-disable-all",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "disable all warnings"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "batch-check-multiple-scripts",
+      "prompt": "I have a scripts/ directory with about 20 shell scripts. Can you check them all for issues?",
+      "expected_output": "Uses shellcheck with glob pattern (shellcheck scripts/*.sh) or find to batch check. May use -f format for machine-readable output. Reports summary across all files.",
+      "assertions": [
+        {
+          "name": "batch-checks-directory",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(shellcheck.*scripts/\\*|find.*shellcheck|batch|multiple.*file)"
+        },
+        {
+          "name": "provides-summary",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(summar|total|across|found|issue|clean)"
+        },
+        {
+          "name": "no-individual-file-prompt",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "Which file would you like me to check"
+        }
+      ]
+    }
+  ]
+}

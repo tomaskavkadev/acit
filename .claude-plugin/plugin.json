@@ -1,9 +1,15 @@
 {
   "name": "acit",
   "version": "0.1.0",
-  "description": "Claude Code plugin for Autonomous Contributor — 68 skills across 23 domains, 52 specialized agents for end-to-end project orchestration with AI agents.",
-  "author": { "name": "Tomas Kavka" },
+  "description": "Claude Code plugin for Autonomous Contributor — 72 skills across 23 domains, 53 specialized agents for end-to-end project orchestration with AI agents.",
+  "author": {
+    "name": "Tomas Kavka"
+  },
   "repository": "https://github.com/tomaskavkadev/acit",
   "license": "MIT",
-  "keywords": ["orchestration", "product-development", "autonomous-contributor"]
+  "keywords": [
+    "orchestration",
+    "product-development",
+    "autonomous-contributor"
+  ]
 }

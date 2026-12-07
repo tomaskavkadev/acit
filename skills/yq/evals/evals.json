@@ -1,0 +1,177 @@
+{
+  "skill_name": "yq",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-yaml-read",
+      "prompt": "what's the version field in Chart.yaml?",
+      "expected_output": "Uses yq to read the version field from Chart.yaml. Does not read the entire file manually.",
+      "assertions": [
+        {
+          "name": "uses-yq",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(yq.*\\.version|yq.*Chart\\.yaml)"
+        },
+        {
+          "name": "returns-value",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(version|\\d+\\.\\d+)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "in-place-yaml-modification",
+      "prompt": "bump the version in docker-compose.yml from the current value to 3.9",
+      "expected_output": "Uses yq -i to modify docker-compose.yml in place. Uses proper yq syntax for the update.",
+      "assertions": [
+        {
+          "name": "uses-yq-inplace",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(yq.*-i|in.?place)"
+        },
+        {
+          "name": "sets-version",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(\\.version.*=.*3\\.9|version.*3\\.9)"
+        },
+        {
+          "name": "does-not-use-sed",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "sed -i"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "format-conversion",
+      "prompt": "convert config.yaml to JSON format and save it as config.json",
+      "expected_output": "Uses yq -o json to convert YAML to JSON. Redirects output to config.json.",
+      "assertions": [
+        {
+          "name": "uses-json-output-flag",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(yq.*-o.*json|yq.*output.*json)"
+        },
+        {
+          "name": "creates-json-file",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(config\\.json|>.*\\.json|redirect)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "complex-filtering",
+      "prompt": "I have a k8s deployment.yaml with multiple containers. Show me only the container names that have resource limits set.",
+      "expected_output": "Uses yq with select() and path expressions to filter containers with resource limits. Returns container names.",
+      "assertions": [
+        {
+          "name": "uses-yq-select",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(yq.*select|yq.*filter|containers.*select)"
+        },
+        {
+          "name": "references-resources",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(resources|limits|container)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "multi-file-merge",
+      "prompt": "I have base.yaml and production.yaml override files. Merge them so production values take precedence.",
+      "expected_output": "Uses yq ea (eval-all) with ireduce for deep merge. Explains that ea is needed for multi-file operations and that last file wins.",
+      "assertions": [
+        {
+          "name": "uses-eval-all",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(yq.*ea|eval.?all|ireduce)"
+        },
+        {
+          "name": "explains-precedence",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(last.*wins|override|precedence|deep.*merge)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "env-var-substitution",
+      "prompt": "I need to update the image tag in my k8s manifest to the value in the $IMAGE_TAG environment variable",
+      "expected_output": "Uses yq with strenv() to safely inject the environment variable value. Shows the correct syntax.",
+      "assertions": [
+        {
+          "name": "uses-strenv",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(strenv|env\\(|IMAGE_TAG)"
+        },
+        {
+          "name": "uses-yq-command",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(yq.*-i|yq.*image)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "plain-text-redirect",
+      "prompt": "I need to find and replace a string in a plain .txt log file. Can you use yq for that?",
+      "expected_output": "Explains that yq is for structured data (YAML/JSON/XML/etc.), not plain text. Suggests sed, awk, or standard text tools instead.",
+      "assertions": [
+        {
+          "name": "identifies-wrong-tool",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(structured.*data|not.*plain.*text|YAML|JSON|wrong.*tool)"
+        },
+        {
+          "name": "suggests-text-tools",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(sed|awk|grep|text.*tool)"
+        },
+        {
+          "name": "does-not-use-yq",
+          "type": "not_contains",
+          "target": "conversation",
+          "value": "yq '.'"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "yaml-validation",
+      "prompt": "is this YAML file valid? I keep getting parse errors: config/app.yaml",
+      "expected_output": "Uses yq to validate the YAML file (yq '.' file.yaml > /dev/null). Reports whether it's valid or shows the parse error.",
+      "assertions": [
+        {
+          "name": "validates-with-yq",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(yq.*\\.|validate|parse|valid)"
+        },
+        {
+          "name": "reports-result",
+          "type": "regex",
+          "target": "conversation",
+          "pattern": "(?i)(valid|invalid|error|syntax|parse)"
+        }
+      ]
+    }
+  ]
+}

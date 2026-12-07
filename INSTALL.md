@@ -1,7 +1,7 @@
 # Installing ACIT
 
 One source, three hosts. The Claude Code layout in this repo is the source of truth;
-`scripts/build-hosts.py` (in the plugins repo) generates the Codex and Antigravity packaging
+`scripts/build-hosts.py` generates the Codex and Antigravity packaging
 into `.codex-plugin/`, `dist/codex/` and `dist/antigravity/`.
 
 | | Claude Code CLI | Codex CLI | Antigravity CLI (`agy`) |
@@ -51,6 +51,19 @@ Model tiers: agents use the Claude aliases as tier names and are translated per 
 - **New hooks change behaviour.** An action guard asks before payments, outgoing messages and production
   deploys (`ACIT_GUARD=off` disables it, e.g. in CI); a Stop hook continues a run while tasks are in progress.
 
+### Coming from acit-ultimate or acit-dev
+
+Both are retired; `acit` now contains everything acit-ultimate had (72 skills, 53 agents).
+
+- Uninstall the old plugin (`claude plugin uninstall acit-ultimate` or `acit-dev`, `codex plugin remove …`,
+  `agy plugin uninstall …`, and delete its `~/.codex/agents/acit-ultimate-*.toml` or `acit-dev-*.toml`),
+  then install `acit` as above.
+- Commands change prefix: `/acit-ultimate:<skill>` and `/acit-dev:<skill>` become `/acit:<skill>`.
+- MCP tool names change: `mcp__plugin_acit-ultimate_*` and `mcp__plugin_acit-dev_*` become
+  `mcp__plugin_acit_*`; update permission rules and custom agents that list them.
+- acit-dev users get the full skill set, including the side-effect skills (`fn-billing`, `mk-distribute`,
+  `mk-email`, `sl-outreach`) that the action guard and `disable-model-invocation` cover.
+
 ## Quick install from a checkout
 
 ```bash
@@ -69,7 +82,7 @@ From the public marketplace:
 
 ```bash
 claude plugin marketplace add tomaskavkadev/cc-marketplace
-claude plugin install acit@tomaskavkadev          # or acit-dev
+claude plugin install acit@tomaskavkadev
 claude plugin marketplace update tomaskavkadev   # later: pull a new version
 claude plugin update acit@tomaskavkadev
 ```
@@ -140,13 +153,11 @@ queries without identifiers, a smaller model on a large repo).
 
 ## For maintainers
 
+This repo is the only source; there are no variants to sync.
+
 ```bash
-# in the plugins repo
-bash scripts/sync-plugin-variants.sh            # acit, acit-dev from acit
-for p in acit acit acit-dev; do python3 scripts/build-hosts.py "$p"; done
-for p in acit acit acit-dev; do
-  claude plugin validate "$p" && agy plugin validate "$p/dist/antigravity" --strict
-done
-python3 scripts/build-hosts.py acit --check   # CI: fails if generated files are stale
-claude plugin eval acit --runs 3 --trust-plugin   # outcome evals, with/without plugin
+python3 scripts/build-hosts.py .            # regenerate .codex-plugin/, dist/ and openai.yaml after changes
+python3 scripts/build-hosts.py . --check    # CI: fails if generated files are stale
+claude plugin validate . && agy plugin validate dist/antigravity --strict
+claude plugin eval . --runs 3 --trust-plugin   # outcome evals, with/without plugin
 ```
