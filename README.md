@@ -527,8 +527,8 @@ Without a model it checks:
 
 - `claude plugin validate`, `agy plugin validate --strict`, and that `.codex-plugin/`, `dist/` and the
   `openai.yaml` files are regenerated (`build-hosts.py --check`);
-- that no old names are left (`tool-*` skills, `acit:acit:`, the retired plugin prefixes, osgrep, tldr,
-  sequential-thinking) and no private marketplace or SSH alias;
+- that no old names are left (the renamed tool skills, the old skill-name prefix, the retired plugin prefixes,
+  removed tools and MCP servers) and no private marketplace or SSH alias;
 - a clean install on each host found on PATH: Claude Code (skill, agent and hook counts), Codex (agents
   copied, the model sees every skill except the side-effect ones) and Antigravity;
 - the hooks called directly: the guard asks on Claude Code and Antigravity, denies on Codex, stays silent with

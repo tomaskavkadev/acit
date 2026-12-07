@@ -129,7 +129,7 @@ without it, retrospective learnings are wasted and the system fails to compound.
 
 **Detection:** Any stage step (0.1+) is marked as in-progress or completed, but the Execution Plan section in `orchestrator-state.md` either does not exist or has no approved marker (`EP.3` is not `[x]`).
 
-**Why it matters:** The Execution Plan is mandatory before any execution. Without it, the orchestrator selects skills and agents based on assumptions — the AC never gets a chance to verify agent selection or adjust the approach. The visual-parity incident (spawning the `agent-browser` skill, then named `tool-agent-browser`, as an agent instead of using `visual-parity-checker`) was caused by skipping the planning step.
+**Why it matters:** The Execution Plan is mandatory before any execution. Without it, the orchestrator selects skills and agents based on assumptions — the AC never gets a chance to verify agent selection or adjust the approach. The visual-parity incident (spawning the `agent-browser` skill as an agent instead of using `visual-parity-checker`) was caused by skipping the planning step.
 
 **Resolution:**
 - Pause current execution
