@@ -179,7 +179,7 @@ Stage 0 Research → Stage 1 Validate (gate: Go/No-Go) → Stage 2 Architect (ga
 
 ## Step 0: Workspace Initialization
 
-**Runs before anything else when `/acit:run <idea>` starts a new project.** Generate the `YYYYMMDD-<slug>`, create `.acit/outcomes/<YYYYMMDD-slug>/` with `metadata.json`, `outcome.md`, `orchestrator-state.md`, and `tasks.md`, check that Company Brain is at Good completeness (invoke `/acit:context` if not — there is no skip option), and confirm with the AC. Full protocol: [references/workspace-init.md](references/workspace-init.md).
+**Runs before anything else when `/acit:run <idea>` starts a new project.** Generate the `YYYYMMDD-<slug>`, create `.acit/outcomes/<YYYYMMDD-slug>/` with `metadata.json`, `outcome.md`, `orchestrator-state.md`, and `tasks.md`, check that Company Brain is at Good completeness (invoke `/acit:context` if not; for an XS/S engineering-only change it is a logged warning instead of a gate), and confirm with the AC. Full protocol: [references/workspace-init.md](references/workspace-init.md).
 
 ## Stage 0: Research
 

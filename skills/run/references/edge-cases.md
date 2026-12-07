@@ -9,4 +9,4 @@
 | All features complete but staging deploy fails | Loop to de-debug with deployment error context; do not advance to Gate 3 |
 | AC wants to add features mid-Stage-4 (GTM) | Pause GTM, return to Stage 3 Build loop for new features, then resume GTM |
 | Previous project exists with same idea | Surface existing project via resume protocol; ask AC: "Resume existing or start fresh?" |
-| Company Brain is empty or missing | Present to AC: "Company Brain is empty — AI validation will return `Alignment: UNKNOWN`. Recommend running `/acit:context` first (15-20 min). Proceed without it or set up Company Brain first?" Log the AC's decision. |
+| Company Brain is empty or missing | XS/S change that stays in engineering (de, qa, ops, sec) with nothing business-facing: warn, log the warning in the decisions log and continue. Anything else: it is a gate — invoke `/acit:context` before continuing. See [workspace-init.md](workspace-init.md), step P.3. |
