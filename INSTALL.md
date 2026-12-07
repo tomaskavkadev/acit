@@ -120,6 +120,17 @@ agy plugin validate /path/to/acit/dist/antigravity --strict
 - Do not install the Claude layout (repo root) directly: `agy` converts it, but the Claude agents and
   `.mcp.json` do not load there. Use `dist/antigravity`.
 
+## Recommended .gitignore for your projects
+
+ACIT's tools write local caches into the project you work on. Add these to that project's `.gitignore`:
+
+```gitignore
+# Serena (bundled MCP server) creates this on first start in a project
+.serena/
+# codegraph index, only if you enabled the optional codegraph and ran `codegraph init`
+.codegraph/
+```
+
 ## Hooks by host
 
 | Hook | Claude Code | Codex CLI | Antigravity CLI |

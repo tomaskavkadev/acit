@@ -1,7 +1,8 @@
 # Serena — LSP symbol navigation and editing
 
 Serena (MCP, pinned to v2.1.0 in the plugin) wraps language servers for 40+ languages. It needs no
-index; the first call per language starts the server. The plugin starts it with `--project-from-cwd`.
+index; the first call per language starts the server. The plugin starts it with `--project-from-cwd`, which creates a `.serena/` cache in the project on first start;
+add `.serena/` to the project's `.gitignore` (see INSTALL.md).
 
 Use it for edits and for the reference lookups an edit needs (rename, signature change, "find all
 references"), not for exploring code: Grep and Read answer "where/how" questions as well and cost less.
