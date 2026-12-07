@@ -100,7 +100,9 @@ codex plugin marketplace upgrade tomaskavkadev   # later: update, then `codex pl
 ```
 
 - Codex plugins cannot ship subagents, hence the copy step (`install.sh codex` does it for you).
-- Hooks load untrusted. Open an interactive `codex` session and approve them once in `/hooks`.
+- **Required: trust the hooks once.** Codex loads plugin hooks untrusted and does not run them, so the action
+  guard and the Stop hook are off until you open an interactive `codex` session, run `/hooks`, and trust each
+  ACIT hook. Repeat after an update that changes a hook. `codex exec` runs only trusted hooks.
 - Check what the model sees: `codex debug prompt-input "hi" | grep acit-` and `codex mcp list`.
 
 ## Antigravity CLI (`agy`)
@@ -122,7 +124,7 @@ agy plugin validate /path/to/acit/dist/antigravity --strict
 
 | Hook | Claude Code | Codex CLI | Antigravity CLI |
 |---|---|---|---|
-| Action guard (`guard-side-effects`, PreToolUse) | Runs for shell commands and MCP tools. Asks you before the action; in an unattended run it denies it (see below). | **Does not protect.** Codex does not support `ask` from PreToolUse yet: it marks the hook run as failed and runs the command. | Runs for shell commands (`run_command`) and asks you. **MCP tool calls are not guarded.** |
+| Action guard (`guard-side-effects`, PreToolUse) | Runs for shell commands and MCP tools. Asks you before the action; in an unattended run it denies it (see below). | Runs after you trust it. Codex cannot ask (PreToolUse `ask` is unsupported), so the guard **denies** the action with a reason; run it yourself or set `ACIT_GUARD=off` for that session. **Until you trust the hooks, nothing is guarded.** | Runs for shell commands (`run_command`) and asks you. **MCP tool calls are not guarded.** |
 | Stop hook (`continue-open-tasks`) | Runs | Runs after you trust it (`block` becomes a continuation prompt) | Runs (`continue`) |
 | codegraph sync (SessionStart, PostToolUse) | Runs | Runs after you trust it | Runs |
 | brain-sync reminder and metronome check (UserPromptSubmit) | Runs | Runs after you trust them | **Do not run**: Antigravity has no UserPromptSubmit event |

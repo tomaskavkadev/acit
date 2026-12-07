@@ -26,7 +26,7 @@ Existing installs need the steps in [INSTALL.md, "Upgrading from 0.0.x"](INSTALL
 ### Added
 
 - Hooks: an action guard that asks before payments, outgoing messages and production deploys
-  (`ACIT_GUARD=off` disables it, e.g. in CI), and a Stop hook that continues a run while an active outcome
+  (`ACIT_GUARD=off` disables it, e.g. in CI; on Codex, which cannot ask, it denies with a reason), and a Stop hook that continues a run while an active outcome
   has tasks in progress (at most 3 times for the same tasks).
 - Packaging for Codex CLI and Antigravity CLI (`dist/`, `.codex-plugin/`), and a multi-host `install.sh`.
 - `code-search` subagent; optional codegraph and semble behind it.
