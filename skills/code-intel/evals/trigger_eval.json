@@ -1,0 +1,82 @@
+[
+  {
+    "query": "find the definition of handleAuth in the codebase",
+    "should_trigger": true
+  },
+  {
+    "query": "what does the UserService class do? I need a quick overview",
+    "should_trigger": true
+  },
+  {
+    "query": "where is the rate limiting logic? I can't find it anywhere",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to rename processOrder — what files would break?",
+    "should_trigger": true
+  },
+  {
+    "query": "show me the call graph for the payment processing flow",
+    "should_trigger": true
+  },
+  {
+    "query": "replace all console.log calls with logger.debug across the TS files",
+    "should_trigger": true
+  },
+  {
+    "query": "I just cloned this repo, give me a high-level architecture overview",
+    "should_trigger": true
+  },
+  {
+    "query": "trace all the callers of sendNotification to understand impact",
+    "should_trigger": true
+  },
+  {
+    "query": "what's the control flow inside the retry handler?",
+    "should_trigger": true
+  },
+  {
+    "query": "find dead code in the utils directory",
+    "should_trigger": true
+  },
+  {
+    "query": "write a commit message for my staged changes",
+    "should_trigger": false
+  },
+  {
+    "query": "rebase my branch onto main and resolve conflicts",
+    "should_trigger": false
+  },
+  {
+    "query": "update the README with installation instructions",
+    "should_trigger": false
+  },
+  {
+    "query": "create a new Next.js page component for the dashboard",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the typo in the error message on line 42",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a GitHub Actions workflow for CI",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what a closure is in JavaScript",
+    "should_trigger": false
+  },
+  {
+    "query": "add a new field to the database migration",
+    "should_trigger": false
+  },
+  {
+    "query": "deploy this to staging",
+    "should_trigger": false
+  },
+  {
+    "query": "write unit tests for the validateEmail function",
+    "should_trigger": false
+  }
+]

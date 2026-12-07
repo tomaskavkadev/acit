@@ -13,6 +13,7 @@ Run `which <tool>` or `command -v <tool>` for each tool. For npx-based tools, ve
 | `git` | `git --version` | Version control | `brew install git` or system package manager |
 | `node` | `node --version` | JavaScript runtime (v18+) | `brew install node` or `nvm install --lts` |
 | `npx` | `npx --version` | Run npm packages without installing | Comes with Node.js |
+| `rg` | `rg --version` | ripgrep, the search engine behind code-intel's Grep-first routing; Claude Code bundles it, Codex does not | `brew install ripgrep`, `apt install ripgrep`, `winget install BurntSushi.ripgrep.MSVC` |
 | `agent-browser` | `agent-browser --version` | Browser automation for QA, screenshots, experience review | `npm install -g agent-browser` |
 
 ## Package Manager (detect from project)
@@ -57,6 +58,7 @@ Core Tools:
   git        v2.43.0
   node       v20.11.0
   npx        v10.2.4
+  rg         14.1.1
   agent-browser  NOT FOUND
 
 Package Manager:
@@ -78,6 +80,7 @@ Proceed? (Install missing tools first, or continue without them)
 ## Rules
 
 - **Core tools missing = block.** Do not proceed without git, node, npx, and a package manager.
+- **rg missing = warn.** Code search still works through slower fallbacks, but they ignore `.gitignore`/`.ignore` and cost more tokens; recommend installing it, especially before running under Codex.
 - **agent-browser missing = warn.** The workflow can start, but Stage 3 QA (experience review, screenshots) will fail. Recommend installing before Stage 3.
 - **Stage-specific tools missing = warn when entering that stage.** Don't block Stage 0/1/2 for a missing Docker that's only needed in Stage 3.
 - **Never silently skip a tool check.** If a tool is missing and the AC proceeds anyway, record it in the decisions log: "Proceeded without agent-browser — experience review will be manual."

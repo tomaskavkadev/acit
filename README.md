@@ -18,19 +18,15 @@ ACIT is the execution layer for [Autonomous Contributors](https://autonomouscont
 
 ## Quick Start
 
-**Claude Code:**
 ```bash
-/plugin marketplace add tomaskavkadev/cc-marketplace
-/plugin install acit@tomaskavkadev
+git clone git@github.com:tomaskavkadev/acit.git
+bash acit/install.sh            # Claude Code, Codex CLI and Antigravity CLI, whichever are installed
 ```
 
-**Codex, OpenCode, Kilo Code:**
-```bash
-git clone https://github.com/tomaskavkadev/acit
-bash acit/install.sh /path/to/your-project
-```
-
-This copies `.agents/agents/`, `.agents/skills/`, and `.mcp.json` into your project. Restart your tool to pick up the new agents and skills.
+Or per host: Claude Code `claude plugin marketplace add git@github.com:tomaskavkadev/cc-marketplace-private.git`
+then `claude plugin install acit@tomaskavkadev-private`; Codex `codex plugin add acit@tomaskavkadev-private`
+plus the subagent copy step; Antigravity `agy plugin install ./acit/dist/antigravity`.
+Full instructions, host differences and the model-tier mapping: [INSTALL.md](INSTALL.md).
 
 ```
 > /acit:run
@@ -90,7 +86,7 @@ Every skill follows the same interaction model.
 
 68 skills across 23 domains.
 
-Each skill follows a consistent structure: trigger-based descriptions, "When NOT to Use" routing, Rationalization Resistance (Iron Laws + Excuse|Reality tables + Red Flags), Integration maps, and behavioral evals. See [skills/shared-references/skill-template.md](skills/shared-references/skill-template.md) for the canonical template.
+Each skill follows a consistent structure: trigger-based descriptions, "When NOT to Use" routing, Core rules (with reasons + Excuse|Reality tables + Red Flags), Integration maps, and behavioral evals. See [skills/shared-references/skill-template.md](skills/shared-references/skill-template.md) for the canonical template.
 
 <details>
 <summary><strong>Autonomous Contributor (ac)</strong> — 8 skills</summary>
@@ -466,18 +462,27 @@ Each agent is a specialized subprocess with its own tools, instructions, and dom
 
 ## MCP Servers
 
-The plugin is designed to work with these MCP server configurations (defined in `.mcp.json`):
+Defined in `.mcp.json` (pinned versions; generated equivalents for Codex and Antigravity live in `dist/`):
 
-- **[serena](https://github.com/oraios/serena)** — Semantic code retrieval and editing with LSP-powered symbol navigation
-- **[context7](https://github.com/upstash/context7)** — Up-to-date code documentation and examples from current sources
-- **[mcp-sequentialthinking-tools](https://github.com/spences10/mcp-sequentialthinking-tools)** — Structured, step-by-step problem-solving and reasoning
+- **[serena](https://github.com/oraios/serena)** (v2.1.0) — LSP symbol lookups and symbol-level edits
+- **[context7](https://github.com/upstash/context7)** — current library documentation
+
+Optional, off by default and used only by the `code-search` subagent: **[codegraph](https://github.com/colbymchenry/codegraph)**
+(graph: change impact, exhaustive usages) and **[semble](https://github.com/MinishLab/semble)** (meaning: queries
+without identifiers). Enabling them: [skills/code-intel/references/optional-tools.md](skills/code-intel/references/optional-tools.md).
+Code search itself is Grep-first with frugal search rules; see [skills/code-intel/SKILL.md](skills/code-intel/SKILL.md).
+
+Business systems (Stripe, HubSpot, Linear, …) are not bundled; connect the ones a company actually uses.
 
 ## Hooks
 
-The plugin includes two hooks that fire on every prompt submission:
+- **codeintel-sync** (SessionStart, after git checkout/pull/merge/rebase) — `codegraph sync` for repos that already have a `.codegraph/` index (when the optional codegraph CLI is installed). Never installs tools or creates an index.
+- **brain-sync-reminder** (UserPromptSubmit) — with active outcomes in `.acit/outcomes/`, reminds the model to keep tasks, state and metadata current, and when to stop for the AC.
+- **[metronome](https://github.com/shinpr/metronome)-check** (UserPromptSubmit) — flags workflow shortcuts: skipped gates, missing task decomposition, stale brain files, unlogged decisions. See [metronome-rules.md](hooks/metronome-rules.md).
+- **guard-side-effects** (PreToolUse) — asks before deploys, publishing, payments and sending email/messages. `ACIT_GUARD=off` disables it (e.g. in CI that is meant to deploy).
+- **continue-open-tasks** (Stop) — in unattended runs, re-prompts up to 3 times while an active outcome has `in-progress` tasks. `ACIT_AUTO_CONTINUE=off` disables it.
 
-- **brain-sync-reminder** — When active outcomes are detected in `.acit/outcomes/`, reminds Claude to keep task status, orchestrator state, and metadata files up to date.
-- **[metronome](https://github.com/shinpr/metronome)-check** — Detects workflow shortcuts: skipped AC gates, missing task decomposition, stale brain files, unlogged decisions, and missing T-shirt size classifications. Outputs warnings that Claude must address before continuing. See [metronome-rules.md](hooks/metronome-rules.md) for details.
+Codex loads the same hooks but marks them untrusted until you approve them in `/hooks`; Antigravity gets all but the UserPromptSubmit pair.
 
 ## Skill Architecture
 
@@ -485,7 +490,7 @@ Every SKILL.md follows a consistent structure designed for context engineering �
 
 - **Trigger-based descriptions** — frontmatter says WHEN to use the skill, not WHAT it does internally
 - **When NOT to Use** — negative triggers that route to the correct alternative skill
-- **Rationalization Resistance** — Iron Laws, Excuse|Reality tables, and Red Flags that prevent the model from shortcutting
+- **Core rules with reasons** — each rule says why it exists; short Excuse|Reality tables for the most common shortcuts; hard invariants are enforced by hooks rather than capital letters
 - **Integration maps** — Called By / Calls / Consumes / Produces for each skill
 - **Behavioral evals** — tests that verify guardrail behavior, not just happy-path functionality
 - **Token budget** — skills stay under 200 lines (standard) or 300 lines (orchestrators); heavy content is extracted to lazy-loaded references

@@ -25,6 +25,15 @@ if ((${#targets[@]} == 0)); then
 fi
 ((${#targets[@]} > 0)) || { echo "No supported CLI found (claude, codex, agy)." >&2; exit 1; }
 
+# Preflight: code-intel routes every search through ripgrep first. Claude Code bundles it; Codex does not.
+if ! command -v rg >/dev/null 2>&1; then
+  echo "warning: ripgrep (rg) not found. Install it (brew install ripgrep / apt install ripgrep) for fast," >&2
+  echo "         .gitignore-aware code search, especially under Codex." >&2
+fi
+for tool in jq npx uvx; do
+  command -v "${tool}" >/dev/null 2>&1 || echo "warning: ${tool} not found; hooks (jq) or MCP servers (npx: Context7, uvx: Serena) need it." >&2
+done
+
 # A local marketplace that points at this checkout; both Claude Code and Codex read it.
 write_marketplace() {
   mkdir -p "${MP_DIR}/.claude-plugin" "${MP_DIR}/plugins"

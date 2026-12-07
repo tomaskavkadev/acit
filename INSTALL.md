@@ -1,0 +1,112 @@
+# Installing ACIT
+
+One source, three hosts. The Claude Code layout in this repo is the source of truth;
+`scripts/build-hosts.py` (in the plugins repo) generates the Codex and Antigravity packaging
+into `.codex-plugin/`, `dist/codex/` and `dist/antigravity/`.
+
+| | Claude Code CLI | Codex CLI | Antigravity CLI (`agy`) |
+|---|---|---|---|
+| Manifest | `.claude-plugin/plugin.json` | `.codex-plugin/plugin.json` | `dist/antigravity/.antigravity-plugin/plugin.json` |
+| Skills | `skills/` (invoke `/<plugin>:<skill>`) | `skills/` (invoke `$<skill>` or `/skills`) | copied into `dist/antigravity/skills/` (invoke `/<skill>`) |
+| Subagents | `agents/*.md` | `dist/codex/agents/*.toml`, copied to `~/.codex/agents/` | `dist/antigravity/agents/*.md` (native format) |
+| MCP | `.mcp.json` | `dist/codex/mcp.json` (Serena `codex` context) | `dist/antigravity/mcp_config.json` (Serena `ide` context) |
+| Hooks | `hooks/hooks.json` | `hooks/hooks.json` (untrusted until approved in `/hooks`) | `dist/antigravity/hooks.json` (no UserPromptSubmit) |
+| Side-effect skills | `disable-model-invocation: true` | `skills/<s>/agents/openai.yaml` (`allow_implicit_invocation: false`) | `disable-model-invocation: true` |
+
+Model tiers: agents use the Claude aliases as tier names and are translated per host.
+
+| Tier | Claude Code | Codex | Antigravity |
+|---|---|---|---|
+| fast | `haiku` (Haiku 5.5) | `gpt-6.2-sol`, effort low | `flash` |
+| balanced | `sonnet` (Sonnet 5.5) | `gpt-6.2-sol`, effort medium | `inherit` (session model, typically Gemini 4 Neon) |
+| frontier | `opus` (Opus 5.5) | `gpt-6.2-astra`, effort high | `pro` |
+
+## Prerequisites
+
+- `git`, `jq` (hooks), `rg` (ripgrep; Claude Code bundles it, Codex does not), Node.js 20+ with `npx` (Context7), `uv`/`uvx` (Serena).
+- Optional: codegraph and semble for the `code-search` subagent, enabled per user; see
+  `skills/code-intel/references/optional-tools.md`. Nothing is indexed automatically.
+
+## Quick install from a checkout
+
+```bash
+git clone <this repo> && cd <repo>
+bash install.sh                 # every CLI found on PATH
+bash install.sh claude codex    # or pick hosts: claude | codex | antigravity
+```
+
+`install.sh` registers the checkout as a local marketplace (`~/.acit/marketplace`, name `acit-local`)
+for Claude Code and Codex, copies the Codex subagents into `~/.codex/agents/`, and installs
+`dist/antigravity` with `agy`. Re-run it after `git pull` to update.
+
+## Claude Code CLI
+
+From the shared marketplace (private repo, needs GitHub access):
+
+```bash
+claude plugin marketplace add git@github.com:tomaskavkadev/cc-marketplace-private.git
+claude plugin install acit@tomaskavkadev-private     # or acit / acit-dev
+claude plugin marketplace update tomaskavkadev-private        # later: pull a new version
+claude plugin update acit@tomaskavkadev-private
+```
+
+For one session without installing: `claude --plugin-dir /path/to/acit`.
+Check: `claude plugin validate /path/to/acit` and `claude plugin details acit`.
+
+## Codex CLI
+
+```bash
+codex plugin marketplace add tomaskavkadev/cc-marketplace-private   # Codex reads .claude-plugin/marketplace.json
+codex plugin add acit@tomaskavkadev-private
+mkdir -p ~/.codex/agents && cp dist/codex/agents/*.toml ~/.codex/agents/   # from a checkout of the plugin
+codex plugin marketplace upgrade tomaskavkadev-private              # later: update, then `codex plugin add` again
+```
+
+- Codex plugins cannot ship subagents, hence the copy step (`install.sh codex` does it for you).
+- Hooks load untrusted. Open an interactive `codex` session and approve them once in `/hooks`.
+- Check what the model sees: `codex debug prompt-input "hi" | grep acit-` and `codex mcp list`.
+- The git source in the marketplace uses the SSH alias `github.com-tomaskavka-dev`; on a machine without
+  that alias in `~/.ssh/config`, change the URL to `git@github.com:tomaskavkadev/<repo>.git`.
+
+## Antigravity CLI (`agy`)
+
+```bash
+agy plugin install /path/to/acit/dist/antigravity
+# public repos can be installed straight from GitHub:
+agy plugin install https://github.com/tomaskavkadev/acit/tree/main/dist/antigravity
+agy plugin list
+agy plugin validate /path/to/acit/dist/antigravity --strict
+```
+
+- There is no update command: reinstall after a version bump (`agy plugin uninstall acit` first).
+- Custom marketplaces cannot be added to `agy`; install from a directory or a GitHub URL.
+- Do not install the Claude layout (repo root) directly: `agy` converts it, but the Claude agents and
+  `.mcp.json` do not load there. Use `dist/antigravity`.
+
+## Code intelligence
+
+Grep and Read are the default; Serena handles symbol edits; graph (codegraph) and semantic search (semble)
+are optional and are called only from the `code-search` subagent, when the rules in
+`skills/code-intel/SKILL.md` say so (change impact, exhaustive usage lists, no hit after a few Grep rounds,
+queries without identifiers, a smaller model on a large repo).
+
+| Layer | Tool | Shipped |
+|---|---|---|
+| Base | Grep / ripgrep, Read | built into each CLI (`rg` must be installed for Codex) |
+| Symbol edits | Serena v2.1.0 | `.mcp.json` |
+| Graph | codegraph 1.6.7, `--no-telemetry` | optional, see `optional-tools.md` |
+| Meaning | semble 0.9.0 | optional, see `optional-tools.md` |
+| Library docs | Context7 | `.mcp.json` |
+
+## For maintainers
+
+```bash
+# in the plugins repo
+bash scripts/sync-plugin-variants.sh            # acit, acit-dev from acit
+for p in acit acit acit-dev; do python3 scripts/build-hosts.py "$p"; done
+for p in acit acit acit-dev; do
+  claude plugin validate "$p" && agy plugin validate "$p/dist/antigravity" --strict
+done
+python3 scripts/build-hosts.py acit --check   # CI: fails if generated files are stale
+claude plugin eval acit --runs 3 --trust-plugin   # outcome evals, with/without plugin
+```
