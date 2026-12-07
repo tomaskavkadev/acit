@@ -3,8 +3,10 @@
 # or ship to production. Skills stay model-invocable; the approval moves to the
 # one action that matters (Tab "Politika vyvolání": approve the action, not the skill).
 #
-# Returns permissionDecision "ask" so the user sees the exact command. Set
-# ACIT_GUARD=off to disable, e.g. in a CI job that is meant to deploy.
+# Claude Code and Antigravity get "ask", so the user sees the exact command.
+# Codex does not support "ask" from PreToolUse (it marks the hook as failed and
+# runs the command), so there the guard denies with a reason instead.
+# Set ACIT_GUARD=off to disable, e.g. in a CI job that is meant to deploy.
 set -u
 
 command -v jq >/dev/null 2>&1 || exit 0
@@ -13,7 +15,11 @@ INPUT=$(cat)
 # Claude Code / Codex send tool_name + tool_input; Antigravity sends toolCall.{name,args}.
 TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // .toolCall.name // empty')
 HOST=claude
-printf '%s' "$INPUT" | jq -e 'has("toolCall") or has("hookEventName")' >/dev/null 2>&1 && HOST=antigravity
+if printf '%s' "$INPUT" | jq -e 'has("toolCall") or has("hookEventName")' >/dev/null 2>&1; then
+  HOST=antigravity
+elif printf '%s' "$INPUT" | jq -e 'has("turn_id")' >/dev/null 2>&1 || { [ -n "${PLUGIN_ROOT:-}" ] && [ -z "${CLAUDE_PROJECT_DIR:-}" ]; }; then
+  HOST=codex   # Codex adds turn_id and sets PLUGIN_ROOT for plugin hooks
+fi
 REASON=""
 
 case "$TOOL" in
@@ -57,7 +63,10 @@ if [ -z "$REASON" ]; then
   exit 0
 fi
 MSG="ACIT guard: $REASON Approve only if this is intended."
-if [ "$HOST" = antigravity ]; then
+if [ "$HOST" = codex ]; then
+  MSG="ACIT guard: $REASON Codex cannot ask for approval, so this is blocked. If it is intended, run it yourself or set ACIT_GUARD=off for this session."
+  jq -n --arg r "$MSG" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $r}}'
+elif [ "$HOST" = antigravity ]; then
   jq -n --arg r "$MSG" '{decision: "ask", reason: $r}'
 else
   jq -n --arg r "$MSG" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "ask", permissionDecisionReason: $r}}'
