@@ -105,6 +105,24 @@ agy plugin validate /path/to/acit/dist/antigravity --strict
 - Do not install the Claude layout (repo root) directly: `agy` converts it, but the Claude agents and
   `.mcp.json` do not load there. Use `dist/antigravity`.
 
+## Hooks by host
+
+| Hook | Claude Code | Codex CLI | Antigravity CLI |
+|---|---|---|---|
+| Action guard (`guard-side-effects`, PreToolUse) | Runs for shell commands and MCP tools. Asks you before the action; in an unattended run it denies it (see below). | **Does not protect.** Codex does not support `ask` from PreToolUse yet: it marks the hook run as failed and runs the command. | Runs for shell commands (`run_command`) and asks you. **MCP tool calls are not guarded.** |
+| Stop hook (`continue-open-tasks`) | Runs | Runs after you trust it (`block` becomes a continuation prompt) | Runs (`continue`) |
+| codegraph sync (SessionStart, PostToolUse) | Runs | Runs after you trust it | Runs |
+| brain-sync reminder and metronome check (UserPromptSubmit) | Runs | Runs after you trust them | **Do not run**: Antigravity has no UserPromptSubmit event |
+| Trust needed | None | Review and trust every hook once in `/hooks` in an interactive session, and again after it changes. `codex exec` skips untrusted hooks unless run with `--dangerously-bypass-hook-trust`. | None. Per the Antigravity docs, a hook that fails lets the action through. |
+
+The Claude Code column was checked in a clean install on 2026-12-07 (Claude Code 2.1.337); the Codex and
+Antigravity columns follow their hook documentation and were not run with a model.
+
+**Unattended runs.** In `claude -p` or CI nobody can answer the guard's question, so Claude Code denies the
+call at once: the command does not run, the run does not wait, and the model gets the guard's reason (the call
+is listed under `permission_denials` in the result). This holds even when the command is in `--allowedTools`.
+To let an unattended run deploy, set `ACIT_GUARD=off` for that run only.
+
 ## Code intelligence
 
 Grep and Read are the default; Serena handles symbol edits; graph (codegraph) and semantic search (semble)

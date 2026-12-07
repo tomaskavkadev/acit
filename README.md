@@ -482,7 +482,18 @@ Business systems (Stripe, HubSpot, Linear, …) are not bundled; connect the one
 - **guard-side-effects** (PreToolUse) — asks before deploys, publishing, payments and sending email/messages. `ACIT_GUARD=off` disables it (e.g. in CI that is meant to deploy).
 - **continue-open-tasks** (Stop) — in unattended runs, re-prompts up to 3 times while an active outcome has `in-progress` tasks. `ACIT_AUTO_CONTINUE=off` disables it.
 
-Codex loads the same hooks but marks them untrusted until you approve them in `/hooks`; Antigravity gets all but the UserPromptSubmit pair.
+Which hooks run where:
+
+| Hook | Claude Code | Codex CLI | Antigravity CLI |
+|---|---|---|---|
+| Action guard (`guard-side-effects`, PreToolUse) | Runs for shell commands and MCP tools. Asks you before the action; in an unattended run it denies it (see below). | **Does not protect.** Codex does not support `ask` from PreToolUse yet: it marks the hook run as failed and runs the command. | Runs for shell commands (`run_command`) and asks you. **MCP tool calls are not guarded.** |
+| Stop hook (`continue-open-tasks`) | Runs | Runs after you trust it (`block` becomes a continuation prompt) | Runs (`continue`) |
+| codegraph sync (SessionStart, PostToolUse) | Runs | Runs after you trust it | Runs |
+| brain-sync reminder and metronome check (UserPromptSubmit) | Runs | Runs after you trust them | **Do not run**: Antigravity has no UserPromptSubmit event |
+| Trust needed | None | Review and trust every hook once in `/hooks` in an interactive session, and again after it changes. `codex exec` skips untrusted hooks unless run with `--dangerously-bypass-hook-trust`. | None. Per the Antigravity docs, a hook that fails lets the action through. |
+
+In unattended Claude Code runs (`claude -p`, CI) the guard's question cannot be answered, so the action is
+denied at once. Details and the trust steps per host: [INSTALL.md](INSTALL.md#hooks-by-host).
 
 ## Skill Architecture
 
