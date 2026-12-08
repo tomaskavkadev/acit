@@ -7,7 +7,7 @@ into `.codex-plugin/`, `dist/codex/` and `dist/antigravity/`.
 | | Claude Code CLI | Codex CLI | Antigravity CLI (`agy`) |
 |---|---|---|---|
 | Manifest | `.claude-plugin/plugin.json` | `.codex-plugin/plugin.json` | `dist/antigravity/.antigravity-plugin/plugin.json` |
-| Skills | `skills/` (invoke `/<plugin>:<skill>`) | `skills/` (invoke `$<skill>` or `/skills`) | copied into `dist/antigravity/skills/` (invoke `/<skill>`) |
+| Skills | `skills/` (invoke `/<plugin>:<skill>`) | `skills/` (invoke `$acit:<skill>` or `/skills`) | copied into `dist/antigravity/skills/` (invoke `/<skill>`) |
 | Subagents | `agents/*.md` | `dist/codex/agents/*.toml`, copied to `~/.codex/agents/` | `dist/antigravity/agents/*.md` (native format) |
 | MCP | `.mcp.json` | `dist/codex/mcp.json` (Serena `codex` context) | `dist/antigravity/mcp_config.json` (Serena `ide` context) |
 | Hooks | `hooks/hooks.json` | `hooks/hooks.json` (untrusted until approved in `/hooks`) | `dist/antigravity/hooks.json` (no UserPromptSubmit) |
