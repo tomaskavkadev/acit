@@ -4,4 +4,5 @@
 .env.*
 .DS_Store
 *.log
-node_modules/evals/results/
+node_modules/
+evals/results/
