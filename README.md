@@ -5,14 +5,14 @@
 <p align="center">
   <img src="https://img.shields.io/badge/skills-72-blue" alt="72 Skills" />
   <img src="https://img.shields.io/badge/domains-23-green" alt="23 Domains" />
-  <img src="https://img.shields.io/badge/agents-52-purple" alt="52 Agents" />
+  <img src="https://img.shields.io/badge/agents-53-purple" alt="53 Agents" />
   <img src="https://img.shields.io/badge/pipeline_stages-6-orange" alt="6 Pipeline Stages" />
   <img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT License" />
 </p>
 
 # 72 skills. 23 domains. One person.
 
-ACIT is the execution layer for [Autonomous Contributors](https://autonomouscontributor.com). A [Claude Code](https://github.com/anthropics/claude-code) plugin that turns the AC philosophy into practice — orchestrating skills and agents from idea to production.
+ACIT is the execution layer for [Autonomous Contributors](https://autonomouscontributor.com). A plugin for [Claude Code](https://github.com/anthropics/claude-code), Codex CLI and Antigravity CLI that turns the AC philosophy into practice — orchestrating skills and agents from idea to production.
 
 ---
 
@@ -23,9 +23,14 @@ git clone https://github.com/tomaskavkadev/acit.git
 bash acit/install.sh            # Claude Code, Codex CLI and Antigravity CLI, whichever are installed
 ```
 
-Or per host: Claude Code `claude plugin marketplace add tomaskavkadev/cc-marketplace`
-then `claude plugin install acit@tomaskavkadev`; Codex `codex plugin add acit@tomaskavkadev`
-plus the subagent copy step; Antigravity `agy plugin install ./acit/dist/antigravity`.
+Or per host, without a checkout:
+
+```bash
+claude plugin marketplace add tomaskavkadev/cc-marketplace && claude plugin install acit@tomaskavkadev
+codex plugin marketplace add tomaskavkadev/cc-marketplace && codex plugin add acit@tomaskavkadev   # + copy the subagents, trust the hooks
+agy plugin install https://github.com/tomaskavkadev/acit/tree/main/dist/antigravity
+```
+
 Full instructions, host differences and the model-tier mapping: [INSTALL.md](INSTALL.md).
 
 ```
@@ -123,7 +128,7 @@ Architecture, codebase analysis, implementation, debugging, code review, test ge
 | `/acit:de-verify` | Completion verification gate — checks every task against deliverables on disk with browser verification |
 | `/acit:de-debug` | Scientific debugging with hypothesis-driven root cause analysis |
 | `/acit:de-diagnose` | Three-agent diagnosis for complex bugs |
-| `/acit:code-intel` | Code navigation tool hierarchy for efficient symbol lookup |
+| `/acit:code-intel` | Grep-first code navigation with frugal search rules; Serena for symbol edits |
 
 </details>
 
@@ -134,9 +139,9 @@ Market validation, KPI definition, and pivot analysis.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:bp:validate` | Validate ideas through market research and competitor analysis |
-| `/acit:bp:metrics` | Define KPIs with targets and tracking frameworks |
-| `/acit:bp:pivot` | Analyze metrics to identify pivot opportunities |
+| `/acit:bp-validate` | Validate ideas through market research and competitor analysis |
+| `/acit:bp-metrics` | Define KPIs with targets and tracking frameworks |
+| `/acit:bp-pivot` | Analyze metrics to identify pivot opportunities |
 
 </details>
 
@@ -147,10 +152,10 @@ Problem framing, discovery, feature specification, scoping, and sprint managemen
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:pm:discovery` | Product framing before solutioning with initiative briefs |
-| `/acit:pm:spec` | Feature specification with scope, requirements, and acceptance criteria |
-| `/acit:pm:scope` | Project scoping with WBS, three-point estimation, and change request evaluation |
-| `/acit:pm:manage` | Sprint planning, RAID management, status reporting, and milestone tracking |
+| `/acit:pm-discovery` | Product framing before solutioning with initiative briefs |
+| `/acit:pm-spec` | Feature specification with scope, requirements, and acceptance criteria |
+| `/acit:pm-scope` | Project scoping with WBS, three-point estimation, and change request evaluation |
+| `/acit:pm-manage` | Sprint planning, RAID management, status reporting, and milestone tracking |
 
 </details>
 
@@ -161,10 +166,10 @@ Go-to-market strategy, content creation, email campaigns, and distribution.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:mk:strategy` | Complete GTM strategy with channel analysis and growth loops |
-| `/acit:mk:content` | Generate marketing content across formats |
-| `/acit:mk:email` | Design email campaign sequences for any funnel stage |
-| `/acit:mk:distribute` | Cross-channel content distribution with platform-native formatting |
+| `/acit:mk-strategy` | Complete GTM strategy with channel analysis and growth loops |
+| `/acit:mk-content` | Generate marketing content across formats |
+| `/acit:mk-email` | Design email campaign sequences for any funnel stage |
+| `/acit:mk-distribute` | Cross-channel content distribution with platform-native formatting |
 
 </details>
 
@@ -175,10 +180,10 @@ Infrastructure setup, deployment workflows, production monitoring, and incident 
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:ops:setup` | Generate CI/CD pipelines, Dockerfiles, IaC, and monitoring |
-| `/acit:ops:deploy` | Guided deployment with pre-checks and health verification |
-| `/acit:ops:monitor` | Check production health endpoints and service status |
-| `/acit:ops:incident` | Incident triage, response coordination, and blameless postmortems |
+| `/acit:ops-setup` | Generate CI/CD pipelines, Dockerfiles, IaC, and monitoring |
+| `/acit:ops-deploy` | Guided deployment with pre-checks and health verification |
+| `/acit:ops-monitor` | Check production health endpoints and service status |
+| `/acit:ops-incident` | Incident triage, response coordination, and blameless postmortems |
 
 </details>
 
@@ -189,8 +194,8 @@ Systematic test strategy, execution, validation, and accessibility audits.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:qa:test` | Full QA validation — functional, integration, performance, a11y, security |
-| `/acit:a11y:audit` | Deep WCAG accessibility audit with manual keyboard and screen reader testing |
+| `/acit:qa-test` | Full QA validation — functional, integration, performance, a11y, security |
+| `/acit:a11y-audit` | Deep WCAG accessibility audit with manual keyboard and screen reader testing |
 
 </details>
 
@@ -201,8 +206,8 @@ Technical SEO audits, keyword strategy, and AI search optimization.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:seo:strategy` | Comprehensive SEO strategy with keyword research and GEO |
-| `/acit:seo:audit` | Technical SEO audit with 50+ point checklist |
+| `/acit:seo-strategy` | Comprehensive SEO strategy with keyword research and GEO |
+| `/acit:seo-audit` | Technical SEO audit with 50+ point checklist |
 
 </details>
 
@@ -213,8 +218,8 @@ Product analytics, post-launch learning loops, and event instrumentation.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:bi:analyze` | Product analytics with funnel, cohort, and segment analysis |
-| `/acit:bi:instrumentation` | Define event taxonomy and tracking requirements |
+| `/acit:bi-analyze` | Product analytics with funnel, cohort, and segment analysis |
+| `/acit:bi-instrumentation` | Define event taxonomy and tracking requirements |
 
 </details>
 
@@ -225,9 +230,9 @@ Financial modeling, burn rate tracking, runway analysis, and invoicing.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:fn:model` | Build financial models from assumptions through fundraising assessment |
-| `/acit:fn:track` | Track actuals vs. projections with burn rate and runway |
-| `/acit:fn:billing` | Invoicing, pricing model design, cash flow forecasting, and collections |
+| `/acit:fn-model` | Build financial models from assumptions through fundraising assessment |
+| `/acit:fn-track` | Track actuals vs. projections with burn rate and runway |
+| `/acit:fn-billing` | Invoicing, pricing model design, cash flow forecasting, and collections |
 
 </details>
 
@@ -238,8 +243,8 @@ Data analysis workflows and experiment design.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:an:analyze` | Structured data analysis with SQL, cohorts, and retention patterns |
-| `/acit:an:experiment` | Design rigorous experiments with control groups and sample sizing |
+| `/acit:an-analyze` | Structured data analysis with SQL, cohorts, and retention patterns |
+| `/acit:an-experiment` | Design rigorous experiments with control groups and sample sizing |
 
 </details>
 
@@ -250,8 +255,8 @@ Design token management, system creation, and DESIGN.md generation.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:ds:system` | Create and maintain design tokens in CSS, SCSS, Tailwind, or JSON |
-| `/acit:ds:design-md` | Create machine-readable DESIGN.md from URLs, screenshots, CSS, or Figma exports |
+| `/acit:ds-system` | Create and maintain design tokens in CSS, SCSS, Tailwind, or JSON |
+| `/acit:ds-design-md` | Create machine-readable DESIGN.md from URLs, screenshots, CSS, or Figma exports |
 
 </details>
 
@@ -262,8 +267,8 @@ UX design bridging spec to implementation, and visual/high-fi design.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:ux:design` | Information architecture, flows, wireframes, and heuristic review |
-| `/acit:ui:design` | Visual design, high-fidelity mockups, responsive layouts, and component states |
+| `/acit:ux-design` | Information architecture, flows, wireframes, and heuristic review |
+| `/acit:ui-design` | Visual design, high-fidelity mockups, responsive layouts, and component states |
 
 </details>
 
@@ -274,7 +279,7 @@ Research design, interviews, surveys, and synthesis.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:ur:research` | Design interview scripts, surveys, usability tests, and personas |
+| `/acit:ur-research` | Design interview scripts, surveys, usability tests, and personas |
 
 </details>
 
@@ -285,8 +290,8 @@ Customer feedback analysis and onboarding design.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:cs:feedback` | Analyze feedback from surveys, tickets, reviews, and NPS |
-| `/acit:cs:onboard` | Design onboarding flows with activation events and measurement |
+| `/acit:cs-feedback` | Analyze feedback from surveys, tickets, reviews, and NPS |
+| `/acit:cs-onboard` | Design onboarding flows with activation events and measurement |
 
 </details>
 
@@ -297,8 +302,8 @@ Sales funnel design and outreach campaigns.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:sl:funnel` | Design sales funnels from awareness to retention |
-| `/acit:sl:outreach` | Cold outreach campaigns with multi-channel sequencing |
+| `/acit:sl-funnel` | Design sales funnels from awareness to retention |
+| `/acit:sl-outreach` | Cold outreach campaigns with multi-channel sequencing |
 
 </details>
 
@@ -309,8 +314,8 @@ Brand strategy and social media content.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:pb:strategy` | Personal brand positioning and thought leadership roadmap |
-| `/acit:pb:post` | Platform-optimized social media posts with hooks and CTAs |
+| `/acit:pb-strategy` | Personal brand positioning and thought leadership roadmap |
+| `/acit:pb-post` | Platform-optimized social media posts with hooks and CTAs |
 
 </details>
 
@@ -321,9 +326,9 @@ Process mapping, automation, and documentation.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:pr:document` | Create SOPs, runbooks, knowledge base articles, and tutorials |
-| `/acit:pr:automate` | Identify and implement automation for repetitive workflows |
-| `/acit:pr:map` | Map processes into structured visuals with bottleneck identification |
+| `/acit:pr-document` | Create SOPs, runbooks, knowledge base articles, and tutorials |
+| `/acit:pr-automate` | Identify and implement automation for repetitive workflows |
+| `/acit:pr-map` | Map processes into structured visuals with bottleneck identification |
 
 </details>
 
@@ -334,9 +339,9 @@ Regulatory compliance checks, privacy impact assessments, and contract managemen
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:lc:check` | Identify applicable regulations and check codebase compliance |
-| `/acit:lc:privacy` | Privacy Impact Assessment mapping data flows and risks |
-| `/acit:lc:contract` | Contract drafting, SoW creation, NDA review, and IP/licensing analysis |
+| `/acit:lc-check` | Identify applicable regulations and check codebase compliance |
+| `/acit:lc-privacy` | Privacy Impact Assessment mapping data flows and risks |
+| `/acit:lc-contract` | Contract drafting, SoW creation, NDA review, and IP/licensing analysis |
 
 </details>
 
@@ -347,9 +352,9 @@ Content governance, UX copy, and CMS configuration.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:con:strategy` | Content governance, content audit, tone-of-voice, and editorial workflow |
-| `/acit:con:copy` | UX microcopy, CTAs, error messages, meta descriptions, and content briefs |
-| `/acit:cms:config` | CMS content modeling, editorial workflows, and content migration |
+| `/acit:con-strategy` | Content governance, content audit, tone-of-voice, and editorial workflow |
+| `/acit:con-copy` | UX microcopy, CTAs, error messages, meta descriptions, and content briefs |
+| `/acit:cms-config` | CMS content modeling, editorial workflows, and content migration |
 
 </details>
 
@@ -360,7 +365,7 @@ Security auditing and hardening.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:sec:audit` | OWASP review, dependency audit, WAF config review, and pen-test coordination |
+| `/acit:sec-audit` | OWASP review, dependency audit, WAF config review, and pen-test coordination |
 
 </details>
 
@@ -371,8 +376,8 @@ Hiring processes and employee onboarding.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:hr:hire` | Job descriptions, interview scorecards, sourcing strategy, and offer templates |
-| `/acit:hr:onboard` | Onboarding checklists, 30/60/90 plans, buddy assignment, and knowledge mapping |
+| `/acit:hr-hire` | Job descriptions, interview scorecards, sourcing strategy, and offer templates |
+| `/acit:hr-onboard` | Onboarding checklists, 30/60/90 plans, buddy assignment, and knowledge mapping |
 
 </details>
 
@@ -383,7 +388,7 @@ Client reporting and relationship health.
 
 | Skill | Description |
 |-------|-------------|
-| `/acit:acc:report` | Client SLA reporting, relationship health scoring, and QBR preparation |
+| `/acit:acc-report` | Client SLA reporting, relationship health scoring, and QBR preparation |
 
 </details>
 
@@ -435,6 +440,7 @@ Each agent is a specialized subprocess with its own tools, instructions, and dom
 | infrastructure-planner | de | Designs for actual scale needed today with clear scaling thresholds |
 | workflow-architect | de | Maps every system path — happy, error, edge, recovery — before implementation begins |
 | visual-parity-checker | de | Compares computed styles to catch visual regressions in CSS migrations and refactoring |
+| code-search | de | Finds where something is implemented when Grep has not; the only agent that uses the optional codegraph and semble |
 | market-researcher | bp | Sizes markets and identifies trends with quantified evidence |
 | competitor-analyst | bp | Maps competitive landscapes through positioning maps and moat analysis |
 | icp-researcher | bp | Builds evidence-based personas from real user voices with cited sources |
@@ -508,7 +514,7 @@ Every SKILL.md follows a consistent structure designed for context engineering �
 - **Core rules with reasons** — each rule says why it exists; short Excuse|Reality tables for the most common shortcuts; hard invariants are enforced by hooks rather than capital letters
 - **Integration maps** — Called By / Calls / Consumes / Produces for each skill
 - **Evals** — outcome-graded `claude plugin eval` cases in `evals/` (with/without-plugin ablation), plus per-skill behavioural evals
-- **Token budget** — skills stay under 200 lines (standard) or 300 lines (orchestrators); heavy content is extracted to lazy-loaded references
+- **Token budget** — every SKILL.md stays under 300 lines; heavy content is extracted to lazy-loaded references
 
 See [skills/shared-references/skill-template.md](skills/shared-references/skill-template.md) for the canonical template.
 
@@ -519,8 +525,8 @@ configs; everything goes to `$TMPDIR/acit-release-check`.
 
 ```bash
 bash scripts/release-check.sh                               # no model calls, a few minutes, free
-bash scripts/release-check.sh --with-model                  # + headless Claude Code runs, about $1.5
-bash scripts/release-check.sh --with-model --with-outcome   # + one full outcome, about $1 more
+bash scripts/release-check.sh --with-model                  # + headless Claude Code runs, about $0.5 (capped at $5)
+bash scripts/release-check.sh --with-model --with-outcome   # + one full outcome (capped at $6 more)
 ```
 
 Without a model it checks:
@@ -538,10 +544,11 @@ With `--with-model` (Sonnet by default, `ACIT_CHECK_MODEL` to change; each run h
 it runs Claude Code headless: the guard denies `vercel deploy --prod` at once (a stub `vercel` is first on
 PATH, so nothing real can deploy), `ACIT_GUARD=off` lets it through, the Stop hook finishes an open task,
 and `/acit:yq` works under the new name. Log in to the check's own Claude config once first; the login is
-kept between runs:
+kept between runs. The command works in bash, zsh and fish; if you set `ACIT_CHECK_DIR`, use
+`$ACIT_CHECK_DIR/claude-config` instead:
 
 ```bash
-env -u CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CONFIG_DIR="${TMPDIR:-/tmp}/acit-release-check/claude-config" claude auth login
+env -u CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CONFIG_DIR="$TMPDIR/acit-release-check/claude-config" claude auth login
 ```
 
 Two checks stay manual, because they need an interactive session on another host:

@@ -55,9 +55,11 @@ Model tiers: agents use the Claude aliases as tier names and are translated per 
 
 Both are retired; `acit` now contains everything acit-ultimate had (72 skills, 53 agents).
 
-- Uninstall the old plugin (`claude plugin uninstall acit-ultimate` or `acit-dev`, `codex plugin remove …`,
-  `agy plugin uninstall …`, and delete its `~/.codex/agents/acit-ultimate-*.toml` or `acit-dev-*.toml`),
-  then install `acit` as above.
+- Uninstall the old plugin (`claude plugin uninstall acit-ultimate@<marketplace>` or `acit-dev@…`,
+  `codex plugin remove acit-ultimate@<marketplace>`, `agy plugin uninstall …`, and delete its
+  `~/.codex/agents/acit-ultimate-*.toml` or `acit-dev-*.toml`), then install `acit` as above. Claude Code
+  installs with project scope are removed separately: run `claude plugin uninstall … --scope local` (or
+  `--scope project`) inside each such project; `claude plugin list` shows the scope of each install.
 - Commands change prefix: `/acit-ultimate:<skill>` and `/acit-dev:<skill>` become `/acit:<skill>`.
 - MCP tool names change: `mcp__plugin_acit-ultimate_*` and `mcp__plugin_acit-dev_*` become
   `mcp__plugin_acit_*`; update permission rules and custom agents that list them.
@@ -67,7 +69,7 @@ Both are retired; `acit` now contains everything acit-ultimate had (72 skills, 5
 ## Quick install from a checkout
 
 ```bash
-git clone <this repo> && cd <repo>
+git clone https://github.com/tomaskavkadev/acit.git && cd acit
 bash install.sh                 # every CLI found on PATH
 bash install.sh claude codex    # or pick hosts: claude | codex | antigravity
 ```
@@ -155,8 +157,9 @@ To let an unattended run deploy, set `ACIT_GUARD=off` for that run only.
 
 Grep and Read are the default; Serena handles symbol edits; graph (codegraph) and semantic search (semble)
 are optional and are called only from the `code-search` subagent, when the rules in
-`skills/code-intel/SKILL.md` say so (change impact, exhaustive usage lists, no hit after a few Grep rounds,
-queries without identifiers, a smaller model on a large repo).
+`skills/code-intel/SKILL.md` say so: codegraph when Grep has not found the target after a few rounds, semble
+when the request describes behaviour without any identifier from the code. Change impact and find-all lists
+stay with Grep, which listed them completely in our tests.
 
 | Layer | Tool | Shipped |
 |---|---|---|
@@ -168,7 +171,9 @@ queries without identifiers, a smaller model on a large repo).
 
 ## For maintainers
 
-This repo is the only source; there are no variants to sync.
+This repo is the only source; there are no variants to sync. In the marketplace entry, keep
+`"source": {"source": "url", "url": "https://github.com/tomaskavkadev/acit.git"}`: Codex reads the same
+`.claude-plugin/marketplace.json` but does not support the `"github"` source type.
 
 ```bash
 python3 scripts/build-hosts.py .            # regenerate .codex-plugin/, dist/ and openai.yaml after changes
