@@ -103,7 +103,9 @@ codex plugin marketplace upgrade tomaskavkadev   # later: update, then `codex pl
 - **Required: trust the hooks once.** Codex loads plugin hooks untrusted and does not run them, so the action
   guard and the Stop hook are off until you open an interactive `codex` session, run `/hooks`, and trust each
   ACIT hook. Repeat after an update that changes a hook. `codex exec` runs only trusted hooks.
-- Check what the model sees: `codex debug prompt-input "hi" | grep acit-` and `codex mcp list`.
+- Check what the model sees: `codex debug prompt-input "hi" | grep -oE 'acit:[a-z0-9-]+' | sort -u` lists the
+  skills (67; the 5 side-effect skills are hidden, and a stray short name can appear because Codex truncates long
+  descriptions), `ls ~/.codex/agents/acit-*.toml | wc -l` counts the subagents (53), and `codex mcp list` shows MCP.
 
 ## Antigravity CLI (`agy`)
 
