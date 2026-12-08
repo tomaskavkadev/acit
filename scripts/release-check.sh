@@ -65,6 +65,9 @@ hits=$(grep -rnIE "$PRIV" "$SRC" --exclude-dir=.git --exclude=release-check.sh 2
 [ -z "$hits" ] && ok "no private marketplace or SSH alias" || bad "private references found" "$(printf '%s\n' "$hits" | head -5)"
 hits=$(grep -rhoE '/acit(-[a-z]+)?:[a-z]' "$SRC" --exclude-dir=.git --exclude=CHANGELOG.md --exclude=INSTALL.md --exclude=release-check.sh | sed 's/:[a-z]$//' | sort -u | grep -v '^/acit$')
 [ -z "$hits" ] && ok "commands use only the /acit: prefix" || bad "other command prefixes" "$hits"
+hits=$(grep -rhoE '/acit:[a-z0-9][a-z0-9:-]*' "$SRC" --exclude-dir=.git --exclude-dir=dist --exclude=release-check.sh | sed 's|^/acit:||; s/[-:]$//' | sort -u | grep -vxE 'skill-name|alternative-skill' \
+  | while read -r s; do [ -d "$SRC/skills/$s" ] || printf '/acit:%s ' "$s"; done)
+[ -z "$hits" ] && ok "every /acit:<skill> in the docs and skills names a real skill" || bad "commands that name no skill" "$hits"
 
 echo "== 3. Clean install per host"
 export ACIT_MARKETPLACE_DIR="$W/marketplace"
